@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.4.0 — imagens via Flux (código; execução real pendente)
+- Motor Flux (`motor_flux.py`) via processo residente, cenas com prompt (`PUT /api/videos/{id}/cenas`).
+- Motor SDXL removido (`motor_imagem.py`). Fix: filho do residente força UTF-8 (`PYTHONIOENCODING`).
+- 62 testes de backend; ruff limpo.
+- Execução real não feita: falta memória (ver PROJECT_STATUS).
+
+## 0.3.0 — legendas
+- Motor de legendas (faster-whisper) ligado; SRT e JSON por bloco.
+- Correção: download de SRT/JSON agora com tipo de conteúdo certo (antes vinha como audio/wav).
+- Correção: numeração do SRT sem buracos.
+- 52 testes de backend; ruff limpo; teste real pela API.
+
+## 0.2.0 — narração
+- Motor VoxCPM2 (`motor_voz.py`) ligado ao Voice Studio; blocos de narração no vídeo.
+- Download dos WAVs por geração; geração OK fica aguardando aprovação.
+- 42 testes de backend; ruff limpo.
+- Teste real pela API: narração gerada com o Demo Voice, aprovada e baixada.
+
+## 0.1.0 — 14/12/2026
+- Projeto criado do zero: backend FastAPI e frontend Vite/React.
+- Modelo canônico de vídeo, etapa e geração; derivação de status.
+- API de vídeos, etapas, gerações, fila de aprovação e erros; SSE tipado.
+- Leitura real de GPU e Voice Studio.
+- Interface com rotas reais (deep link e F5 funcionam).
+- 31 testes de backend; ruff limpo; build do front.

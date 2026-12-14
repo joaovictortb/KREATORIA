@@ -1,0 +1,165 @@
+/* Tokens: mesmas cores do painel atual (tema escuro roxo). Status semânticos fixos. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0a12;
+  --surface-1: #12111b;
+  --surface-2: #1a1826;
+  --border: #2a2738;
+  --text: #f4f2fa;
+  --text-muted: #a7a3b8;
+  --brand: #8b5cf6;
+  --accent: #e8b86b;
+  --azul: #60a5fa;
+  --ambar: #f59e0b;
+  --verde: #34d399;
+  --vermelho: #f87171;
+  --cinza: #6b6880;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+h1 { font-size: 26px; margin: 0 0 12px; }
+h2 { font-size: 18px; margin: 24px 0 8px; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+button { cursor: pointer; background: var(--brand); border-color: var(--brand); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secundario { background: var(--surface-2); border-color: var(--border); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+small, .mudo { color: var(--text-muted); }
+
+/* Layout */
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+.menu {
+  background: var(--surface-1);
+  border-right: 1px solid var(--border);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.marca { font-family: "Cormorant Garamond", Georgia, serif; font-size: 20px; color: var(--accent); }
+.menu nav { display: flex; flex-direction: column; gap: 4px; }
+.menu nav a { color: var(--text-muted); padding: 8px 10px; border-radius: 8px; }
+.menu nav a:hover { background: var(--surface-2); text-decoration: none; }
+.menu nav a.active { background: var(--surface-2); color: var(--text); }
+.conexao { margin-top: auto; font-size: 13px; color: var(--text-muted); }
+.conexao-ao-vivo { color: var(--verde); }
+.conexao-reconectando, .conexao-conectando { color: var(--ambar); }
+
+.conteudo { padding: 28px 32px; max-width: 1180px; width: 100%; }
+.pagina { display: flex; flex-direction: column; gap: 6px; }
+.form-linha { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+
+/* Componentes */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+.kpi {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-rotulo { color: var(--text-muted); font-size: 14px; }
+.kpi-valor { font-size: 24px; }
+
+.alerta-precisa {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--ambar);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.lista { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.linha {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) 1fr 1fr;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.linha-erro { border-color: var(--vermelho); }
+.erro-texto { color: var(--vermelho); }
+.erro { color: var(--vermelho); border: 1px solid var(--vermelho); border-radius: 8px; padding: 8px 12px; }
+.vazio { color: var(--text-muted); }
+
+.tabela { width: 100%; border-collapse: collapse; background: var(--surface-1); border-radius: 10px; overflow: hidden; }
+.tabela th, .tabela td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.tabela th { color: var(--text-muted); font-weight: 600; font-size: 13px; }
+
+/* Tons de status: mesma cor em todas as telas */
+.badge, .pilula { --tom: var(--cinza); }
+.badge-ativo, .pilula-ativo { --tom: var(--azul); }
+.badge-espera, .pilula-espera { --tom: var(--ambar); }
+.badge-ok, .pilula-ok { --tom: var(--verde); }
+.badge-falha, .pilula-falha { --tom: var(--vermelho); }
+.badge-neutro, .pilula-neutro { --tom: var(--cinza); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  border: 1px solid var(--tom);
+  color: var(--tom);
+  white-space: nowrap;
+}
+
+.trilho { list-style: none; padding: 0; margin: 16px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.pilula {
+  background: var(--surface-1);
+  border: 1px solid var(--tom);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--text);
+  min-width: 110px;
+}
+.pilula small { font-size: 12px; color: var(--tom); }
+.pilula-selecionada { background: var(--surface-2); box-shadow: 0 0 0 2px var(--brand); }
+
+.painel-etapa {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+/* Responsivo: menu vira faixa no topo em telas estreitas */
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .menu { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .menu nav { flex-direction: row; flex-wrap: wrap; }
+  .conteudo { padding: 16px; }
+  .linha { grid-template-columns: 1fr; }
+}

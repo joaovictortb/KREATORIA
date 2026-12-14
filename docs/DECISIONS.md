@@ -1,0 +1,55 @@
+# Decisões técnicas
+
+**D-1 · Projeto novo em vez de reaproveitar `painel-agentes`.** O painel antigo é um monitor de processos
+(http.server, sem rotas de estúdio). O modelo pedido (vídeos, etapas, gerações) não existe nele. Reaproveitar
+exigiria reescrever o núcleo de qualquer forma.
+
+**D-2 · Persistência em JSON versionado, não SQLite/SQLModel.** Volume pequeno (dezenas de vídeos), um único
+processo, escrita atômica (`.tmp` + `os.replace`). Troca para SQLite fica como opção se o volume crescer.
+
+**D-3 · Status derivado, nunca gravado.** O registro guarda só fatos (aprovação, pulo). Evita os status
+contraditórios que o diagnóstico anterior encontrou.
+
+**D-4 · Regra "travada" com ajuste.** O prompt original definia, na regra (c), "etapa anterior aprovada e
+nenhum job criado → travada". Isso marcaria toda etapa aguardando início como travada. Implementei como
+`pronta_para_iniciar`. Se o João quiser outra semântica, muda em `dominio.derivar_situacao`.
+
+**D-5 · Motores não conectados falham de forma explícita.** `MotorNaoConectado` faz a geração virar `erro`
+com a mensagem "ainda não está conectado". Nada é simulado. Os workers reais (Flux, VoxCPM2, whisper, ffmpeg)
+ainda não existem neste projeto.
+
+**D-6 · SSE com barramento próprio e reconexão por `Last-Event-ID`.** Histórico limitado a 500 eventos.
+O front usa um único `EventSource` e agrupa rajadas em 300 ms.
+
+**D-7 · Sem TanStack Query nesta fase.** `useApi` com SSE cobre o caso atual com menos dependências.
+Reavaliar quando houver mutações concorrentes e cache a gerenciar.
+
+**D-8 · Escuta só em 127.0.0.1.** Painel é local; nenhum endpoint é exposto na rede.
+
+**D-9 · Fallback do SPA em código, não `StaticFiles`.** Rotas como `/videos/x/1` precisam devolver o
+`index.html` (F5 e deep link). `/api/*` desconhecida devolve 404 JSON.
+
+**D-10 · Narração chama o Voice Studio por HTTP, não importa o código dele.** O Voice Studio é um serviço
+separado (uvicorn na 3900, venv próprio). Acoplar pelo HTTP mantém os dois independentes; o contrato usado é
+`POST /generate` (campos `text`, `engine=voxcpm2`, `profile_id`), com resposta WAV.
+
+**D-11 · Narrador = id de perfil do Voice Studio.** `Video.narrador_id` guarda o `id` do perfil. Hoje o único
+perfil existente é o "Demo Voice" (`demo0001`). Os narradores do painel antigo não estão no Voice Studio atual.
+
+**D-12 · Geração OK deixa a etapa aguardando aprovação.** Antes, OK sem cenas virava "pronta" e não dava para
+aprovar. Agora, qualquer geração concluída com sucesso fica aguardando o OK do João.
+
+**D-13 · Um retry em 503.** O Voice Studio responde 503 enquanto carrega o modelo. Uma retentativa após 30 s;
+depois disso, a geração vira erro com a mensagem do serviço.
+
+**D-14 · Whisper em CPU (int8).** Não disputa VRAM com VoxCPM2 nem Flux. Modelo `base` já existe em `shared/whisper`.
+
+**D-15 · Áudio do Whisper lido com `wave` + numpy, não com PyAV.** O faster-whisper 1.2.1 usa `metadata_errors`,
+que o PyAV instalado (19.x) não aceita. Ler o WAV direto evita a dependência. Conversão 48 kHz → 16 kHz por média de grupos.
+
+**D-16 · Flux como motor de imagens (padrão).** `MotorFlux` envia pedidos ao processo residente `estudio.flux_residente`
+(protocolo JSON por linha, stdin/stdout, UTF-8 forçado no filho). O residente mantém o modelo carregado entre cenas.
+Testado com processo falso (7 testes). Substitui o SDXL, que não rodava por memória.
+
+**D-17 · Não contornar o safetensors/torch por mais tentativas.** Foram quatro caminhos com SDXL e todos falharam por
+memória comprometida. Código SDXL removido; o caminho de imagem é o Flux.

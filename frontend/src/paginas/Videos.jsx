@@ -1,0 +1,119 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { chamar, ErroApi } from "../api.js";
+import { useApi } from "../useApi.js";
+import { Carregando, Erro, StatusBadge, Vazio } from "../componentes.jsx";
+import { ETAPA_NOME } from "../rotulos.js";
+
+const FORM_VAZIO = { serie: "", parte: 1, titulo: "" };
+
+export default function Videos() {
+  const [filtroStatus, setFiltroStatus] = useState("");
+  const [busca, setBusca] = useState("");
+  const [form, setForm] = useState(FORM_VAZIO);
+  const [erroForm, setErroForm] = useState(null);
+  const [enviando, setEnviando] = useState(false);
+
+  const params = new URLSearchParams();
+  if (filtroStatus) params.set("status", filtroStatus);
+  if (busca) params.set("busca", busca);
+  const lista = useApi(`/api/videos?${params.toString()}`);
+
+  async function criar(evento) {
+    evento.preventDefault();
+    setErroForm(null);
+    setEnviando(true);
+    try {
+      await chamar("/api/videos", {
+        metodo: "POST",
+        corpo: { serie: form.serie.trim(), parte: Number(form.parte), titulo: form.titulo.trim() },
+      });
+      setForm(FORM_VAZIO);
+      lista.recarregar();
+    } catch (e) {
+      setErroForm(e instanceof ErroApi ? e.message : "Falha ao criar o vídeo");
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  return (
+    <div className="pagina">
+      <h1>Vídeos</h1>
+
+      <form className="form-linha" onSubmit={criar} aria-label="Novo vídeo">
+        <input
+          placeholder="Série (ex.: abraao)"
+          value={form.serie}
+          onChange={(e) => setForm({ ...form, serie: e.target.value.toLowerCase() })}
+          required
+          pattern="[a-z0-9][a-z0-9\-]{1,40}"
+          title="Letras minúsculas, números e hífen"
+        />
+        <input
+          type="number"
+          min="1"
+          aria-label="Parte"
+          value={form.parte}
+          onChange={(e) => setForm({ ...form, parte: e.target.value })}
+          required
+        />
+        <input
+          placeholder="Título"
+          value={form.titulo}
+          onChange={(e) => setForm({ ...form, titulo: e.target.value })}
+          required
+          maxLength={200}
+        />
+        <button type="submit" disabled={enviando}>
+          {enviando ? "Criando…" : "Novo vídeo"}
+        </button>
+      </form>
+      <Erro mensagem={erroForm} />
+
+      <div className="form-linha">
+        <input placeholder="Buscar por título ou id" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <select value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} aria-label="Filtrar por status">
+          <option value="">Todos os status</option>
+          <option value="aguardando_aprovacao">Aguarda você</option>
+          <option value="gerando">Gerando</option>
+          <option value="travada">Travada</option>
+          <option value="erro">Erro</option>
+          <option value="pronta_para_iniciar">Pronta</option>
+          <option value="concluido">Concluído</option>
+        </select>
+      </div>
+
+      {lista.carregando && <Carregando />}
+      <Erro mensagem={lista.erro} />
+      {lista.dados && lista.dados.length === 0 && <Vazio>Nenhum vídeo com esses filtros.</Vazio>}
+      {lista.dados && lista.dados.length > 0 && (
+        <table className="tabela">
+          <thead>
+            <tr>
+              <th>Vídeo</th>
+              <th>Etapa atual</th>
+              <th>Status</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            {lista.dados.map((v) => (
+              <tr key={v.id}>
+                <td>
+                  <Link to={`/videos/${v.serie}/${v.parte}`}>{v.titulo}</Link>
+                  <small className="mudo"> {v.id}</small>
+                </td>
+                <td>{v.etapa_atual ? ETAPA_NOME(v.etapa_atual) : "—"}</td>
+                <td>
+                  <StatusBadge status={v.status_atual} />
+                </td>
+                <td className="mudo">{v.motivo_atual || "—"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </div>
+  );
+}
