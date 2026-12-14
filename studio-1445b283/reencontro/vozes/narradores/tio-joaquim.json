@@ -1,0 +1,9 @@
+{
+ "_nota": "Narrador do painel: Tio Joaquim. Voz sintética desenhada por descrição, sem pessoa real.",
+ "engine": "voxcpm2",
+ "seed": 19,
+ "speed": 0.9,
+ "instruct": "Brazilian man about 60 years old, warm slightly raspy friendly voice, relaxed and heartfelt, gentle smile in the voice, unhurried pace, like a beloved uncle telling a parable on a porch",
+ "ref_audio": "narradores/tio-joaquim_ref.wav",
+ "ref_text_arquivo": "narradores/tio-joaquim_ref.txt"
+}

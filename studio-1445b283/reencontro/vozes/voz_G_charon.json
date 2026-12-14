@@ -1,0 +1,10 @@
+{
+ "_nota": "Clone da voz do José do Egito (jose-v3/voz/v09.mp3, Gemini TTS voz Charon, sintética, sem pessoa real), aprovada pelo João como a melhor. Referência 11,4 s + texto exato do roteiro.",
+ "engine": "voxcpm2",
+ "seed": 7,
+ "speed": 0.95,
+ "ref_audio": "ref_charon_jose09_limpo.wav",
+ "ref_text_arquivo": "ref_charon_jose09_limpo.txt",
+ "f0_alvo": 100,
+ "f0_tolerancia": 10
+}

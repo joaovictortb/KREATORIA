@@ -1,0 +1,122 @@
+{
+ "cenas": {
+  "1": {
+   "prompt": "young man with short dark hair and sun-tanned skin in a plain brown work tunic, standing alone in a stone courtyard, looking at a lit house far away, dusk, ancient Israel",
+   "painel_item": "c1"
+  },
+  "2": {
+   "prompt": "young man in a brown work tunic with a hoe over his shoulder walking home from the fields on a dusty path at sunset, tired posture, ancient Israel",
+   "painel_item": "c2"
+  },
+  "3": {
+   "prompt": "young man stopping on a dusty road near a stone farmhouse, turning his head toward the sound of music and dancing, lantern light from the house, tired face, ancient Israel",
+   "painel_item": "c3"
+  },
+  "4": {
+   "prompt": "young man in a brown work tunic speaking with a servant in simple linen in a courtyard, servant pointing toward the house, dusk, ancient Israel",
+   "painel_item": "c4"
+  },
+  "5": {
+   "prompt": "servant in a simple linen tunic speaking with an excited gesture, lamps and a feast table visible through a doorway behind him, ancient Israel",
+   "painel_item": "c5"
+  },
+  "6": {
+   "prompt": "young man in a brown work tunic with clenched fists and an angry face, turning his back to a brightly lit stone house, refusing to enter, dusk, ancient Israel",
+   "painel_item": "c6"
+  },
+  "7": {
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth leaving the stone house and walking toward his older son in the courtyard, arms open, ancient Israel",
+   "painel_item": "c7"
+  },
+  "8": {
+   "prompt": "young man in a brown work tunic with arms crossed and a frown, speaking to an elderly father with a long white beard in a courtyard, ancient Israel",
+   "painel_item": "c8"
+  },
+  "9": {
+   "prompt": "young man in a brown work tunic gesturing at an empty animal pen with no goats, frustrated and hurt face, dusty courtyard, ancient Israel",
+   "painel_item": "c9"
+  },
+  "10": {
+   "prompt": "young man with a bitter angry expression pointing toward a dark dusty road, brown work tunic, dusk, ancient Israel",
+   "painel_item": "c10"
+  },
+  "11": {
+   "prompt": "a fattened calf being prepared for a feast in a stone courtyard, cooking fire and servants in linen, evening light, ancient Israel",
+   "painel_item": "c11"
+  },
+  "12": {
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth, calmly holding his older son's shoulders with a gentle expression, courtyard at sunset, ancient Israel",
+   "painel_item": "c12"
+  },
+  "13": {
+   "prompt": "elderly father with long white beard gesturing with open palms toward a stone house, fields and olive trees, warm golden light, ancient Israel",
+   "painel_item": "c13"
+  },
+  "14": {
+   "prompt": "elderly father with long white beard and a young man in a brown tunic sitting together at a joyful evening feast, lamps lit, family and friends laughing, ancient Israel",
+   "painel_item": "c14"
+  },
+  "15": {
+   "prompt": "two brothers embracing near a doorway with warm lamplight, one in a clean white robe and one in a brown work tunic, tender emotion, ancient Israel",
+   "painel_item": "c15"
+  },
+  "16": {
+   "prompt": "elderly father with long white beard standing in a doorway at dusk holding a lantern, gently looking down a road, patient and loving expression, ancient Israel",
+   "painel_item": "c16"
+  },
+  "17": {
+   "prompt": "wide shot of a stone farmhouse at dusk with a feast inside, warm light spilling out toward hills and olive trees, ancient Israel",
+   "painel_item": "c17"
+  }
+ },
+ "blocos": [
+  {
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "titulo": "Esquecido em casa"
+  },
+  {
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "titulo": "A resposta do servo"
+  },
+  {
+   "cenas": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "titulo": "A raiva do irmão"
+  },
+  {
+   "cenas": [
+    11,
+    12,
+    13
+   ],
+   "titulo": "O pai responde"
+  },
+  {
+   "cenas": [
+    14,
+    15
+   ],
+   "titulo": "A festa"
+  },
+  {
+   "cenas": [
+    16,
+    17
+   ],
+   "titulo": "Deus também espera"
+  }
+ ],
+ "comenta": "AMÉM"
+}

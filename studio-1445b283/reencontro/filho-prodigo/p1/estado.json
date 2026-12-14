@@ -1,0 +1,37 @@
+{
+ "imagens": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:00:47",
+  "detalhe": ""
+ },
+ "revisao": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:00:50",
+  "detalhe": ""
+ },
+ "nitidez": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:07:34",
+  "detalhe": ""
+ },
+ "animacao": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:07:34",
+  "detalhe": ""
+ },
+ "narracao": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:16:22",
+  "detalhe": ""
+ },
+ "montagem": {
+  "situacao": "feito",
+  "quando": "2026-12-10 20:20:13",
+  "detalhe": ""
+ },
+ "conferencia": {
+  "situacao": "erro",
+  "quando": "2026-12-10 20:20:17",
+  "detalhe": "vídeo vertical reprovado: volume -15.9 LUFS, alvo -14.0"
+ }
+}

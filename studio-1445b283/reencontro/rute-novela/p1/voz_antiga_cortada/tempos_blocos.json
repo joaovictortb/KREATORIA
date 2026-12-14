@@ -1,0 +1,786 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   12
+  ],
+  "titulo": "",
+  "texto": "Uma jovem estrangeira fez uma promessa. E essa promessa mudou a história.",
+  "frases": [
+   "Uma jovem estrangeira fez uma promessa. E essa promessa mudou a história."
+  ],
+  "ref": "Rute 1:16",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "Uma",
+    "t": 0.0,
+    "d": 0.14
+   },
+   {
+    "w": "jovem",
+    "t": 0.14,
+    "d": 0.38
+   },
+   {
+    "w": "estrangeira",
+    "t": 0.52,
+    "d": 0.62
+   },
+   {
+    "w": "fez",
+    "t": 1.14,
+    "d": 0.3
+   },
+   {
+    "w": "uma",
+    "t": 1.44,
+    "d": 0.18
+   },
+   {
+    "w": "promessa.",
+    "t": 1.62,
+    "d": 0.88
+   },
+   {
+    "w": "E",
+    "t": 2.95,
+    "d": 0.14
+   },
+   {
+    "w": "essa",
+    "t": 3.09,
+    "d": 0.14
+   },
+   {
+    "w": "promessa",
+    "t": 3.23,
+    "d": 0.36
+   },
+   {
+    "w": "mudou",
+    "t": 3.59,
+    "d": 0.3
+   },
+   {
+    "w": "a",
+    "t": 3.89,
+    "d": 0.08
+   },
+   {
+    "w": "história.",
+    "t": 3.97,
+    "d": 0.2
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "",
+  "texto": "Nos dias dos juízes, houve fome em Belém de Judá. Elimeleque partiu com Noemi e os dois filhos, para a terra de Moabe. Lá, Elimeleque morreu. E Noemi ficou viúva, longe de casa.",
+  "frases": [
+   "Nos dias dos juízes, houve fome em Belém de Judá.",
+   "Elimeleque partiu com Noemi e os dois filhos, para a terra de Moabe.",
+   "Lá, Elimeleque morreu. E Noemi ficou viúva, longe de casa."
+  ],
+  "ref": "Rute 1:1-3",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Nos",
+    "t": 0.0,
+    "d": 0.14
+   },
+   {
+    "w": "dias",
+    "t": 0.14,
+    "d": 0.28
+   },
+   {
+    "w": "dos",
+    "t": 0.42,
+    "d": 0.2
+   },
+   {
+    "w": "juízes,",
+    "t": 0.62,
+    "d": 0.76
+   },
+   {
+    "w": "houve",
+    "t": 1.53,
+    "d": 0.34
+   },
+   {
+    "w": "fome",
+    "t": 1.87,
+    "d": 0.5
+   },
+   {
+    "w": "em",
+    "t": 2.37,
+    "d": 0.36
+   },
+   {
+    "w": "Belém",
+    "t": 2.73,
+    "d": 0.3
+   },
+   {
+    "w": "de",
+    "t": 3.03,
+    "d": 0.12
+   },
+   {
+    "w": "Judá.",
+    "t": 3.15,
+    "d": 0.42
+   },
+   {
+    "w": "Elimeleque",
+    "t": 3.57,
+    "d": 0.98
+   },
+   {
+    "w": "partiu",
+    "t": 5.0,
+    "d": 0.4
+   },
+   {
+    "w": "com",
+    "t": 5.4,
+    "d": 0.12
+   },
+   {
+    "w": "Noemi",
+    "t": 5.52,
+    "d": 0.4
+   },
+   {
+    "w": "e",
+    "t": 5.92,
+    "d": 0.42
+   },
+   {
+    "w": "os",
+    "t": 6.34,
+    "d": 0.14
+   },
+   {
+    "w": "dois",
+    "t": 6.48,
+    "d": 0.16
+   },
+   {
+    "w": "filhos,",
+    "t": 6.64,
+    "d": 0.62
+   },
+   {
+    "w": "para",
+    "t": 7.26,
+    "d": 0.34
+   },
+   {
+    "w": "a",
+    "t": 7.75,
+    "d": 0.1
+   },
+   {
+    "w": "terra",
+    "t": 7.85,
+    "d": 0.22
+   },
+   {
+    "w": "de",
+    "t": 8.07,
+    "d": 0.14
+   },
+   {
+    "w": "Moabe.",
+    "t": 8.21,
+    "d": 0.64
+   },
+   {
+    "w": "Lá,",
+    "t": 8.85,
+    "d": 0.36
+   },
+   {
+    "w": "Elimeleque",
+    "t": 9.66,
+    "d": 0.76
+   },
+   {
+    "w": "morreu.",
+    "t": 10.57,
+    "d": 0.8
+   },
+   {
+    "w": "E",
+    "t": 11.37,
+    "d": 0.14
+   },
+   {
+    "w": "Noemi",
+    "t": 11.96,
+    "d": 0.32
+   },
+   {
+    "w": "ficou",
+    "t": 12.28,
+    "d": 0.32
+   },
+   {
+    "w": "viúva,",
+    "t": 12.6,
+    "d": 0.76
+   },
+   {
+    "w": "longe",
+    "t": 13.36,
+    "d": 0.3
+   },
+   {
+    "w": "de",
+    "t": 13.81,
+    "d": 0.18
+   },
+   {
+    "w": "casa.",
+    "t": 13.99,
+    "d": 0.22
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "",
+  "texto": "Os filhos se casaram com duas moças moabitas: Orfa e Rute. Dez anos depois, os dois filhos também morreram. Noemi soube que o Senhor tinha dado pão ao seu povo. Então decidiu voltar, e chamou as noras.",
+  "frases": [
+   "Os filhos se casaram com duas moças moabitas: Orfa e Rute.",
+   "Dez anos depois, os dois filhos também morreram.",
+   "Noemi soube que o Senhor tinha dado pão ao seu povo. Então decidiu voltar, e chamou as noras."
+  ],
+  "ref": "Rute 1:4-6",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Os",
+    "t": 0.0,
+    "d": 0.12
+   },
+   {
+    "w": "filhos",
+    "t": 0.12,
+    "d": 0.24
+   },
+   {
+    "w": "se",
+    "t": 0.36,
+    "d": 0.12
+   },
+   {
+    "w": "casaram",
+    "t": 0.48,
+    "d": 0.42
+   },
+   {
+    "w": "com",
+    "t": 0.9,
+    "d": 0.16
+   },
+   {
+    "w": "duas",
+    "t": 1.06,
+    "d": 0.2
+   },
+   {
+    "w": "moças",
+    "t": 1.26,
+    "d": 0.36
+   },
+   {
+    "w": "moabitas:",
+    "t": 1.62,
+    "d": 0.8
+   },
+   {
+    "w": "Orfa",
+    "t": 2.57,
+    "d": 0.36
+   },
+   {
+    "w": "e",
+    "t": 2.93,
+    "d": 0.16
+   },
+   {
+    "w": "Rute.",
+    "t": 3.09,
+    "d": 0.7
+   },
+   {
+    "w": "Dez",
+    "t": 4.24,
+    "d": 0.24
+   },
+   {
+    "w": "anos",
+    "t": 4.48,
+    "d": 0.12
+   },
+   {
+    "w": "depois,",
+    "t": 4.6,
+    "d": 0.66
+   },
+   {
+    "w": "os",
+    "t": 5.41,
+    "d": 0.08
+   },
+   {
+    "w": "dois",
+    "t": 5.49,
+    "d": 0.12
+   },
+   {
+    "w": "filhos",
+    "t": 5.61,
+    "d": 0.34
+   },
+   {
+    "w": "também",
+    "t": 5.95,
+    "d": 0.16
+   },
+   {
+    "w": "morreram.",
+    "t": 6.11,
+    "d": 0.48
+   },
+   {
+    "w": "Noemi",
+    "t": 6.59,
+    "d": 1.02
+   },
+   {
+    "w": "soube",
+    "t": 8.06,
+    "d": 0.28
+   },
+   {
+    "w": "que",
+    "t": 8.34,
+    "d": 0.08
+   },
+   {
+    "w": "o",
+    "t": 8.42,
+    "d": 0.05
+   },
+   {
+    "w": "Senhor",
+    "t": 8.46,
+    "d": 0.14
+   },
+   {
+    "w": "tinha",
+    "t": 8.6,
+    "d": 0.26
+   },
+   {
+    "w": "dado",
+    "t": 8.86,
+    "d": 0.18
+   },
+   {
+    "w": "pão",
+    "t": 9.04,
+    "d": 0.3
+   },
+   {
+    "w": "ao",
+    "t": 9.34,
+    "d": 0.1
+   },
+   {
+    "w": "seu",
+    "t": 9.44,
+    "d": 0.12
+   },
+   {
+    "w": "povo.",
+    "t": 9.56,
+    "d": 0.66
+   },
+   {
+    "w": "Então",
+    "t": 10.67,
+    "d": 0.16
+   },
+   {
+    "w": "decidiu",
+    "t": 10.83,
+    "d": 0.42
+   },
+   {
+    "w": "voltar,",
+    "t": 11.25,
+    "d": 0.34
+   },
+   {
+    "w": "e",
+    "t": 11.59,
+    "d": 0.36
+   },
+   {
+    "w": "chamou",
+    "t": 12.1,
+    "d": 0.28
+   },
+   {
+    "w": "as",
+    "t": 12.38,
+    "d": 0.12
+   },
+   {
+    "w": "noras.",
+    "t": 12.5,
+    "d": 0.34
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   7
+  ],
+  "titulo": "",
+  "texto": "Ide, voltai cada uma à casa de sua mãe; e o Senhor use convosco de benevolência.",
+  "frases": [
+   "Ide, voltai cada uma à casa de sua mãe; e o Senhor use convosco de benevolência."
+  ],
+  "ref": "Rute 1:8",
+  "voz": "voz_elenco_mulher_madura.json",
+  "quem": "Noemi",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "Ide,",
+    "t": 0.0,
+    "d": 0.4
+   },
+   {
+    "w": "voltai",
+    "t": 0.4,
+    "d": 0.84
+   },
+   {
+    "w": "cada",
+    "t": 1.39,
+    "d": 0.64
+   },
+   {
+    "w": "uma",
+    "t": 2.03,
+    "d": 0.38
+   },
+   {
+    "w": "à",
+    "t": 2.41,
+    "d": 0.24
+   },
+   {
+    "w": "casa",
+    "t": 2.65,
+    "d": 0.32
+   },
+   {
+    "w": "de",
+    "t": 2.97,
+    "d": 0.22
+   },
+   {
+    "w": "sua",
+    "t": 3.19,
+    "d": 0.2
+   },
+   {
+    "w": "mãe;",
+    "t": 3.39,
+    "d": 0.92
+   },
+   {
+    "w": "e",
+    "t": 4.46,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 4.62,
+    "d": 0.08
+   },
+   {
+    "w": "Senhor",
+    "t": 4.7,
+    "d": 0.32
+   },
+   {
+    "w": "use",
+    "t": 5.02,
+    "d": 0.54
+   },
+   {
+    "w": "convosco",
+    "t": 5.56,
+    "d": 0.7
+   },
+   {
+    "w": "de",
+    "t": 6.26,
+    "d": 0.14
+   },
+   {
+    "w": "benevolência.",
+    "t": 6.4,
+    "d": 0.86
+   }
+  ]
+ },
+ {
+  "b": 5,
+  "cenas": [
+   8,
+   9
+  ],
+  "titulo": "",
+  "texto": "Orfa beijou a sua sogra, e voltou para o seu povo. Porém Rute se apegou a ela.",
+  "frases": [
+   "Orfa beijou a sua sogra, e voltou para o seu povo.",
+   "Porém Rute se apegou a ela."
+  ],
+  "ref": "Rute 1:14",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco05.wav",
+  "palavras": [
+   {
+    "w": "Orfa",
+    "t": 0.0,
+    "d": 0.32
+   },
+   {
+    "w": "beijou",
+    "t": 0.32,
+    "d": 0.58
+   },
+   {
+    "w": "a",
+    "t": 0.9,
+    "d": 0.14
+   },
+   {
+    "w": "sua",
+    "t": 1.04,
+    "d": 0.12
+   },
+   {
+    "w": "sogra,",
+    "t": 1.16,
+    "d": 0.42
+   },
+   {
+    "w": "e",
+    "t": 1.58,
+    "d": 0.4
+   },
+   {
+    "w": "voltou",
+    "t": 2.13,
+    "d": 0.36
+   },
+   {
+    "w": "para",
+    "t": 2.49,
+    "d": 0.12
+   },
+   {
+    "w": "o",
+    "t": 2.61,
+    "d": 0.08
+   },
+   {
+    "w": "seu",
+    "t": 2.69,
+    "d": 0.06
+   },
+   {
+    "w": "povo.",
+    "t": 2.75,
+    "d": 0.64
+   },
+   {
+    "w": "Porém",
+    "t": 3.84,
+    "d": 0.36
+   },
+   {
+    "w": "Rute",
+    "t": 4.2,
+    "d": 0.46
+   },
+   {
+    "w": "se",
+    "t": 4.66,
+    "d": 0.26
+   },
+   {
+    "w": "apegou",
+    "t": 4.92,
+    "d": 0.38
+   },
+   {
+    "w": "a",
+    "t": 5.3,
+    "d": 0.12
+   },
+   {
+    "w": "ela.",
+    "t": 5.42,
+    "d": 0.2
+   }
+  ]
+ },
+ {
+  "b": 6,
+  "cenas": [
+   10
+  ],
+  "titulo": "",
+  "texto": "Aonde quer que tu fores, irei eu. O teu povo é o meu povo, o teu Deus é o meu Deus.",
+  "frases": [
+   "Aonde quer que tu fores, irei eu. O teu povo é o meu povo, o teu Deus é o meu Deus."
+  ],
+  "ref": "Rute 1:16",
+  "voz": "voz_elenco_mulher_jovem.json",
+  "quem": "Rute",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\voz\\bloco06.wav",
+  "palavras": [
+   {
+    "w": "Aonde",
+    "t": 0.0,
+    "d": 0.3
+   },
+   {
+    "w": "quer",
+    "t": 0.3,
+    "d": 0.32
+   },
+   {
+    "w": "que",
+    "t": 0.62,
+    "d": 0.26
+   },
+   {
+    "w": "tu",
+    "t": 0.88,
+    "d": 0.14
+   },
+   {
+    "w": "fores,",
+    "t": 1.02,
+    "d": 0.7
+   },
+   {
+    "w": "irei",
+    "t": 1.72,
+    "d": 0.24
+   },
+   {
+    "w": "eu.",
+    "t": 2.11,
+    "d": 1.08
+   },
+   {
+    "w": "O",
+    "t": 3.64,
+    "d": 0.2
+   },
+   {
+    "w": "teu",
+    "t": 3.84,
+    "d": 0.14
+   },
+   {
+    "w": "povo",
+    "t": 3.98,
+    "d": 0.42
+   },
+   {
+    "w": "é",
+    "t": 4.4,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 4.56,
+    "d": 0.06
+   },
+   {
+    "w": "meu",
+    "t": 4.62,
+    "d": 0.12
+   },
+   {
+    "w": "povo,",
+    "t": 4.74,
+    "d": 0.94
+   },
+   {
+    "w": "o",
+    "t": 5.83,
+    "d": 0.1
+   },
+   {
+    "w": "teu",
+    "t": 5.93,
+    "d": 0.16
+   },
+   {
+    "w": "Deus",
+    "t": 6.09,
+    "d": 0.32
+   },
+   {
+    "w": "é",
+    "t": 6.41,
+    "d": 0.24
+   },
+   {
+    "w": "o",
+    "t": 6.65,
+    "d": 0.06
+   },
+   {
+    "w": "meu",
+    "t": 6.71,
+    "d": 0.12
+   },
+   {
+    "w": "Deus.",
+    "t": 6.83,
+    "d": 0.32
+   }
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+file 'C:\Users\João\agentes\os-xilas\maestro-7b25decf\chk_rute\f_001.5.jpg'
+file 'C:\Users\João\agentes\os-xilas\maestro-7b25decf\chk_rute\f_006.0.jpg'
+file 'C:\Users\João\agentes\os-xilas\maestro-7b25decf\chk_rute\f_016.5.jpg'
+file 'C:\Users\João\agentes\os-xilas\maestro-7b25decf\chk_rute\f_024.0.jpg'
+file 'C:\Users\João\agentes\os-xilas\maestro-7b25decf\chk_rute\f_033.0.jpg'

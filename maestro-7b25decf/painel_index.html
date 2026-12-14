@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Reencontro em Família - Postagens ao Vivo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0033 0%, #2d0052 100%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #9333ea;
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #c084fc 0%, #9333ea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #c084fc;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(147, 51, 234, 0.2);
+            border: 2px solid #9333ea;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #d8b4fe;
+        }
+
+        .timeline {
+            margin-bottom: 40px;
+        }
+
+        .timeline-title {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #c084fc;
+            border-left: 4px solid #9333ea;
+            padding-left: 15px;
+        }
+
+        .videos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: rgba(147, 51, 234, 0.1);
+            border: 2px solid #9333ea;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .video-card:hover {
+            border-color: #c084fc;
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.3);
+        }
+
+        .video-header {
+            background: rgba(147, 51, 234, 0.3);
+            padding: 15px;
+            border-bottom: 2px solid #9333ea;
+        }
+
+        .video-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #c084fc;
+        }
+
+        .video-desc {
+            font-size: 0.85em;
+            color: #d8b4fe;
+        }
+
+        .video-body {
+            padding: 15px;
+        }
+
+        .platform {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.9em;
+        }
+
+        .platform-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .youtube {
+            background: #ff0000;
+        }
+
+        .facebook {
+            background: #1877f2;
+        }
+
+        .instagram {
+            background: #e1306c;
+        }
+
+        .status {
+            margin-left: auto;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        .status.pending {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .status.posting {
+            background: #ffa500;
+            color: #000;
+            animation: pulse 1s infinite;
+        }
+
+        .status.success {
+            background: #22c55e;
+            color: #fff;
+        }
+
+        .status.error {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(147, 51, 234, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c084fc 0%, #9333ea 100%);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+
+        .log-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid #9333ea;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 40px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+
+        .log-title {
+            color: #c084fc;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .log-entry {
+            color: #d8b4fe;
+            margin-bottom: 8px;
+            padding: 5px;
+            border-left: 2px solid #9333ea;
+            padding-left: 10px;
+        }
+
+        .log-entry.success {
+            color: #22c55e;
+            border-left-color: #22c55e;
+        }
+
+        .log-entry.error {
+            color: #ef4444;
+            border-left-color: #ef4444;
+        }
+
+        .log-entry.info {
+            color: #3b82f6;
+            border-left-color: #3b82f6;
+        }
+
+        .timestamp {
+            color: #9333ea;
+            font-size: 0.8em;
+            margin-right: 10px;
+        }
+
+        .update-time {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: #9333ea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Reencontro em Família</h1>
+            <p class="subtitle">Painel de Postagens ao Vivo</p>
+        </header>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalVideos">0</div>
+                <div class="stat-label">Vídeos Totais</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="postedCount">0</div>
+                <div class="stat-label">Publicados ✅</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="postingCount">0</div>
+                <div class="stat-label">Postando 🔄</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">Pendentes ⏳</div>
+            </div>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-title">📹 Timeline de Postagens</div>
+            <div class="videos" id="videosList"></div>
+        </div>
+
+        <div class="log-panel">
+            <div class="log-title">📋 Log de Atividades</div>
+            <div id="logContainer"></div>
+        </div>
+
+        <div class="update-time">
+            Última atualização: <span id="lastUpdate">agora</span>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos vídeos
+        const videos = [
+            {
+                id: 1,
+                title: "José do Egito (Parte 1 de 3)",
+                desc: "Gênesis 37:1-11",
+                platforms: ["youtube", "facebook", "instagram"],
+                status: "pending"
+            },
+            {
+                id: 2,
+                title: "Reflexão Diária",
+                desc: "Uma reflexão para sua vida",
+                platforms: ["youtube", "facebook", "instagram"],
+                status: "pending"
+            },
+            {
+                id: 3,
+                title: "Salmo 91 - Proteção Divina",
+                desc: "Salmo 91:1-2",
+                platforms: ["youtube", "facebook", "instagram"],
+                status: "pending"
+            },
+            {
+                id: 4,
+                title: "Jonas foge de Deus (Parte 1 de 5)",
+                desc: "Jonas 1:1-3",
+                platforms: ["youtube", "facebook", "instagram"],
+                status: "pending"
+            },
+            {
+                id: 5,
+                title: "Jonas é engolido (Parte 2 de 5)",
+                desc: "Jonas 1:17",
+                platforms: ["youtube", "facebook", "instagram"],
+                status: "pending"
+            }
+        ];
+
+        let logs = [];
+
+        function addLog(message, type = "info") {
+            const timestamp = new Date().toLocaleTimeString('pt-BR');
+            logs.push({ message, type, timestamp });
+            updateLog();
+        }
+
+        function updateLog() {
+            const logContainer = document.getElementById('logContainer');
+            logContainer.innerHTML = logs.slice(-20).reverse().map(log => `
+                <div class="log-entry ${log.type}">
+                    <span class="timestamp">${log.timestamp}</span> ${log.message}
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const posted = videos.filter(v => v.status === "success").length;
+            const posting = videos.filter(v => v.status === "posting").length;
+            const pending = videos.filter(v => v.status === "pending").length;
+
+            document.getElementById('totalVideos').textContent = videos.length;
+            document.getElementById('postedCount').textContent = posted;
+            document.getElementById('postingCount').textContent = posting;
+            document.getElementById('pendingCount').textContent = pending;
+
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString('pt-BR');
+        }
+
+        function renderVideos() {
+            const videosList = document.getElementById('videosList');
+            videosList.innerHTML = videos.map(video => {
+                const totalPlatforms = video.platforms.length;
+                const postedPlatforms = 1; // Simulado
+                const progress = (postedPlatforms / totalPlatforms) * 100;
+
+                return `
+                    <div class="video-card">
+                        <div class="video-header">
+                            <div class="video-title">${video.title}</div>
+                            <div class="video-desc">${video.desc}</div>
+                        </div>
+                        <div class="video-body">
+                            ${video.platforms.map(platform => `
+                                <div class="platform">
+                                    <div class="platform-icon ${platform}">${platform.charAt(0).toUpperCase()}</div>
+                                    <span>${platform.charAt(0).toUpperCase() + platform.slice(1)}</span>
+                                    <div class="status ${video.status}">
+                                        ${video.status === 'pending' ? '⏳ Aguardando' :
+                                          video.status === 'posting' ? '🔄 Postando' :
+                                          '✅ Publicado'}
+                                    </div>
+                                </div>
+                            `).join('')}
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function simulatePosting() {
+            addLog("🚀 Iniciando postagens...", "info");
+
+            videos.forEach((video, index) => {
+                setTimeout(() => {
+                    video.status = "posting";
+                    addLog(`📹 Postando: ${video.title}`, "info");
+                    renderVideos();
+                    updateStats();
+
+                    setTimeout(() => {
+                        video.status = "success";
+                        addLog(`✅ Publicado: ${video.title}`, "success");
+                        renderVideos();
+                        updateStats();
+                    }, 3000);
+                }, index * 2000);
+            });
+        }
+
+        // Inicializar
+        renderVideos();
+        updateStats();
+        addLog("✨ Painel carregado", "success");
+        addLog("Aguardando comando do agentes.chat...", "info");
+
+        // Simular clique para começar (você pode chamar simulatePosting() do agentes.chat)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 's') {
+                simulatePosting();
+            }
+        });
+
+        window.simulatePosting = simulatePosting;
+    </script>
+</body>
+</html>

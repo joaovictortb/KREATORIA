@@ -1,0 +1,209 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Filipenses 4:6</title>
+<style>
+      @font-face { font-family: "Playfair"; src: url("media/PlayfairDisplay-var.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "PlayfairIt"; src: url("media/PlayfairDisplay-Italic-var.ttf"); font-weight: 400 900; font-style: italic; }
+      @font-face { font-family: "Cormorant"; src: url("media/CormorantGaramond-var.ttf"); font-weight: 300 700; }
+      @font-face { font-family: "Nunito"; src: url("media/Nunito-var.ttf"); font-weight: 200 900; }
+
+      :root { --ground: #0d0906; --cream: #F7EEE1; --gold: #E8C39A; --espresso: #38261E; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene img { position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 42%;
+        filter: sepia(0.40) saturate(0.90) contrast(1.06) brightness(0.97);
+        transform-origin: 50% 45%; }
+      .warm { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(56,38,30,0.46) 0%, rgba(56,38,30,0.06) 26%, rgba(20,12,8,0.26) 60%, rgba(13,9,6,0.92) 100%); }
+      .vignette { position: absolute; inset: 0;
+        background: radial-gradient(ellipse 78% 62% at 50% 40%, rgba(0,0,0,0) 40%, rgba(10,7,5,0.50) 100%); }
+      .grain { position: absolute; inset: -50px; opacity: 0.085; mix-blend-mode: overlay; pointer-events: none; z-index: 45;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+        background-repeat: repeat; }
+      .topbar { position: absolute; top: 252px; left: 120px; right: 120px; display: flex; justify-content: space-between; align-items: baseline; }
+      .topbar .ref { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 0.10em; text-transform: uppercase; color: var(--gold); }
+      .topbar .hand { font-family: "Nunito", sans-serif; font-weight: 600; font-size: 26px; letter-spacing: 0.02em; color: rgba(247,238,225,0.72); }
+      .hairline { position: absolute; top: 316px; left: 120px; right: 120px; height: 1px; z-index: 30;
+        background: linear-gradient(90deg, rgba(232,195,154,0) 0%, rgba(232,195,154,0.55) 50%, rgba(232,195,154,0) 100%); }
+      .cap { position: absolute; left: 120px; right: 120px; bottom: 820px; text-align: center; color: var(--cream); }
+      .kick { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 40px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 30px; }
+      .big { font-family: "Playfair", serif; font-weight: 700; font-size: 86px; line-height: 1.06; letter-spacing: -0.01em; text-shadow: 0 6px 40px rgba(0,0,0,0.78); }
+      .big.q { font-family: "PlayfairIt", serif; font-style: italic; font-weight: 500; font-size: 68px; line-height: 1.16; }
+      .small { font-family: "Nunito", sans-serif; font-weight: 500; font-size: 34px; line-height: 1.35; color: var(--gold); margin-top: 28px; letter-spacing: 0.02em; }
+      .rule { width: 120px; height: 3px; background: var(--gold); margin: 0 auto 30px auto; opacity: 0.85; }
+      .sub { position: absolute; left: 120px; right: 120px; bottom: 600px; text-align: center; opacity: 0; z-index: 35; }
+      .sub span { display: inline-block; font-family: "Nunito", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.28; color: var(--cream);
+        background: rgba(13,9,6,0.62); border: 1px solid rgba(232,195,154,0.16); padding: 14px 26px; border-radius: 16px; }
+      .outro { background: radial-gradient(ellipse 70% 55% at 50% 42%, #241812 0%, #0d0906 72%); }
+      .outroGlow { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 30% at 50% 44%, rgba(232,195,154,0.16) 0%, rgba(232,195,154,0) 70%); }
+      .outroBox { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .scene .outroBox .emblema { position: static; inset: auto; width: 560px; height: 560px; object-fit: contain; object-position: center;
+        border-radius: 0; box-shadow: none; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.55)); transform: none; transform-origin: center; margin: 0 0 44px 0; }
+      .oHand { font-family: "Playfair", serif; font-weight: 700; font-size: 72px; color: var(--cream); letter-spacing: -0.005em; }
+      .oRule { width: 140px; height: 3px; background: var(--gold); opacity: 0.85; margin: 30px 0; }
+      .oLine { font-family: "Nunito", sans-serif; font-weight: 500; font-size: 40px; color: var(--gold); letter-spacing: 0.04em; }
+      .oRef { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 38px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,238,225,0.86); margin-top: 28px; }
+
+
+      /* --- v5: moldura, faixa de topo, textos com fundo --- */
+      .frame {
+        position: absolute; inset: 40px; border: 2px solid rgba(232,195,154,0.26);
+        border-radius: 10px; pointer-events: none; z-index: 40;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,0.35);
+      }
+      .topShade {
+        position: absolute; left: 0; top: 0; width: 1080px; height: 420px; z-index: 20;
+        background: linear-gradient(180deg, rgba(10,7,4,0.70) 0%, rgba(10,7,4,0.35) 55%, rgba(10,7,4,0) 100%);
+        pointer-events: none;
+      }
+      .topbar { z-index: 30; }
+      .topbar .ref, .topbar .hand {
+        background: rgba(12,8,5,0.55); padding: 8px 20px; border-radius: 10px;
+        border: 1px solid rgba(232,195,154,0.14);
+      }
+      .cap { z-index: 30; }
+      .kick { background: rgba(12,8,5,0.55); display: inline-block; padding: 10px 24px; white-space: nowrap;
+              border-radius: 10px; border: 1px solid rgba(232,195,154,0.14); }
+      .small { background: rgba(12,8,5,0.55); display: inline-block; padding: 12px 24px;
+               border-radius: 10px; border: 1px solid rgba(232,195,154,0.12); }
+      .oCTA {
+        font-family: "Nunito", sans-serif; font-weight: 800; font-size: 46px; line-height: 1.2;
+        color: var(--cream); margin-top: 44px; letter-spacing: 0.01em;
+        background: rgba(232,195,154,0.14); border: 2px solid rgba(232,195,154,0.55);
+        padding: 18px 32px; border-radius: 18px;
+      }
+      .oMark { font-family: "Nunito", sans-serif; font-weight: 600; font-size: 31px;
+               color: rgba(247,238,225,0.88); margin-top: 18px; letter-spacing: 0.01em;
+               max-width: 820px; text-align: center; }
+      .oInfo { font-family: "Nunito", sans-serif; font-weight: 500; font-size: 30px;
+               color: rgba(247,238,225,0.78); margin-top: 22px; letter-spacing: 0.01em; }
+
+</style><style>.big.q.v{font-size:64px;line-height:1.14}</style><style>.topbar .ref{white-space:nowrap;font-size:34px}</style></head><body>
+<script src="media/gsap.min.js"></script>
+
+<script src="media/gsap.min.js"></script>
+<div id="root" data-composition-id="main" data-start="0" data-duration="45.523" data-width="1080" data-height="1920">
+  <div class="scene clip" data-start="0.000" data-duration="4.272" data-track-index="0">
+    <img id="i0" data-layout-allow-overflow src="media/cena0.jpg" />
+    <div class="warm"></div><div class="vignette"></div>
+    <div class="cap">
+      <div class="rule" id="rr0"></div><div class="kick" id="kk0">Oração da semana</div>
+      <div class="big" id="bb0_0">Comece a semana</div>
+      <div class="big" id="bb0_1">sem carregar tudo</div>
+      <div class="big" id="bb0_2">sozinho.</div>
+    </div>
+  </div>
+  <div class="scene clip" data-start="4.272" data-duration="6.883" data-track-index="0">
+    <img id="i1" data-layout-allow-overflow src="media/cena1.jpg" />
+    <div class="warm"></div><div class="vignette"></div>
+    <div class="cap">
+      <div class="rule" id="rr1"></div><div class="kick" id="kk1">A lista não acaba</div>
+      <div class="big" id="bb1_0">Conta, trabalho,</div>
+      <div class="big" id="bb1_1">filho, conversa difícil.</div>
+    </div>
+  </div>
+  <div class="scene clip" data-start="11.155" data-duration="12.322" data-track-index="0">
+    <img id="i2" data-layout-allow-overflow src="media/cena2.jpg" />
+    <div class="warm"></div><div class="vignette"></div>
+    <div class="cap">
+      <div class="rule" id="rr2"></div><div class="kick" id="kk2">Filipenses 4:6 · ARC</div>
+      <div class="big q v" id="bb2_0">Não estejais inquietos</div>
+      <div class="big q v" id="bb2_1">por coisa alguma; antes,</div>
+      <div class="big q v" id="bb2_2">as vossas petições sejam</div>
+      <div class="big q v" id="bb2_3">em tudo conhecidas</div>
+      <div class="big q v" id="bb2_4">diante de Deus, pela oração</div>
+      <div class="big q v" id="bb2_5">e súplicas, com ação de graças.</div>
+    </div>
+  </div>
+  <div class="scene clip" data-start="23.477" data-duration="9.81" data-track-index="0">
+    <img id="i3" data-layout-allow-overflow src="media/cena3.jpg" />
+    <div class="warm"></div><div class="vignette"></div>
+    <div class="cap">
+      <div class="rule" id="rr3"></div><div class="kick" id="kk3">Ora comigo</div>
+      <div class="big" id="bb3_0">Senhor, obrigado</div>
+      <div class="big" id="bb3_1">pela minha família.</div>
+      <div class="small" id="sm3">Eu te entrego esta semana.</div>
+    </div>
+  </div>
+  <div class="scene clip" data-start="33.287" data-duration="7.303" data-track-index="0">
+    <img id="i4" data-layout-allow-overflow src="media/cena4.jpg" />
+    <div class="warm"></div><div class="vignette"></div>
+    <div class="cap">
+      <div class="rule" id="rr4"></div><div class="kick" id="kk4">Peça paz</div>
+      <div class="big" id="bb4_0">Paciência em casa</div>
+      <div class="big" id="bb4_1">e paz no coração.</div>
+      <div class="small" id="sm4">Amém.</div>
+    </div>
+  </div>
+  <div class="scene clip outro" data-start="40.590" data-duration="4.933" data-track-index="0">
+    <div class="outroGlow"></div><div class="vignette"></div>
+    <div class="outroBox">
+      <img class="emblema" id="olx" src="media/emblema.png" />
+      <div class="oHand" id="ohx">@reencontroemfamilia</div>
+      <div class="oRule" id="orx"></div>
+      <div class="oLine" id="otx">A Palavra todos os dias</div>
+      <div class="oCTA" id="ocx">Salve e envie para quem você ama</div>
+      <div class="oMark" id="omx">Mande para alguém da sua família orar junto com você.</div>
+      <div class="oRef" id="ofx">Filipenses 4:6 · ARC</div>
+      <div class="oInfo" id="oix">Versículo do dia · histórias da Bíblia · orações</div>
+    </div>
+  </div>
+  <div class="topShade"></div><div class="frame"></div><div class="grain"></div>
+  <div class="sub" id="su0"><span>Oração pra começar a semana sem carregar tudo sozinho.</span></div>
+  <div class="sub" id="su1"><span>Conta, trabalho, filho, aquela conversa difícil.</span></div>
+  <div class="sub" id="su2"><span>A lista não acaba.</span></div>
+  <div class="sub" id="su3"><span>Paulo escreveu: Não estejais inquietos por coisa alguma;</span></div>
+  <div class="sub" id="su4"><span>antes, as vossas petições sejam em tudo conhecidas diante de Deus,</span></div>
+  <div class="sub" id="su5"><span>pela oração e súplicas, com ação de graças.</span></div>
+  <div class="sub" id="su6"><span>Ora comigo. Senhor, obrigado pela minha família.</span></div>
+  <div class="sub" id="su7"><span>Eu te entrego esta semana.</span></div>
+  <div class="sub" id="su8"><span>Dá paciência dentro de casa e paz no coração. Amém.</span></div>
+  <div class="topbar" id="tb"><div class="ref">Filipenses 4:6 · ARC</div><div class="hand">@reencontroemfamilia</div></div>
+  <div class="hairline"></div>
+  <audio id="vo" class="clip" src="media/narracao.m4a" data-start="0" data-duration="45.523" data-track-index="9" preload="auto"></audio>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+function inAt(sel, at, delay, y) { tl.fromTo(sel, { opacity: 0, y: y === undefined ? 30 : y, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.50, ease: "power3.out" }, at + (delay || 0)); }
+tl.fromTo("#i0", {scale:1.06, x:8}, {scale:1.1, x:-8, duration:4.272, ease:"none"}, 0.000);
+inAt("#rr0",0.000,0.05,0); inAt("#kk0",0.000,0.12);
+inAt("#bb0_0",0.000,0.20);
+inAt("#bb0_1",0.000,0.34);
+inAt("#bb0_2",0.000,0.48);
+tl.fromTo("#i1", {scale:1.03, x:-8}, {scale:1.06, x:8, duration:6.883, ease:"none"}, 4.272);
+inAt("#rr1",4.272,0.05,0); inAt("#kk1",4.272,0.12);
+inAt("#bb1_0",4.272,0.20);
+inAt("#bb1_1",4.272,0.34);
+tl.fromTo("#i2", {scale:1.06, x:8}, {scale:1.1, x:-8, duration:12.322, ease:"none"}, 11.155);
+inAt("#rr2",11.155,0.05,0); inAt("#kk2",11.155,0.12);
+inAt("#bb2_0",11.255,0);
+inAt("#bb2_1",13.051,0);
+inAt("#bb2_2",15.011,0);
+inAt("#bb2_3",16.971,0);
+inAt("#bb2_4",18.441,0);
+inAt("#bb2_5",20.646,0);
+tl.fromTo("#i3", {scale:1.03, x:-8}, {scale:1.06, x:8, duration:9.81, ease:"none"}, 23.477);
+inAt("#rr3",23.477,0.05,0); inAt("#kk3",23.477,0.12);
+inAt("#bb3_0",23.477,0.20);
+inAt("#bb3_1",23.477,0.34);
+inAt("#sm3",23.477,0.58);
+tl.fromTo("#i4", {scale:1.06, x:8}, {scale:1.1, x:-8, duration:7.303, ease:"none"}, 33.287);
+inAt("#rr4",33.287,0.05,0); inAt("#kk4",33.287,0.12);
+inAt("#bb4_0",33.287,0.20);
+inAt("#bb4_1",33.287,0.34);
+inAt("#sm4",33.287,0.58);
+inAt("#olx",40.690,0);
+inAt("#ohx",40.690,0.3);
+inAt("#orx",40.690,0.44);
+inAt("#otx",40.690,0.52);
+inAt("#ocx",40.690,0.62);
+inAt("#omx",40.690,0.72);
+inAt("#ofx",40.690,0.86);
+inAt("#oix",40.690,1.0);
+tl.fromTo(".outro",{opacity:0},{opacity:1,duration:0.28,ease:"none"},40.690);
+tl.set(".topbar",{opacity:0},11.155); tl.set(".topbar",{opacity:1},23.477); tl.set(".topbar",{opacity:0},40.690);
+tl.set(".hairline",{opacity:0},11.155); tl.set(".hairline",{opacity:1},23.477); tl.set(".hairline",{opacity:0},40.690); tl.set(".topShade",{opacity:0},40.690);
+const CUES=[{"i": 0, "s": 0.0, "d": 4.122}, {"i": 1, "s": 4.272, "d": 4.91}, {"i": 2, "s": 9.132, "d": 1.873}, {"i": 3, "s": 11.155, "d": 4.164}, {"i": 4, "s": 15.269, "d": 4.899}, {"i": 5, "s": 20.118, "d": 3.209}, {"i": 6, "s": 23.477, "d": 6.545}, {"i": 7, "s": 29.972, "d": 3.568}, {"i": 8, "s": 33.489, "d": 6.951}];
+CUES.forEach(function(c){tl.set("#su"+c.i,{opacity:1},c.s);tl.set("#su"+c.i,{opacity:0},c.s+c.d-0.06);});
+window.__timelines["main"]=tl; tl.seek(0);</script></body></html>

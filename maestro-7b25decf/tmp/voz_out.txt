@@ -1,0 +1,29 @@
+voz            F0 Hz   dur s   mp3
+
+--ERR--
+Traceback (most recent call last):
+  File "C:\Users\Jo�o\agentes\os-xilas\maestro-7b25decf\scripts\voz_teste.py", line 64, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Jo�o\agentes\os-xilas\maestro-7b25decf\scripts\voz_teste.py", line 58, in main
+    tts_gemini.synth(TEXTO, mp3, voice=v, style=STYLE)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jo�o\agentes\os-xilas\shared\imagens\scripts\tts_gemini.py", line 28, in synth
+    d = json.loads(urllib.request.urlopen(req, timeout=180).read().decode('utf-8'))
+                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 493, in open
+    response = meth(req, response)
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 464, in _call_chain
+    result = func(*args)
+  File "C:\Users\Jo�o\AppData\Local\Python\pythoncore-3.14-64\Lib\urllib\request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests

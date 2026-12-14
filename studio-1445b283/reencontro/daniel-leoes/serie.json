@@ -1,0 +1,25 @@
+{
+ "title": "Daniel na cova dos leões",
+ "serie_kick": "A HISTÓRIA DE DANIEL · PARTE {p} DE {n}",
+ "default_ref": "Daniel 6",
+ "parts": {
+  "1": {
+   "sel": [
+    1,
+    2,
+    3
+   ],
+   "end_quote": "“O teu Deus, a quem tu continuamente serves, pôde livrar-te dos leões?”",
+   "end_ref": "DANIEL 6:20 · CONTINUA NA PARTE 2"
+  },
+  "2": {
+   "sel": [
+    4,
+    5,
+    6
+   ],
+   "end_quote": "“Porque diante dele fui achado inocente.”",
+   "end_ref": "DANIEL 6:22"
+  }
+ }
+}

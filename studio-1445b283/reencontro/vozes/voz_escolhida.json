@@ -1,0 +1,7 @@
+{
+ "_nota": "Voz escolhida pelo João em 10/12/2026: amostra A (clone). Referência: MLS Portuguese, locutor 8655, licença CC BY 4.0 (crédito na descrição quando exigido).",
+ "engine": "voxcpm2",
+ "ref_audio": "ref_mls8655_16s.wav",
+ "ref_text_arquivo": "ref_mls8655_16s.txt",
+ "seed": 7
+}

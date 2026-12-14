@@ -1,0 +1,18 @@
+﻿Window | 'Handy' | id='' | cls='Tauri Window' | off=False | pats=Window,Transform
+    Pane | 'handy' | id='' | cls='Chrome_WidgetWin_1' | off=False | pats=ScrollItem,ItemContainer
+      Pane | 'handy - Conteúdo da Web' | id='' | cls='RootView' | off=False | pats=ScrollItem
+              Document | 'handy' | id='RootWebArea' | cls='' | off=False | pats=Value,Scroll,Text,ScrollItem
+                  Image | 'Etapa 3 de 5' | id='' | cls='flex gap-[6px]' | off=False | pats=ScrollItem
+                  Text | 'Fale em qualquer app, com um único atalho' | id='' | cls='m-0 font-display leading-[1.15] tracking-[-0.015em] text-balance text-title font-[650] ' | off=False | pats=ScrollItem
+                    Text | 'Clique onde você digitaria.' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                    Text | ' ' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                    Text | 'Toque no atalho e fale.' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                    Text | ' ' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                    Text | 'Toque de novo, e suas palavras aparecem.' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                  Image | 'Um laptop: alguém clica em um app, aperta o atalho e fala, e as palavras aparecem onde clicou.' | id='' | cls='demo-laptop' | off=False | pats=ScrollItem
+                  Button | 'Seu atalho é Ctrl + Space Alterar' | id='' | cls='group/keycaps mt-[26px] inline-grid cursor-pointer grid-cols-[1fr_auto_1fr] items-center gap-[14px] text-small focus-visible:outline-none' | off=False | pats=Invoke,ScrollItem
+                    Image | 'Ctrl + Space' | id='' | cls='inline-flex items-center gap-[4px] align-middle col-start-1 row-start-1 justify-self-center ' | off=False | pats=ScrollItem
+                  Button | 'Voltar' | id='' | cls='-ms-[12px] cursor-pointer rounded-lg border border-transparent px-[12px] py-[7.5px] text-body font-medium text-ink-2 transition-colors hover:bg-wash hover:text-text focus:outline-none focus-visible:ring-1 focus-visible:ring-logo-primary' | off=False | pats=Invoke,ScrollItem
+                    Text | 'Baixando Parakeet Ultra' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                  Text | '492 MB de 706 MB, faltam 3 min' | id='' | cls='' | off=False | pats=Text,ScrollItem
+                  Button | 'Experimente você mesmo' | id='' | cls='font-medium rounded-lg border focus:outline-none transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer text-white bg-background-ui border-background-ui hover:bg-background-ui/80 hover:border-background-ui/80 focus:ring-1 focus:ring-background-ui px-4 py-2 text-base ' | off=False | pats=Invoke,ScrollItem

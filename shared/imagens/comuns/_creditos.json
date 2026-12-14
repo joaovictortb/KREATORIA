@@ -1,0 +1,38 @@
+{
+ "millet_angelus.jpg": {
+  "title": "File:Jean-François Millet - The Angelus - Google Art Project.jpg",
+  "artist": "Jean-François Millet",
+  "license": "Public domain",
+  "w": 7053,
+  "h": 5864,
+  "source": "Wikimedia Commons",
+  "bytes": 710071
+ },
+ "guercino_prodigo.jpg": {
+  "title": "File:The Return of the Prodigal Son 075215.JPG",
+  "artist": "Guercino",
+  "license": "Public domain",
+  "w": 3002,
+  "h": 3024,
+  "source": "Wikimedia Commons",
+  "bytes": 783713
+ },
+ "tissot_prodigo_retorno.jpg": {
+  "title": "File:The Parable of the Prodigal Son, No. III- The Return Met DP884536.jpg",
+  "artist": "James Tissot",
+  "license": "CC0",
+  "w": 3529,
+  "h": 2953,
+  "source": "Wikimedia Commons",
+  "bytes": 1027891
+ },
+ "tissot_prodigo_partida.jpg": {
+  "title": "File:Le départ de l'enfant prodigue.jpg",
+  "artist": "James Tissot",
+  "license": "Public domain",
+  "w": 4343,
+  "h": 2012,
+  "source": "Wikimedia Commons",
+  "bytes": 442373
+ }
+}

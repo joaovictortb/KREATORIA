@@ -1,0 +1,1392 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "O cetro de ouro",
+  "texto": "No terceiro dia, Ester vestiu os trajes reais e se pôs no pátio interior do palácio. Quando o rei a viu, ela encontrou favor diante dele, e ele lhe estendeu o cetro de ouro. Ela então tocou a ponta do cetro, e o soberano lhe ofereceu até a metade do reino.",
+  "frases": [
+   "No terceiro dia, Ester vestiu os trajes reais e se pôs no pátio interior do palácio.",
+   "Quando o rei a viu, ela encontrou favor diante dele, e ele lhe estendeu o cetro de ouro.",
+   "Ela então tocou a ponta do cetro, e o soberano lhe ofereceu até a metade do reino."
+  ],
+  "ref": "Ester 5:1-3",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p2\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "No",
+    "t": 0.0,
+    "d": 0.18
+   },
+   {
+    "w": "terceiro",
+    "t": 0.18,
+    "d": 0.88
+   },
+   {
+    "w": "dia,",
+    "t": 1.06,
+    "d": 0.46
+   },
+   {
+    "w": "Ester",
+    "t": 1.52,
+    "d": 0.9
+   },
+   {
+    "w": "vestiu",
+    "t": 2.42,
+    "d": 0.68
+   },
+   {
+    "w": "os",
+    "t": 3.1,
+    "d": 0.2
+   },
+   {
+    "w": "trajes",
+    "t": 3.3,
+    "d": 0.5
+   },
+   {
+    "w": "reais",
+    "t": 3.8,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 4.28,
+    "d": 0.7
+   },
+   {
+    "w": "se",
+    "t": 4.98,
+    "d": 0.12
+   },
+   {
+    "w": "pôs",
+    "t": 5.1,
+    "d": 0.4
+   },
+   {
+    "w": "no",
+    "t": 5.5,
+    "d": 0.08
+   },
+   {
+    "w": "pátio",
+    "t": 5.58,
+    "d": 0.54
+   },
+   {
+    "w": "interior",
+    "t": 6.12,
+    "d": 0.42
+   },
+   {
+    "w": "do",
+    "t": 6.54,
+    "d": 0.26
+   },
+   {
+    "w": "palácio.",
+    "t": 6.8,
+    "d": 1.06
+   },
+   {
+    "w": "Quando",
+    "t": 8.31,
+    "d": 0.26
+   },
+   {
+    "w": "o",
+    "t": 8.57,
+    "d": 0.2
+   },
+   {
+    "w": "rei",
+    "t": 8.77,
+    "d": 0.24
+   },
+   {
+    "w": "a",
+    "t": 9.01,
+    "d": 0.08
+   },
+   {
+    "w": "viu,",
+    "t": 9.09,
+    "d": 0.72
+   },
+   {
+    "w": "ela",
+    "t": 9.81,
+    "d": 0.12
+   },
+   {
+    "w": "encontrou",
+    "t": 9.93,
+    "d": 0.66
+   },
+   {
+    "w": "favor",
+    "t": 10.59,
+    "d": 0.42
+   },
+   {
+    "w": "diante",
+    "t": 11.01,
+    "d": 0.46
+   },
+   {
+    "w": "dele,",
+    "t": 11.47,
+    "d": 0.46
+   },
+   {
+    "w": "e",
+    "t": 11.93,
+    "d": 0.48
+   },
+   {
+    "w": "ele",
+    "t": 12.41,
+    "d": 0.26
+   },
+   {
+    "w": "lhe",
+    "t": 12.67,
+    "d": 0.2
+   },
+   {
+    "w": "estendeu",
+    "t": 12.87,
+    "d": 0.56
+   },
+   {
+    "w": "o",
+    "t": 13.43,
+    "d": 0.24
+   },
+   {
+    "w": "cetro",
+    "t": 13.67,
+    "d": 0.52
+   },
+   {
+    "w": "de",
+    "t": 14.19,
+    "d": 0.14
+   },
+   {
+    "w": "ouro.",
+    "t": 14.33,
+    "d": 0.7
+   },
+   {
+    "w": "Ela",
+    "t": 15.48,
+    "d": 0.16
+   },
+   {
+    "w": "então",
+    "t": 15.64,
+    "d": 0.38
+   },
+   {
+    "w": "tocou",
+    "t": 16.02,
+    "d": 0.48
+   },
+   {
+    "w": "a",
+    "t": 16.5,
+    "d": 0.16
+   },
+   {
+    "w": "ponta",
+    "t": 16.66,
+    "d": 0.4
+   },
+   {
+    "w": "do",
+    "t": 17.06,
+    "d": 0.1
+   },
+   {
+    "w": "cetro,",
+    "t": 17.16,
+    "d": 0.56
+   },
+   {
+    "w": "e",
+    "t": 17.72,
+    "d": 0.3
+   },
+   {
+    "w": "o",
+    "t": 18.02,
+    "d": 0.1
+   },
+   {
+    "w": "soberano",
+    "t": 18.12,
+    "d": 0.6
+   },
+   {
+    "w": "lhe",
+    "t": 18.72,
+    "d": 0.16
+   },
+   {
+    "w": "ofereceu",
+    "t": 18.88,
+    "d": 0.74
+   },
+   {
+    "w": "até",
+    "t": 19.62,
+    "d": 0.56
+   },
+   {
+    "w": "a",
+    "t": 20.18,
+    "d": 0.18
+   },
+   {
+    "w": "metade",
+    "t": 20.36,
+    "d": 0.58
+   },
+   {
+    "w": "do",
+    "t": 20.94,
+    "d": 0.18
+   },
+   {
+    "w": "reino.",
+    "t": 21.12,
+    "d": 0.4
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "Dois banquetes",
+  "texto": "Ester, porém, não fez logo o seu pedido e convidou o rei e Hamã para um banquete. Enquanto bebiam vinho, o monarca repetiu a pergunta, e ela os chamou para outra festa no dia seguinte. Hamã saiu alegre, mas se encheu de ira ao ver que Mardoqueu não se levantava diante dele.",
+  "frases": [
+   "Ester, porém, não fez logo o seu pedido e convidou o rei e Hamã para um banquete.",
+   "Enquanto bebiam vinho, o monarca repetiu a pergunta, e ela os chamou para outra festa no dia seguinte.",
+   "Hamã saiu alegre, mas se encheu de ira ao ver que Mardoqueu não se levantava diante dele."
+  ],
+  "ref": "Ester 5:4-9",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p2\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Ester,",
+    "t": 0.0,
+    "d": 0.78
+   },
+   {
+    "w": "porém,",
+    "t": 0.93,
+    "d": 0.58
+   },
+   {
+    "w": "não",
+    "t": 1.51,
+    "d": 0.06
+   },
+   {
+    "w": "fez",
+    "t": 1.57,
+    "d": 0.3
+   },
+   {
+    "w": "logo",
+    "t": 1.87,
+    "d": 0.46
+   },
+   {
+    "w": "o",
+    "t": 2.33,
+    "d": 0.12
+   },
+   {
+    "w": "seu",
+    "t": 2.45,
+    "d": 0.1
+   },
+   {
+    "w": "pedido",
+    "t": 2.55,
+    "d": 0.82
+   },
+   {
+    "w": "e",
+    "t": 3.37,
+    "d": 0.32
+   },
+   {
+    "w": "convidou",
+    "t": 3.69,
+    "d": 0.58
+   },
+   {
+    "w": "o",
+    "t": 4.27,
+    "d": 0.16
+   },
+   {
+    "w": "rei",
+    "t": 4.43,
+    "d": 0.52
+   },
+   {
+    "w": "e",
+    "t": 4.95,
+    "d": 0.14
+   },
+   {
+    "w": "Hamã",
+    "t": 5.09,
+    "d": 0.32
+   },
+   {
+    "w": "para",
+    "t": 5.41,
+    "d": 0.26
+   },
+   {
+    "w": "um",
+    "t": 5.67,
+    "d": 0.1
+   },
+   {
+    "w": "banquete.",
+    "t": 5.77,
+    "d": 1.22
+   },
+   {
+    "w": "Enquanto",
+    "t": 6.99,
+    "d": 0.56
+   },
+   {
+    "w": "bebiam",
+    "t": 8.0,
+    "d": 0.72
+   },
+   {
+    "w": "vinho,",
+    "t": 8.72,
+    "d": 0.86
+   },
+   {
+    "w": "o",
+    "t": 9.73,
+    "d": 0.05
+   },
+   {
+    "w": "monarca",
+    "t": 9.77,
+    "d": 0.5
+   },
+   {
+    "w": "repetiu",
+    "t": 10.27,
+    "d": 0.7
+   },
+   {
+    "w": "a",
+    "t": 10.97,
+    "d": 0.08
+   },
+   {
+    "w": "pergunta,",
+    "t": 11.05,
+    "d": 0.62
+   },
+   {
+    "w": "e",
+    "t": 11.67,
+    "d": 0.5
+   },
+   {
+    "w": "ela",
+    "t": 12.32,
+    "d": 0.16
+   },
+   {
+    "w": "os",
+    "t": 12.48,
+    "d": 0.12
+   },
+   {
+    "w": "chamou",
+    "t": 12.6,
+    "d": 0.44
+   },
+   {
+    "w": "para",
+    "t": 13.04,
+    "d": 0.22
+   },
+   {
+    "w": "outra",
+    "t": 13.26,
+    "d": 0.34
+   },
+   {
+    "w": "festa",
+    "t": 13.6,
+    "d": 0.52
+   },
+   {
+    "w": "no",
+    "t": 14.12,
+    "d": 0.18
+   },
+   {
+    "w": "dia",
+    "t": 14.3,
+    "d": 0.24
+   },
+   {
+    "w": "seguinte.",
+    "t": 14.54,
+    "d": 0.42
+   },
+   {
+    "w": "Hamã",
+    "t": 14.96,
+    "d": 0.88
+   },
+   {
+    "w": "saiu",
+    "t": 15.84,
+    "d": 0.38
+   },
+   {
+    "w": "alegre,",
+    "t": 16.22,
+    "d": 0.8
+   },
+   {
+    "w": "mas",
+    "t": 17.17,
+    "d": 0.14
+   },
+   {
+    "w": "se",
+    "t": 17.31,
+    "d": 0.24
+   },
+   {
+    "w": "encheu",
+    "t": 17.55,
+    "d": 0.56
+   },
+   {
+    "w": "de",
+    "t": 18.11,
+    "d": 0.18
+   },
+   {
+    "w": "ira",
+    "t": 18.29,
+    "d": 0.48
+   },
+   {
+    "w": "ao",
+    "t": 18.77,
+    "d": 0.18
+   },
+   {
+    "w": "ver",
+    "t": 18.95,
+    "d": 0.26
+   },
+   {
+    "w": "que",
+    "t": 19.21,
+    "d": 0.16
+   },
+   {
+    "w": "Mardoqueu",
+    "t": 19.37,
+    "d": 0.7
+   },
+   {
+    "w": "não",
+    "t": 20.07,
+    "d": 0.16
+   },
+   {
+    "w": "se",
+    "t": 20.23,
+    "d": 0.18
+   },
+   {
+    "w": "levantava",
+    "t": 20.41,
+    "d": 0.8
+   },
+   {
+    "w": "diante",
+    "t": 21.21,
+    "d": 0.44
+   },
+   {
+    "w": "dele.",
+    "t": 21.65,
+    "d": 0.4
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8,
+   9
+  ],
+  "titulo": "A noite sem sono",
+  "texto": "Naquela noite, o rei não conseguiu dormir e mandou que lessem para ele o livro das crônicas. Ali estava escrito que Mardoqueu denunciara uma conspiração contra o soberano, mas nada recebera em recompensa. Então o rei ordenou que o próprio Hamã conduzisse aquele homem pela praça da cidade, proclamando a sua honra.",
+  "frases": [
+   "Naquela noite, o rei não conseguiu dormir e mandou que lessem para ele o livro das crônicas.",
+   "Ali estava escrito que Mardoqueu denunciara uma conspiração contra o soberano, mas nada recebera em recompensa.",
+   "Então o rei ordenou que o próprio Hamã conduzisse aquele homem pela praça da cidade, proclamando a sua honra."
+  ],
+  "ref": "Ester 6:1-11",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p2\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Naquela",
+    "t": 0.0,
+    "d": 0.42
+   },
+   {
+    "w": "noite,",
+    "t": 0.42,
+    "d": 0.98
+   },
+   {
+    "w": "o",
+    "t": 1.4,
+    "d": 0.18
+   },
+   {
+    "w": "rei",
+    "t": 1.73,
+    "d": 0.24
+   },
+   {
+    "w": "não",
+    "t": 1.97,
+    "d": 0.12
+   },
+   {
+    "w": "conseguiu",
+    "t": 2.09,
+    "d": 0.58
+   },
+   {
+    "w": "dormir",
+    "t": 2.67,
+    "d": 0.4
+   },
+   {
+    "w": "e",
+    "t": 3.07,
+    "d": 0.56
+   },
+   {
+    "w": "mandou",
+    "t": 3.63,
+    "d": 0.36
+   },
+   {
+    "w": "que",
+    "t": 3.99,
+    "d": 0.18
+   },
+   {
+    "w": "lessem",
+    "t": 4.17,
+    "d": 0.44
+   },
+   {
+    "w": "para",
+    "t": 4.61,
+    "d": 0.26
+   },
+   {
+    "w": "ele",
+    "t": 4.87,
+    "d": 0.28
+   },
+   {
+    "w": "o",
+    "t": 5.15,
+    "d": 0.12
+   },
+   {
+    "w": "livro",
+    "t": 5.27,
+    "d": 0.36
+   },
+   {
+    "w": "das",
+    "t": 5.63,
+    "d": 0.24
+   },
+   {
+    "w": "crônicas.",
+    "t": 5.87,
+    "d": 1.74
+   },
+   {
+    "w": "Ali",
+    "t": 8.06,
+    "d": 0.24
+   },
+   {
+    "w": "estava",
+    "t": 8.3,
+    "d": 0.3
+   },
+   {
+    "w": "escrito",
+    "t": 8.6,
+    "d": 0.46
+   },
+   {
+    "w": "que",
+    "t": 9.06,
+    "d": 0.28
+   },
+   {
+    "w": "Mardoqueu",
+    "t": 9.34,
+    "d": 0.66
+   },
+   {
+    "w": "denunciara",
+    "t": 10.0,
+    "d": 0.8
+   },
+   {
+    "w": "uma",
+    "t": 10.8,
+    "d": 0.48
+   },
+   {
+    "w": "conspiração",
+    "t": 11.28,
+    "d": 1.06
+   },
+   {
+    "w": "contra",
+    "t": 12.34,
+    "d": 0.44
+   },
+   {
+    "w": "o",
+    "t": 12.78,
+    "d": 0.12
+   },
+   {
+    "w": "soberano,",
+    "t": 12.9,
+    "d": 1.18
+   },
+   {
+    "w": "mas",
+    "t": 14.08,
+    "d": 0.26
+   },
+   {
+    "w": "nada",
+    "t": 14.49,
+    "d": 0.48
+   },
+   {
+    "w": "recebera",
+    "t": 14.97,
+    "d": 0.82
+   },
+   {
+    "w": "em",
+    "t": 15.79,
+    "d": 0.1
+   },
+   {
+    "w": "recompensa.",
+    "t": 15.89,
+    "d": 1.58
+   },
+   {
+    "w": "Então",
+    "t": 17.92,
+    "d": 0.42
+   },
+   {
+    "w": "o",
+    "t": 18.34,
+    "d": 0.24
+   },
+   {
+    "w": "rei",
+    "t": 18.58,
+    "d": 0.22
+   },
+   {
+    "w": "ordenou",
+    "t": 18.8,
+    "d": 0.56
+   },
+   {
+    "w": "que",
+    "t": 19.36,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 19.52,
+    "d": 0.1
+   },
+   {
+    "w": "próprio",
+    "t": 19.62,
+    "d": 0.5
+   },
+   {
+    "w": "Hamã",
+    "t": 20.12,
+    "d": 0.32
+   },
+   {
+    "w": "conduzisse",
+    "t": 20.44,
+    "d": 1.0
+   },
+   {
+    "w": "aquele",
+    "t": 21.44,
+    "d": 0.26
+   },
+   {
+    "w": "homem",
+    "t": 21.7,
+    "d": 0.44
+   },
+   {
+    "w": "pela",
+    "t": 22.14,
+    "d": 0.4
+   },
+   {
+    "w": "praça",
+    "t": 22.54,
+    "d": 0.68
+   },
+   {
+    "w": "da",
+    "t": 23.22,
+    "d": 0.14
+   },
+   {
+    "w": "cidade,",
+    "t": 23.36,
+    "d": 1.0
+   },
+   {
+    "w": "proclamando",
+    "t": 24.51,
+    "d": 0.84
+   },
+   {
+    "w": "a",
+    "t": 25.35,
+    "d": 0.12
+   },
+   {
+    "w": "sua",
+    "t": 25.47,
+    "d": 0.24
+   },
+   {
+    "w": "honra.",
+    "t": 25.71,
+    "d": 0.48
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   10,
+   11,
+   12
+  ],
+  "titulo": "A queda de Hamã",
+  "texto": "No segundo banquete, Ester suplicou ao rei que poupasse a sua vida e a do seu povo, destinado à destruição. Quando ele quis saber quem ousara tramar aquilo, ela respondeu que o inimigo era o perverso Hamã. Assim, o perseguidor foi pendurado na mesma forca que ele preparara para Mardoqueu.",
+  "frases": [
+   "No segundo banquete, Ester suplicou ao rei que poupasse a sua vida e a do seu povo, destinado à destruição.",
+   "Quando ele quis saber quem ousara tramar aquilo, ela respondeu que o inimigo era o perverso Hamã.",
+   "Assim, o perseguidor foi pendurado na mesma forca que ele preparara para Mardoqueu."
+  ],
+  "ref": "Ester 7:3-10",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p2\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "No",
+    "t": 0.0,
+    "d": 0.18
+   },
+   {
+    "w": "segundo",
+    "t": 0.18,
+    "d": 0.5
+   },
+   {
+    "w": "banquete,",
+    "t": 0.68,
+    "d": 0.78
+   },
+   {
+    "w": "Ester",
+    "t": 1.46,
+    "d": 0.82
+   },
+   {
+    "w": "suplicou",
+    "t": 2.43,
+    "d": 0.84
+   },
+   {
+    "w": "ao",
+    "t": 3.27,
+    "d": 0.2
+   },
+   {
+    "w": "rei",
+    "t": 3.47,
+    "d": 0.34
+   },
+   {
+    "w": "que",
+    "t": 3.81,
+    "d": 0.14
+   },
+   {
+    "w": "poupasse",
+    "t": 3.95,
+    "d": 0.7
+   },
+   {
+    "w": "a",
+    "t": 4.65,
+    "d": 0.14
+   },
+   {
+    "w": "sua",
+    "t": 4.79,
+    "d": 0.18
+   },
+   {
+    "w": "vida",
+    "t": 4.97,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 5.45,
+    "d": 0.54
+   },
+   {
+    "w": "a",
+    "t": 5.99,
+    "d": 0.08
+   },
+   {
+    "w": "do",
+    "t": 6.07,
+    "d": 0.16
+   },
+   {
+    "w": "seu",
+    "t": 6.23,
+    "d": 0.18
+   },
+   {
+    "w": "povo,",
+    "t": 6.41,
+    "d": 0.84
+   },
+   {
+    "w": "destinado",
+    "t": 7.4,
+    "d": 0.76
+   },
+   {
+    "w": "à",
+    "t": 8.16,
+    "d": 0.12
+   },
+   {
+    "w": "destruição.",
+    "t": 8.28,
+    "d": 1.48
+   },
+   {
+    "w": "Quando",
+    "t": 10.21,
+    "d": 0.16
+   },
+   {
+    "w": "ele",
+    "t": 10.37,
+    "d": 0.18
+   },
+   {
+    "w": "quis",
+    "t": 10.55,
+    "d": 0.24
+   },
+   {
+    "w": "saber",
+    "t": 10.79,
+    "d": 0.4
+   },
+   {
+    "w": "quem",
+    "t": 11.19,
+    "d": 0.28
+   },
+   {
+    "w": "ousara",
+    "t": 11.47,
+    "d": 0.54
+   },
+   {
+    "w": "tramar",
+    "t": 12.01,
+    "d": 0.54
+   },
+   {
+    "w": "aquilo,",
+    "t": 12.55,
+    "d": 0.82
+   },
+   {
+    "w": "ela",
+    "t": 13.52,
+    "d": 0.14
+   },
+   {
+    "w": "respondeu",
+    "t": 13.66,
+    "d": 0.68
+   },
+   {
+    "w": "que",
+    "t": 14.34,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 14.5,
+    "d": 0.1
+   },
+   {
+    "w": "inimigo",
+    "t": 14.6,
+    "d": 0.56
+   },
+   {
+    "w": "era",
+    "t": 15.16,
+    "d": 0.18
+   },
+   {
+    "w": "o",
+    "t": 15.34,
+    "d": 0.1
+   },
+   {
+    "w": "perverso",
+    "t": 15.44,
+    "d": 0.66
+   },
+   {
+    "w": "Hamã.",
+    "t": 16.1,
+    "d": 0.86
+   },
+   {
+    "w": "Assim,",
+    "t": 17.41,
+    "d": 0.82
+   },
+   {
+    "w": "o",
+    "t": 18.38,
+    "d": 0.06
+   },
+   {
+    "w": "perseguidor",
+    "t": 18.44,
+    "d": 0.68
+   },
+   {
+    "w": "foi",
+    "t": 19.12,
+    "d": 0.2
+   },
+   {
+    "w": "pendurado",
+    "t": 19.32,
+    "d": 0.66
+   },
+   {
+    "w": "na",
+    "t": 19.98,
+    "d": 0.18
+   },
+   {
+    "w": "mesma",
+    "t": 20.16,
+    "d": 0.32
+   },
+   {
+    "w": "forca",
+    "t": 20.48,
+    "d": 0.62
+   },
+   {
+    "w": "que",
+    "t": 21.1,
+    "d": 0.16
+   },
+   {
+    "w": "ele",
+    "t": 21.26,
+    "d": 0.12
+   },
+   {
+    "w": "preparara",
+    "t": 21.38,
+    "d": 0.72
+   },
+   {
+    "w": "para",
+    "t": 22.1,
+    "d": 0.22
+   },
+   {
+    "w": "Mardoqueu.",
+    "t": 22.32,
+    "d": 0.78
+   }
+  ]
+ },
+ {
+  "b": 5,
+  "cenas": [
+   13,
+   14,
+   15
+  ],
+  "titulo": "Da tristeza à alegria",
+  "texto": "Como o primeiro decreto não podia ser revogado, o rei permitiu que os judeus defendessem a própria vida. Depois do livramento, Mardoqueu ordenou que celebrassem o Purim, lembrando o tempo em que o luto se transformou em festa. Deus não é nomeado nesse livro, mas a sua mão guiou cada passo na hora certa.",
+  "frases": [
+   "Como o primeiro decreto não podia ser revogado, o rei permitiu que os judeus defendessem a própria vida.",
+   "Depois do livramento, Mardoqueu ordenou que celebrassem o Purim, lembrando o tempo em que o luto se transformou em festa.",
+   "Deus não é nomeado nesse livro, mas a sua mão guiou cada passo na hora certa."
+  ],
+  "ref": "Ester 8:8–9:22",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p2\\voz\\bloco05.wav",
+  "palavras": [
+   {
+    "w": "Como",
+    "t": 0.0,
+    "d": 0.32
+   },
+   {
+    "w": "o",
+    "t": 0.32,
+    "d": 0.28
+   },
+   {
+    "w": "primeiro",
+    "t": 0.6,
+    "d": 0.42
+   },
+   {
+    "w": "decreto",
+    "t": 1.02,
+    "d": 0.84
+   },
+   {
+    "w": "não",
+    "t": 1.86,
+    "d": 0.28
+   },
+   {
+    "w": "podia",
+    "t": 2.14,
+    "d": 0.54
+   },
+   {
+    "w": "ser",
+    "t": 2.68,
+    "d": 0.38
+   },
+   {
+    "w": "revogado,",
+    "t": 3.06,
+    "d": 1.32
+   },
+   {
+    "w": "o",
+    "t": 4.38,
+    "d": 0.08
+   },
+   {
+    "w": "rei",
+    "t": 4.46,
+    "d": 0.32
+   },
+   {
+    "w": "permitiu",
+    "t": 4.78,
+    "d": 0.8
+   },
+   {
+    "w": "que",
+    "t": 5.58,
+    "d": 0.24
+   },
+   {
+    "w": "os",
+    "t": 5.82,
+    "d": 0.24
+   },
+   {
+    "w": "judeus",
+    "t": 6.06,
+    "d": 0.52
+   },
+   {
+    "w": "defendessem",
+    "t": 6.58,
+    "d": 1.04
+   },
+   {
+    "w": "a",
+    "t": 7.62,
+    "d": 0.14
+   },
+   {
+    "w": "própria",
+    "t": 7.76,
+    "d": 0.42
+   },
+   {
+    "w": "vida.",
+    "t": 8.18,
+    "d": 1.4
+   },
+   {
+    "w": "Depois",
+    "t": 10.03,
+    "d": 0.38
+   },
+   {
+    "w": "do",
+    "t": 10.41,
+    "d": 0.26
+   },
+   {
+    "w": "livramento,",
+    "t": 10.67,
+    "d": 1.3
+   },
+   {
+    "w": "Mardoqueu",
+    "t": 11.97,
+    "d": 0.7
+   },
+   {
+    "w": "ordenou",
+    "t": 12.67,
+    "d": 0.56
+   },
+   {
+    "w": "que",
+    "t": 13.23,
+    "d": 0.2
+   },
+   {
+    "w": "celebrassem",
+    "t": 13.43,
+    "d": 0.96
+   },
+   {
+    "w": "o",
+    "t": 14.39,
+    "d": 0.1
+   },
+   {
+    "w": "Purim,",
+    "t": 14.49,
+    "d": 0.86
+   },
+   {
+    "w": "lembrando",
+    "t": 15.35,
+    "d": 0.66
+   },
+   {
+    "w": "o",
+    "t": 16.16,
+    "d": 0.2
+   },
+   {
+    "w": "tempo",
+    "t": 16.36,
+    "d": 0.38
+   },
+   {
+    "w": "em",
+    "t": 16.74,
+    "d": 0.24
+   },
+   {
+    "w": "que",
+    "t": 16.98,
+    "d": 0.14
+   },
+   {
+    "w": "o",
+    "t": 17.12,
+    "d": 0.18
+   },
+   {
+    "w": "luto",
+    "t": 17.3,
+    "d": 0.38
+   },
+   {
+    "w": "se",
+    "t": 17.68,
+    "d": 0.3
+   },
+   {
+    "w": "transformou",
+    "t": 17.98,
+    "d": 0.98
+   },
+   {
+    "w": "em",
+    "t": 18.96,
+    "d": 0.2
+   },
+   {
+    "w": "festa.",
+    "t": 19.16,
+    "d": 1.32
+   },
+   {
+    "w": "Deus",
+    "t": 20.93,
+    "d": 0.3
+   },
+   {
+    "w": "não",
+    "t": 21.23,
+    "d": 0.3
+   },
+   {
+    "w": "é",
+    "t": 21.53,
+    "d": 0.18
+   },
+   {
+    "w": "nomeado",
+    "t": 21.71,
+    "d": 0.66
+   },
+   {
+    "w": "nesse",
+    "t": 22.37,
+    "d": 0.3
+   },
+   {
+    "w": "livro,",
+    "t": 22.67,
+    "d": 1.06
+   },
+   {
+    "w": "mas",
+    "t": 23.88,
+    "d": 0.24
+   },
+   {
+    "w": "a",
+    "t": 24.12,
+    "d": 0.18
+   },
+   {
+    "w": "sua",
+    "t": 24.3,
+    "d": 0.28
+   },
+   {
+    "w": "mão",
+    "t": 24.58,
+    "d": 0.32
+   },
+   {
+    "w": "guiou",
+    "t": 24.9,
+    "d": 0.48
+   },
+   {
+    "w": "cada",
+    "t": 25.38,
+    "d": 0.5
+   },
+   {
+    "w": "passo",
+    "t": 25.88,
+    "d": 0.64
+   },
+   {
+    "w": "na",
+    "t": 26.52,
+    "d": 0.24
+   },
+   {
+    "w": "hora",
+    "t": 26.76,
+    "d": 0.22
+   },
+   {
+    "w": "certa.",
+    "t": 26.98,
+    "d": 0.42
+   }
+  ]
+ }
+]

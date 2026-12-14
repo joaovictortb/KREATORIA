@@ -1,0 +1,72 @@
+{
+ "slug": "reel-efesios-v3",
+ "ref": "Efésios 4:32 · ARC",
+ "audio_source": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\narracao.m4a",
+ "blocks": [
+  {
+   "narr": "Perdão não é sentimento. É decisão.",
+   "kick": "Carta aos Efésios · capítulo 4",
+   "big": [
+    "Perdoar é",
+    "se libertar."
+   ],
+   "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\cena0.jpg",
+   "credit": "Gustave Doré · Davi e Jônatas · domínio público"
+  },
+  {
+   "narr": "Machucar é humano. Guardar a mágoa é escolha. E escolha se desfaz.",
+   "kick": "O peso da mágoa",
+   "big": [
+    "Machucar é humano.",
+    "Guardar é escolha."
+   ],
+   "small": "E toda escolha pode se desfazer hoje.",
+   "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\cena1.jpg",
+   "credit": "Gustave Doré · O Beijo de Judas · domínio público"
+  },
+  {
+   "narr": "Antes, sede uns para com os outros benignos, misericordiosos,",
+   "kick": "Efésios 4:32 · ARC",
+   "quote": true,
+   "big": [
+    "Antes, sede uns para com os outros benignos, misericordiosos,"
+   ],
+   "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\cena2.jpg",
+   "credit": "Rembrandt · O Retorno do Filho Pródigo · domínio público"
+  },
+  {
+   "narr": "perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.",
+   "kick": "Como Deus perdoou",
+   "quote": true,
+   "big": [
+    "perdoando-vos uns aos outros,",
+    "como também Deus vos perdoou em Cristo."
+   ],
+   "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\cena4.jpg",
+   "credit": "Albrecht Dürer · Mãos em Oração · domínio público"
+  },
+  {
+   "narr": "Se Deus perdoou você, comece por perdoar quem está perto.",
+   "kick": "Como começar",
+   "big": [
+    "Comece por quem",
+    "está perto."
+   ],
+   "small": "Em casa, no trabalho, naquela conversa pendente.",
+   "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\cena3.jpg",
+   "credit": "Jan Steen · A Oração em Família · domínio público"
+  },
+  {
+   "kind": "outro",
+   "narr": "Salve pra lembrar disso quando a mágoa bater."
+  }
+ ],
+ "chunks": [
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b0_Charon_t115.mp3",
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b1_Charon_t115.mp3",
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b2a_Charon_t115.mp3",
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b2b_Charon_t115.mp3",
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b3_Charon_t115.mp3",
+  "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\sex_b4_Charon_t115.mp3"
+ ]
+}

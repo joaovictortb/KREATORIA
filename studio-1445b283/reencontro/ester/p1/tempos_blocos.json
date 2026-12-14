@@ -1,0 +1,1401 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "Uma órfã em Susã",
+  "texto": "Na cidade de Susã vivia um judeu chamado Mardoqueu, da tribo de Benjamim. Ele criava Hadassa, também chamada Ester, sua prima, que não tinha pai nem mãe. Quando os pais dela morreram, o primo a tomou como filha, e a jovem cresceu formosa e de belo semblante.",
+  "frases": [
+   "Na cidade de Susã vivia um judeu chamado Mardoqueu, da tribo de Benjamim.",
+   "Ele criava Hadassa, também chamada Ester, sua prima, que não tinha pai nem mãe.",
+   "Quando os pais dela morreram, o primo a tomou como filha, e a jovem cresceu formosa e de belo semblante."
+  ],
+  "ref": "Ester 2:5-7",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p1\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "Na",
+    "t": 0.0,
+    "d": 0.14
+   },
+   {
+    "w": "cidade",
+    "t": 0.14,
+    "d": 0.46
+   },
+   {
+    "w": "de",
+    "t": 0.6,
+    "d": 0.24
+   },
+   {
+    "w": "Susã",
+    "t": 0.84,
+    "d": 0.6
+   },
+   {
+    "w": "vivia",
+    "t": 1.44,
+    "d": 0.6
+   },
+   {
+    "w": "um",
+    "t": 2.04,
+    "d": 0.14
+   },
+   {
+    "w": "judeu",
+    "t": 2.18,
+    "d": 0.42
+   },
+   {
+    "w": "chamado",
+    "t": 2.6,
+    "d": 0.42
+   },
+   {
+    "w": "Mardoqueu,",
+    "t": 3.02,
+    "d": 1.38
+   },
+   {
+    "w": "da",
+    "t": 4.4,
+    "d": 0.2
+   },
+   {
+    "w": "tribo",
+    "t": 4.75,
+    "d": 0.46
+   },
+   {
+    "w": "de",
+    "t": 5.21,
+    "d": 0.14
+   },
+   {
+    "w": "Benjamim.",
+    "t": 5.35,
+    "d": 1.36
+   },
+   {
+    "w": "Ele",
+    "t": 7.16,
+    "d": 0.12
+   },
+   {
+    "w": "criava",
+    "t": 7.28,
+    "d": 0.54
+   },
+   {
+    "w": "Hadassa,",
+    "t": 7.82,
+    "d": 0.96
+   },
+   {
+    "w": "também",
+    "t": 8.93,
+    "d": 0.22
+   },
+   {
+    "w": "chamada",
+    "t": 9.15,
+    "d": 0.6
+   },
+   {
+    "w": "Ester,",
+    "t": 9.75,
+    "d": 0.86
+   },
+   {
+    "w": "sua",
+    "t": 10.61,
+    "d": 0.2
+   },
+   {
+    "w": "prima,",
+    "t": 10.81,
+    "d": 0.86
+   },
+   {
+    "w": "que",
+    "t": 11.82,
+    "d": 0.1
+   },
+   {
+    "w": "não",
+    "t": 11.92,
+    "d": 0.16
+   },
+   {
+    "w": "tinha",
+    "t": 12.08,
+    "d": 0.34
+   },
+   {
+    "w": "pai",
+    "t": 12.42,
+    "d": 0.34
+   },
+   {
+    "w": "nem",
+    "t": 12.76,
+    "d": 0.2
+   },
+   {
+    "w": "mãe.",
+    "t": 12.96,
+    "d": 0.98
+   },
+   {
+    "w": "Quando",
+    "t": 14.39,
+    "d": 0.18
+   },
+   {
+    "w": "os",
+    "t": 14.57,
+    "d": 0.22
+   },
+   {
+    "w": "pais",
+    "t": 14.79,
+    "d": 0.24
+   },
+   {
+    "w": "dela",
+    "t": 15.03,
+    "d": 0.34
+   },
+   {
+    "w": "morreram,",
+    "t": 15.37,
+    "d": 0.96
+   },
+   {
+    "w": "o",
+    "t": 16.48,
+    "d": 0.06
+   },
+   {
+    "w": "primo",
+    "t": 16.54,
+    "d": 0.34
+   },
+   {
+    "w": "a",
+    "t": 16.88,
+    "d": 0.16
+   },
+   {
+    "w": "tomou",
+    "t": 17.04,
+    "d": 0.4
+   },
+   {
+    "w": "como",
+    "t": 17.44,
+    "d": 0.26
+   },
+   {
+    "w": "filha,",
+    "t": 17.7,
+    "d": 0.64
+   },
+   {
+    "w": "e",
+    "t": 18.34,
+    "d": 0.28
+   },
+   {
+    "w": "a",
+    "t": 18.77,
+    "d": 0.1
+   },
+   {
+    "w": "jovem",
+    "t": 18.87,
+    "d": 0.42
+   },
+   {
+    "w": "cresceu",
+    "t": 19.29,
+    "d": 0.48
+   },
+   {
+    "w": "formosa",
+    "t": 19.77,
+    "d": 0.72
+   },
+   {
+    "w": "e",
+    "t": 20.49,
+    "d": 0.2
+   },
+   {
+    "w": "de",
+    "t": 20.69,
+    "d": 0.1
+   },
+   {
+    "w": "belo",
+    "t": 20.79,
+    "d": 0.32
+   },
+   {
+    "w": "semblante.",
+    "t": 21.11,
+    "d": 0.68
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "Escolhida para ser rainha",
+  "texto": "Muitas moças foram reunidas na fortaleza de Susã, e Ester também foi levada à casa do rei. A jovem, porém, não revelou a que povo pertencia, pois Mardoqueu lhe ordenara guardar segredo. Com o tempo, o rei a amou mais do que a todas e a fez rainha.",
+  "frases": [
+   "Muitas moças foram reunidas na fortaleza de Susã, e Ester também foi levada à casa do rei.",
+   "A jovem, porém, não revelou a que povo pertencia, pois Mardoqueu lhe ordenara guardar segredo.",
+   "Com o tempo, o rei a amou mais do que a todas e a fez rainha."
+  ],
+  "ref": "Ester 2:8-17",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p1\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Muitas",
+    "t": 0.0,
+    "d": 0.48
+   },
+   {
+    "w": "moças",
+    "t": 0.48,
+    "d": 0.48
+   },
+   {
+    "w": "foram",
+    "t": 0.96,
+    "d": 0.4
+   },
+   {
+    "w": "reunidas",
+    "t": 1.36,
+    "d": 0.7
+   },
+   {
+    "w": "na",
+    "t": 2.06,
+    "d": 0.22
+   },
+   {
+    "w": "fortaleza",
+    "t": 2.28,
+    "d": 0.78
+   },
+   {
+    "w": "de",
+    "t": 3.06,
+    "d": 0.16
+   },
+   {
+    "w": "Susã,",
+    "t": 3.22,
+    "d": 1.54
+   },
+   {
+    "w": "e",
+    "t": 4.91,
+    "d": 0.12
+   },
+   {
+    "w": "Ester",
+    "t": 5.03,
+    "d": 0.4
+   },
+   {
+    "w": "também",
+    "t": 5.43,
+    "d": 0.56
+   },
+   {
+    "w": "foi",
+    "t": 5.99,
+    "d": 0.34
+   },
+   {
+    "w": "levada",
+    "t": 6.33,
+    "d": 0.54
+   },
+   {
+    "w": "à",
+    "t": 6.87,
+    "d": 0.16
+   },
+   {
+    "w": "casa",
+    "t": 7.03,
+    "d": 0.22
+   },
+   {
+    "w": "do",
+    "t": 7.25,
+    "d": 0.22
+   },
+   {
+    "w": "rei.",
+    "t": 7.47,
+    "d": 1.28
+   },
+   {
+    "w": "A",
+    "t": 9.2,
+    "d": 0.12
+   },
+   {
+    "w": "jovem,",
+    "t": 9.32,
+    "d": 0.46
+   },
+   {
+    "w": "porém,",
+    "t": 9.78,
+    "d": 1.0
+   },
+   {
+    "w": "não",
+    "t": 10.93,
+    "d": 0.14
+   },
+   {
+    "w": "revelou",
+    "t": 11.07,
+    "d": 0.56
+   },
+   {
+    "w": "a",
+    "t": 11.63,
+    "d": 0.16
+   },
+   {
+    "w": "que",
+    "t": 11.79,
+    "d": 0.1
+   },
+   {
+    "w": "povo",
+    "t": 11.89,
+    "d": 0.32
+   },
+   {
+    "w": "pertencia,",
+    "t": 12.21,
+    "d": 1.38
+   },
+   {
+    "w": "pois",
+    "t": 13.59,
+    "d": 0.22
+   },
+   {
+    "w": "Mardoqueu",
+    "t": 13.96,
+    "d": 0.78
+   },
+   {
+    "w": "lhe",
+    "t": 14.74,
+    "d": 0.12
+   },
+   {
+    "w": "ordenara",
+    "t": 14.86,
+    "d": 0.58
+   },
+   {
+    "w": "guardar",
+    "t": 15.44,
+    "d": 0.5
+   },
+   {
+    "w": "segredo.",
+    "t": 15.94,
+    "d": 1.32
+   },
+   {
+    "w": "Com",
+    "t": 17.71,
+    "d": 0.2
+   },
+   {
+    "w": "o",
+    "t": 17.91,
+    "d": 0.12
+   },
+   {
+    "w": "tempo,",
+    "t": 18.03,
+    "d": 0.9
+   },
+   {
+    "w": "o",
+    "t": 19.08,
+    "d": 0.26
+   },
+   {
+    "w": "rei",
+    "t": 19.34,
+    "d": 0.38
+   },
+   {
+    "w": "a",
+    "t": 19.72,
+    "d": 0.14
+   },
+   {
+    "w": "amou",
+    "t": 19.86,
+    "d": 0.3
+   },
+   {
+    "w": "mais",
+    "t": 20.16,
+    "d": 0.32
+   },
+   {
+    "w": "do",
+    "t": 20.48,
+    "d": 0.16
+   },
+   {
+    "w": "que",
+    "t": 20.64,
+    "d": 0.14
+   },
+   {
+    "w": "a",
+    "t": 20.78,
+    "d": 0.12
+   },
+   {
+    "w": "todas",
+    "t": 20.9,
+    "d": 0.4
+   },
+   {
+    "w": "e",
+    "t": 21.3,
+    "d": 0.56
+   },
+   {
+    "w": "a",
+    "t": 21.86,
+    "d": 0.08
+   },
+   {
+    "w": "fez",
+    "t": 21.94,
+    "d": 0.28
+   },
+   {
+    "w": "rainha.",
+    "t": 22.22,
+    "d": 0.6
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "titulo": "O decreto de Hamã",
+  "texto": "Depois disso, o rei Assuero engrandeceu Hamã acima de todos os príncipes. Mardoqueu, porém, não se inclinava nem se prostrava diante dele. Então Hamã se encheu de furor e procurou destruir todos os judeus. Assim, cartas seladas com o anel real seguiram para as províncias, ordenando o extermínio deles num só dia.",
+  "frases": [
+   "Depois disso, o rei Assuero engrandeceu Hamã acima de todos os príncipes.",
+   "Mardoqueu, porém, não se inclinava nem se prostrava diante dele.",
+   "Então Hamã se encheu de furor e procurou destruir todos os judeus.",
+   "Assim, cartas seladas com o anel real seguiram para as províncias, ordenando o extermínio deles num só dia."
+  ],
+  "ref": "Ester 3:1-13",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p1\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Depois",
+    "t": 0.0,
+    "d": 0.24
+   },
+   {
+    "w": "disso,",
+    "t": 0.24,
+    "d": 0.92
+   },
+   {
+    "w": "o",
+    "t": 1.16,
+    "d": 0.2
+   },
+   {
+    "w": "rei",
+    "t": 1.51,
+    "d": 0.24
+   },
+   {
+    "w": "Assuero",
+    "t": 1.75,
+    "d": 0.48
+   },
+   {
+    "w": "engrandeceu",
+    "t": 2.23,
+    "d": 0.62
+   },
+   {
+    "w": "Hamã",
+    "t": 2.85,
+    "d": 0.28
+   },
+   {
+    "w": "acima",
+    "t": 3.13,
+    "d": 0.54
+   },
+   {
+    "w": "de",
+    "t": 3.67,
+    "d": 0.16
+   },
+   {
+    "w": "todos",
+    "t": 3.83,
+    "d": 0.26
+   },
+   {
+    "w": "os",
+    "t": 4.09,
+    "d": 0.3
+   },
+   {
+    "w": "príncipes.",
+    "t": 4.39,
+    "d": 1.04
+   },
+   {
+    "w": "Mardoqueu,",
+    "t": 5.88,
+    "d": 0.62
+   },
+   {
+    "w": "porém,",
+    "t": 6.5,
+    "d": 0.42
+   },
+   {
+    "w": "não",
+    "t": 7.07,
+    "d": 0.14
+   },
+   {
+    "w": "se",
+    "t": 7.21,
+    "d": 0.22
+   },
+   {
+    "w": "inclinava",
+    "t": 7.43,
+    "d": 0.6
+   },
+   {
+    "w": "nem",
+    "t": 8.03,
+    "d": 0.24
+   },
+   {
+    "w": "se",
+    "t": 8.27,
+    "d": 0.2
+   },
+   {
+    "w": "prostrava",
+    "t": 8.47,
+    "d": 0.64
+   },
+   {
+    "w": "diante",
+    "t": 9.11,
+    "d": 0.34
+   },
+   {
+    "w": "dele.",
+    "t": 9.45,
+    "d": 0.72
+   },
+   {
+    "w": "Então",
+    "t": 10.17,
+    "d": 0.28
+   },
+   {
+    "w": "Hamã",
+    "t": 10.9,
+    "d": 0.28
+   },
+   {
+    "w": "se",
+    "t": 11.18,
+    "d": 0.26
+   },
+   {
+    "w": "encheu",
+    "t": 11.44,
+    "d": 0.4
+   },
+   {
+    "w": "de",
+    "t": 11.84,
+    "d": 0.06
+   },
+   {
+    "w": "furor",
+    "t": 11.9,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 12.38,
+    "d": 0.34
+   },
+   {
+    "w": "procurou",
+    "t": 12.72,
+    "d": 0.48
+   },
+   {
+    "w": "destruir",
+    "t": 13.2,
+    "d": 0.58
+   },
+   {
+    "w": "todos",
+    "t": 13.78,
+    "d": 0.34
+   },
+   {
+    "w": "os",
+    "t": 14.12,
+    "d": 0.3
+   },
+   {
+    "w": "judeus.",
+    "t": 14.42,
+    "d": 0.84
+   },
+   {
+    "w": "Assim,",
+    "t": 15.26,
+    "d": 0.78
+   },
+   {
+    "w": "cartas",
+    "t": 16.64,
+    "d": 0.38
+   },
+   {
+    "w": "seladas",
+    "t": 17.02,
+    "d": 0.54
+   },
+   {
+    "w": "com",
+    "t": 17.56,
+    "d": 0.22
+   },
+   {
+    "w": "o",
+    "t": 17.78,
+    "d": 0.14
+   },
+   {
+    "w": "anel",
+    "t": 17.92,
+    "d": 0.28
+   },
+   {
+    "w": "real",
+    "t": 18.2,
+    "d": 0.28
+   },
+   {
+    "w": "seguiram",
+    "t": 18.48,
+    "d": 0.58
+   },
+   {
+    "w": "para",
+    "t": 19.06,
+    "d": 0.2
+   },
+   {
+    "w": "as",
+    "t": 19.26,
+    "d": 0.14
+   },
+   {
+    "w": "províncias,",
+    "t": 19.4,
+    "d": 0.98
+   },
+   {
+    "w": "ordenando",
+    "t": 20.53,
+    "d": 0.66
+   },
+   {
+    "w": "o",
+    "t": 21.19,
+    "d": 0.12
+   },
+   {
+    "w": "extermínio",
+    "t": 21.31,
+    "d": 0.6
+   },
+   {
+    "w": "deles",
+    "t": 21.91,
+    "d": 0.3
+   },
+   {
+    "w": "num",
+    "t": 22.21,
+    "d": 0.24
+   },
+   {
+    "w": "só",
+    "t": 22.45,
+    "d": 0.36
+   },
+   {
+    "w": "dia.",
+    "t": 22.81,
+    "d": 0.38
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   11,
+   12,
+   13
+  ],
+  "titulo": "O clamor de Mardoqueu",
+  "texto": "Ao saber disso, Mardoqueu rasgou as vestes, cobriu-se de pano de saco e cinza e clamou com amargura. Depois, enviou à rainha uma cópia do decreto, pedindo que intercedesse por seu povo. Ester, porém, respondeu que quem entrasse sem ser chamado morreria, salvo se o rei estendesse o cetro de ouro.",
+  "frases": [
+   "Ao saber disso, Mardoqueu rasgou as vestes, cobriu-se de pano de saco e cinza e clamou com amargura.",
+   "Depois, enviou à rainha uma cópia do decreto, pedindo que intercedesse por seu povo.",
+   "Ester, porém, respondeu que quem entrasse sem ser chamado morreria, salvo se o rei estendesse o cetro de ouro."
+  ],
+  "ref": "Ester 4:1-11",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p1\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "Ao",
+    "t": 0.0,
+    "d": 0.16
+   },
+   {
+    "w": "saber",
+    "t": 0.16,
+    "d": 0.36
+   },
+   {
+    "w": "disso,",
+    "t": 0.52,
+    "d": 0.46
+   },
+   {
+    "w": "Mardoqueu",
+    "t": 0.98,
+    "d": 1.0
+   },
+   {
+    "w": "rasgou",
+    "t": 1.98,
+    "d": 0.6
+   },
+   {
+    "w": "as",
+    "t": 2.58,
+    "d": 0.22
+   },
+   {
+    "w": "vestes,",
+    "t": 2.8,
+    "d": 0.56
+   },
+   {
+    "w": "cobriu-se",
+    "t": 3.36,
+    "d": 0.94
+   },
+   {
+    "w": "de",
+    "t": 4.3,
+    "d": 0.16
+   },
+   {
+    "w": "pano",
+    "t": 4.46,
+    "d": 0.34
+   },
+   {
+    "w": "de",
+    "t": 4.8,
+    "d": 0.12
+   },
+   {
+    "w": "saco",
+    "t": 4.92,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 5.4,
+    "d": 0.06
+   },
+   {
+    "w": "cinza",
+    "t": 5.46,
+    "d": 0.8
+   },
+   {
+    "w": "e",
+    "t": 6.26,
+    "d": 0.06
+   },
+   {
+    "w": "clamou",
+    "t": 6.32,
+    "d": 0.42
+   },
+   {
+    "w": "com",
+    "t": 6.74,
+    "d": 0.18
+   },
+   {
+    "w": "amargura.",
+    "t": 6.92,
+    "d": 1.12
+   },
+   {
+    "w": "Depois,",
+    "t": 8.49,
+    "d": 0.36
+   },
+   {
+    "w": "enviou",
+    "t": 8.85,
+    "d": 0.82
+   },
+   {
+    "w": "à",
+    "t": 9.67,
+    "d": 0.16
+   },
+   {
+    "w": "rainha",
+    "t": 9.83,
+    "d": 0.52
+   },
+   {
+    "w": "uma",
+    "t": 10.35,
+    "d": 0.38
+   },
+   {
+    "w": "cópia",
+    "t": 10.73,
+    "d": 0.56
+   },
+   {
+    "w": "do",
+    "t": 11.29,
+    "d": 0.14
+   },
+   {
+    "w": "decreto,",
+    "t": 11.43,
+    "d": 0.92
+   },
+   {
+    "w": "pedindo",
+    "t": 12.5,
+    "d": 0.46
+   },
+   {
+    "w": "que",
+    "t": 12.96,
+    "d": 0.18
+   },
+   {
+    "w": "intercedesse",
+    "t": 13.14,
+    "d": 0.84
+   },
+   {
+    "w": "por",
+    "t": 13.98,
+    "d": 0.24
+   },
+   {
+    "w": "seu",
+    "t": 14.22,
+    "d": 0.16
+   },
+   {
+    "w": "povo.",
+    "t": 14.38,
+    "d": 0.44
+   },
+   {
+    "w": "Ester,",
+    "t": 14.82,
+    "d": 1.24
+   },
+   {
+    "w": "porém,",
+    "t": 16.06,
+    "d": 0.62
+   },
+   {
+    "w": "respondeu",
+    "t": 16.83,
+    "d": 0.62
+   },
+   {
+    "w": "que",
+    "t": 17.45,
+    "d": 0.16
+   },
+   {
+    "w": "quem",
+    "t": 17.61,
+    "d": 0.3
+   },
+   {
+    "w": "entrasse",
+    "t": 17.91,
+    "d": 0.6
+   },
+   {
+    "w": "sem",
+    "t": 18.51,
+    "d": 0.32
+   },
+   {
+    "w": "ser",
+    "t": 18.83,
+    "d": 0.28
+   },
+   {
+    "w": "chamado",
+    "t": 19.11,
+    "d": 0.54
+   },
+   {
+    "w": "morreria,",
+    "t": 19.65,
+    "d": 1.2
+   },
+   {
+    "w": "salvo",
+    "t": 21.0,
+    "d": 0.56
+   },
+   {
+    "w": "se",
+    "t": 21.56,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 21.72,
+    "d": 0.12
+   },
+   {
+    "w": "rei",
+    "t": 21.84,
+    "d": 0.64
+   },
+   {
+    "w": "estendesse",
+    "t": 22.48,
+    "d": 0.66
+   },
+   {
+    "w": "o",
+    "t": 23.14,
+    "d": 0.14
+   },
+   {
+    "w": "cetro",
+    "t": 23.28,
+    "d": 0.42
+   },
+   {
+    "w": "de",
+    "t": 23.7,
+    "d": 0.14
+   },
+   {
+    "w": "ouro.",
+    "t": 23.84,
+    "d": 0.32
+   }
+  ]
+ },
+ {
+  "b": 5,
+  "cenas": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "titulo": "Para um tempo como este",
+  "texto": "Mardoqueu lhe perguntou se não fora para um tempo como aquele que ela chegara à realeza. Então Ester pediu que os judeus de Susã jejuassem por ela durante três dias. Ela e suas servas fariam o mesmo; depois, iria ao rei, ainda que fosse contra a lei. E declarou com firmeza: se eu perecer, pereci. Sua coragem nasceu da confiança em Deus.",
+  "frases": [
+   "Mardoqueu lhe perguntou se não fora para um tempo como aquele que ela chegara à realeza.",
+   "Então Ester pediu que os judeus de Susã jejuassem por ela durante três dias.",
+   "Ela e suas servas fariam o mesmo; depois, iria ao rei, ainda que fosse contra a lei.",
+   "E declarou com firmeza: se eu perecer, pereci. Sua coragem nasceu da confiança em Deus."
+  ],
+  "ref": "Ester 4:14-16",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\ester\\p1\\voz\\bloco05.wav",
+  "palavras": [
+   {
+    "w": "Mardoqueu",
+    "t": 0.0,
+    "d": 0.84
+   },
+   {
+    "w": "lhe",
+    "t": 0.84,
+    "d": 0.18
+   },
+   {
+    "w": "perguntou",
+    "t": 1.02,
+    "d": 0.54
+   },
+   {
+    "w": "se",
+    "t": 1.56,
+    "d": 0.2
+   },
+   {
+    "w": "não",
+    "t": 1.76,
+    "d": 0.22
+   },
+   {
+    "w": "fora",
+    "t": 1.98,
+    "d": 0.46
+   },
+   {
+    "w": "para",
+    "t": 2.44,
+    "d": 0.22
+   },
+   {
+    "w": "um",
+    "t": 2.66,
+    "d": 0.18
+   },
+   {
+    "w": "tempo",
+    "t": 2.84,
+    "d": 0.32
+   },
+   {
+    "w": "como",
+    "t": 3.16,
+    "d": 0.28
+   },
+   {
+    "w": "aquele",
+    "t": 3.44,
+    "d": 0.44
+   },
+   {
+    "w": "que",
+    "t": 3.88,
+    "d": 0.2
+   },
+   {
+    "w": "ela",
+    "t": 4.08,
+    "d": 0.16
+   },
+   {
+    "w": "chegara",
+    "t": 4.24,
+    "d": 0.38
+   },
+   {
+    "w": "à",
+    "t": 4.62,
+    "d": 0.32
+   },
+   {
+    "w": "realeza.",
+    "t": 4.94,
+    "d": 1.18
+   },
+   {
+    "w": "Então",
+    "t": 6.57,
+    "d": 0.36
+   },
+   {
+    "w": "Ester",
+    "t": 6.93,
+    "d": 0.4
+   },
+   {
+    "w": "pediu",
+    "t": 7.33,
+    "d": 0.58
+   },
+   {
+    "w": "que",
+    "t": 7.91,
+    "d": 0.14
+   },
+   {
+    "w": "os",
+    "t": 8.05,
+    "d": 0.14
+   },
+   {
+    "w": "judeus",
+    "t": 8.19,
+    "d": 0.48
+   },
+   {
+    "w": "de",
+    "t": 8.67,
+    "d": 0.14
+   },
+   {
+    "w": "Susã",
+    "t": 8.81,
+    "d": 0.4
+   },
+   {
+    "w": "jejuassem",
+    "t": 9.21,
+    "d": 0.8
+   },
+   {
+    "w": "por",
+    "t": 10.01,
+    "d": 0.2
+   },
+   {
+    "w": "ela",
+    "t": 10.21,
+    "d": 0.2
+   },
+   {
+    "w": "durante",
+    "t": 10.41,
+    "d": 0.42
+   },
+   {
+    "w": "três",
+    "t": 10.83,
+    "d": 0.4
+   },
+   {
+    "w": "dias.",
+    "t": 11.23,
+    "d": 1.16
+   },
+   {
+    "w": "Ela",
+    "t": 12.84,
+    "d": 0.28
+   },
+   {
+    "w": "e",
+    "t": 13.12,
+    "d": 0.2
+   },
+   {
+    "w": "suas",
+    "t": 13.32,
+    "d": 0.18
+   },
+   {
+    "w": "servas",
+    "t": 13.5,
+    "d": 0.58
+   },
+   {
+    "w": "fariam",
+    "t": 14.08,
+    "d": 0.52
+   },
+   {
+    "w": "o",
+    "t": 14.6,
+    "d": 0.16
+   },
+   {
+    "w": "mesmo;",
+    "t": 14.76,
+    "d": 0.86
+   },
+   {
+    "w": "depois,",
+    "t": 15.77,
+    "d": 0.48
+   },
+   {
+    "w": "iria",
+    "t": 16.25,
+    "d": 0.84
+   },
+   {
+    "w": "ao",
+    "t": 17.09,
+    "d": 0.18
+   },
+   {
+    "w": "rei,",
+    "t": 17.27,
+    "d": 0.66
+   },
+   {
+    "w": "ainda",
+    "t": 18.08,
+    "d": 0.32
+   },
+   {
+    "w": "que",
+    "t": 18.4,
+    "d": 0.28
+   },
+   {
+    "w": "fosse",
+    "t": 18.68,
+    "d": 0.32
+   },
+   {
+    "w": "contra",
+    "t": 19.0,
+    "d": 0.52
+   },
+   {
+    "w": "a",
+    "t": 19.52,
+    "d": 0.18
+   },
+   {
+    "w": "lei.",
+    "t": 19.7,
+    "d": 0.82
+   },
+   {
+    "w": "E",
+    "t": 20.97,
+    "d": 0.08
+   },
+   {
+    "w": "declarou",
+    "t": 21.05,
+    "d": 0.56
+   },
+   {
+    "w": "com",
+    "t": 21.61,
+    "d": 0.18
+   },
+   {
+    "w": "firmeza:",
+    "t": 21.79,
+    "d": 1.06
+   },
+   {
+    "w": "se",
+    "t": 22.85,
+    "d": 0.12
+   },
+   {
+    "w": "eu",
+    "t": 22.97,
+    "d": 0.14
+   },
+   {
+    "w": "perecer,",
+    "t": 23.11,
+    "d": 0.56
+   },
+   {
+    "w": "pereci.",
+    "t": 23.67,
+    "d": 1.36
+   },
+   {
+    "w": "Sua",
+    "t": 25.48,
+    "d": 0.44
+   },
+   {
+    "w": "coragem",
+    "t": 25.92,
+    "d": 0.52
+   },
+   {
+    "w": "nasceu",
+    "t": 26.44,
+    "d": 0.48
+   },
+   {
+    "w": "da",
+    "t": 26.92,
+    "d": 0.16
+   },
+   {
+    "w": "confiança",
+    "t": 27.08,
+    "d": 0.74
+   },
+   {
+    "w": "em",
+    "t": 27.82,
+    "d": 0.14
+   },
+   {
+    "w": "Deus.",
+    "t": 27.96,
+    "d": 0.2
+   }
+  ]
+ }
+]

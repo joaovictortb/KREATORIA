@@ -1,0 +1,87 @@
+{
+ "parte": "moises/p1",
+ "resumo": {
+  "falas": 2,
+  "com_grave": 0,
+  "com_aviso": 2,
+  "aprovada": true
+ },
+ "referencia": {
+  "f0": 98.30000000000001,
+  "var": 2.83
+ },
+ "falas": [
+  {
+   "arquivo": "voz/cena01.wav",
+   "rotulo": "cena 1",
+   "texto": "O faraó tinha escravizado o povo de Israel por muitos anos.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.53,
+    "cauda": 0.13,
+    "entrada": 0.02,
+    "saida_rel_db": -23.5,
+    "entrada_rel_db": -5.0,
+    "saturado": 0,
+    "voz_db": -18.5,
+    "dinamica_db": 6.3,
+    "segundos_fala": 4.38
+   },
+   "entonacao": {
+    "f0_mediano": 94.7,
+    "variacao_st": 3.44,
+    "final_st": 2.52
+   },
+   "ritmo": 2.51,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "anos",
+    "ultima_ok": true,
+    "ouvido": "O faraó tinha escravizado o povo de Israel por muitos anos.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -23.5 dB do normal (não é corte seco; ouvir a última sílaba)",
+    "começo abrupto (a voz já entra forte, sem ataque natural)",
+    "afirmação subindo no fim (soa como pergunta)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena02.wav",
+   "rotulo": "cena 2",
+   "texto": "Mas Deus ouviu o clamor deles,",
+   "emocao": "alegre",
+   "pontas": {
+    "duracao": 5.17,
+    "cauda": 0.13,
+    "entrada": 0.02,
+    "saida_rel_db": -17.0,
+    "entrada_rel_db": -10.5,
+    "saturado": 0,
+    "voz_db": -18.4,
+    "dinamica_db": 4.7,
+    "segundos_fala": 5.02
+   },
+   "entonacao": {
+    "f0_mediano": 101.9,
+    "variacao_st": 2.22,
+    "final_st": -0.96
+   },
+   "ritmo": 1.2,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "deles",
+    "ultima_ok": true,
+    "ouvido": "Mas Deus ouviu o clamor deles?",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -17.0 dB do normal (não é corte seco; ouvir a última sílaba)",
+    "texto alegre/forte com voz mais apagada que o resto (falta vida)",
+    "arrastado (1.2 palavras/s)"
+   ]
+  }
+ ]
+}

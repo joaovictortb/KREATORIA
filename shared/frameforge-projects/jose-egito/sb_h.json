@@ -1,0 +1,1028 @@
+{
+ "meta": {
+  "title": "José do Egito",
+  "look": "parchment",
+  "fps": 24,
+  "quality": "standard",
+  "captions": {}
+ },
+ "cast": {
+  "jose": {
+   "preset": "worker",
+   "height": 1.72,
+   "color": "#c0562e"
+  },
+  "jaco": {
+   "preset": "elder",
+   "height": 1.8,
+   "color": "#8a6a45",
+   "extra": [
+    "beard"
+   ]
+  },
+  "irmao1": {
+   "preset": "worker",
+   "height": 1.78,
+   "color": "#3d5a6b"
+  },
+  "irmao2": {
+   "preset": "worker",
+   "height": 1.8,
+   "color": "#5a6b3d"
+  },
+  "potifar": {
+   "preset": "king",
+   "height": 1.85,
+   "color": "#6b3d5a"
+  },
+  "farao": {
+   "preset": "pharaoh",
+   "height": 1.85
+  },
+  "mercador": {
+   "preset": "explorer",
+   "height": 1.75,
+   "color": "#7a5a2a"
+  }
+ },
+ "shots": [
+  {
+   "id": "s1",
+   "at": {
+    "line": 0
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "golden-hour",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "mood": "wonder",
+     "anim": {
+      "sway": 0.03
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "star",
+     "pos": [
+      -2.5,
+      4,
+      -4
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "star",
+     "pos": [
+      2.5,
+      4.5,
+      -5
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "sun",
+     "pos": [
+      3.0,
+      5,
+      -9
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "count": 25
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "text": "JOSÉ DO *EGITO*",
+     "y": 13,
+     "size": 64,
+     "from": 0.6,
+     "until": 6
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "jose.chest",
+    "dist": 8.0,
+    "distTo": 5.0
+   }
+  },
+  {
+   "id": "s2",
+   "at": {
+    "line": 1
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "warm-night",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jaco",
+     "pos": [
+      -1.5,
+      0,
+      0
+     ],
+     "rot": 25,
+     "pose": "talk",
+     "mood": "happy"
+    },
+    {
+     "ref": "jose",
+     "pos": [
+      1.4,
+      0,
+      0
+     ],
+     "rot": -25,
+     "pose": "stand",
+     "mood": "happy",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#d9822b"
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "scale": 0.5,
+     "color": "#b5392b",
+     "anim": {
+      "pulse": 0.08
+     }
+    },
+    {
+     "type": "column",
+     "pos": [
+      -4.0,
+      0,
+      -3
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      4.0,
+      0,
+      -3
+     ]
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Gênesis 37:3-4",
+     "sub": "Jacó amava José mais do que a todos os outros filhos",
+     "from": 2.5,
+     "until": 14
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     0,
+     1.3,
+     0
+    ],
+    "dist": 8.0,
+    "distTo": 5.5
+   }
+  },
+  {
+   "id": "s3",
+   "at": {
+    "line": 2
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "warm-night",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "sleep",
+     "mood": "sleepy"
+    },
+    {
+     "ref": "irmao1",
+     "pos": [
+      -3.0,
+      0,
+      -3
+     ],
+     "rot": 30,
+     "pose": "arms-crossed",
+     "mood": "angry"
+    },
+    {
+     "ref": "irmao2",
+     "pos": [
+      3.0,
+      0,
+      -3
+     ],
+     "rot": -30,
+     "pose": "arms-crossed",
+     "mood": "angry"
+    }
+   ],
+   "props": [
+    {
+     "type": "moon",
+     "pos": [
+      -3.0,
+      5,
+      -8
+     ]
+    },
+    {
+     "type": "star",
+     "pos": [
+      3.0,
+      4,
+      -6
+     ],
+     "scale": 0.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "count": 30
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": "jose.chest",
+    "dist": 7.0
+   }
+  },
+  {
+   "id": "s4",
+   "at": {
+    "line": 3
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "noir",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "shock",
+     "mood": "scared"
+    },
+    {
+     "ref": "irmao1",
+     "pos": [
+      -2.2,
+      0,
+      0.5
+     ],
+     "rot": 70,
+     "pose": "push",
+     "mood": "angry"
+    },
+    {
+     "ref": "irmao2",
+     "pos": [
+      2.2,
+      0,
+      0.5
+     ],
+     "rot": -70,
+     "pose": "push",
+     "mood": "angry"
+    },
+    {
+     "ref": "mercador",
+     "pos": [
+      0.0,
+      0,
+      -5
+     ],
+     "rot": 90,
+     "pose": "walk",
+     "mood": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "coin",
+     "pos": [
+      3.5,
+      2,
+      -1
+     ],
+     "scale": 1,
+     "anim": {
+      "float": 0.1
+     }
+    },
+    {
+     "type": "rock",
+     "pos": [
+      -3.0,
+      0,
+      -3
+     ]
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "jose.chest",
+    "dist": 8.0,
+    "distTo": 5.0,
+    "shake": 0.1
+   }
+  },
+  {
+   "id": "s5",
+   "at": {
+    "line": 4
+   },
+   "env": {
+    "type": "room"
+   },
+   "look": "warm-night",
+   "focus": "jaco",
+   "cast": [
+    {
+     "ref": "jaco",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "slump",
+     "mood": "sad",
+     "anim": {
+      "sway": 0.02
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "lamp",
+     "kind": "floor",
+     "pos": [
+      2.5,
+      0,
+      -1
+     ]
+    },
+    {
+     "type": "bench",
+     "pos": [
+      -2.5,
+      0,
+      -2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "count": 20
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "jaco.chest",
+    "dist": 8.0,
+    "distTo": 4.5
+   }
+  },
+  {
+   "id": "s6",
+   "at": {
+    "line": 5
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "parchment",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "potifar",
+     "pos": [
+      -1.6,
+      0,
+      0
+     ],
+     "rot": 25,
+     "pose": "talk",
+     "mood": "neutral"
+    },
+    {
+     "ref": "jose",
+     "pos": [
+      1.4,
+      0,
+      0
+     ],
+     "rot": -25,
+     "pose": "stand",
+     "mood": "determined"
+    }
+   ],
+   "props": [
+    {
+     "type": "pyramid",
+     "pos": [
+      0.0,
+      0,
+      -12
+     ],
+     "scale": 2
+    },
+    {
+     "type": "column",
+     "pos": [
+      -4.0,
+      0,
+      -3
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      4.0,
+      0,
+      -3
+     ]
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Gênesis 39:2",
+     "sub": "O Senhor estava com José",
+     "from": 3,
+     "until": 14
+    }
+   ],
+   "camera": {
+    "rig": "pan",
+    "target": [
+     0,
+     1.3,
+     0
+    ],
+    "dist": 8.0
+   }
+  },
+  {
+   "id": "s7",
+   "at": {
+    "line": 6
+   },
+   "env": {
+    "type": "tunnel"
+   },
+   "look": "noir",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "sit",
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "padlock",
+     "pos": [
+      2.0,
+      1.5,
+      -1
+     ],
+     "scale": 0.6
+    },
+    {
+     "type": "box",
+     "pos": [
+      -2.5,
+      0.4,
+      -2
+     ],
+     "scale": 0.8
+    }
+   ],
+   "fx": [
+    {
+     "type": "fog",
+     "n": 8
+    }
+   ],
+   "camera": {
+    "rig": "pull",
+    "target": "jose.chest",
+    "dist": 4.0,
+    "distTo": 8.0
+   }
+  },
+  {
+   "id": "s8",
+   "at": {
+    "line": 7
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "warm-night",
+   "focus": "farao",
+   "cast": [
+    {
+     "ref": "farao",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "sleep",
+     "mood": "worried"
+    },
+    {
+     "ref": "jose",
+     "pos": [
+      2.4,
+      0,
+      -1
+     ],
+     "rot": -30,
+     "pose": "point-up",
+     "mood": "wonder"
+    }
+   ],
+   "props": [
+    {
+     "type": "cloud",
+     "pos": [
+      -2.0,
+      4.5,
+      -3
+     ]
+    },
+    {
+     "type": "sunrays",
+     "pos": [
+      0.0,
+      5,
+      -4
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "count": 30
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 8.0
+   }
+  },
+  {
+   "id": "s9",
+   "at": {
+    "line": 8
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "golden-hour",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "point",
+     "mood": "determined",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    },
+    {
+     "ref": "farao",
+     "pos": [
+      -2.4,
+      0,
+      -1
+     ],
+     "rot": 30,
+     "pose": "stand",
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "pos": [
+      3.0,
+      5,
+      -9
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      -4.0,
+      0,
+      -4
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      4.0,
+      0,
+      -4
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "embers",
+     "count": 20
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Gênesis 41",
+     "sub": "José, governador do Egito",
+     "from": 3,
+     "until": 14
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     0,
+     1.3,
+     0
+    ],
+    "dist": 8.0,
+    "distTo": 5.5
+   }
+  },
+  {
+   "id": "s10",
+   "at": {
+    "line": 9
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "parchment",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      -1
+     ],
+     "rot": 0,
+     "pose": "stand",
+     "mood": "blank",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    },
+    {
+     "ref": "irmao1",
+     "pos": [
+      -2.0,
+      0,
+      1.2
+     ],
+     "rot": 20,
+     "pose": "slump",
+     "mood": "worried"
+    },
+    {
+     "ref": "irmao2",
+     "pos": [
+      2.0,
+      0,
+      1.2
+     ],
+     "rot": -20,
+     "pose": "slump",
+     "mood": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "column",
+     "pos": [
+      -4.0,
+      0,
+      -3
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      4.0,
+      0,
+      -3
+     ]
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 9.0,
+    "distTo": 6.5
+   }
+  },
+  {
+   "id": "s11",
+   "at": {
+    "line": 10
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "golden-hour",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "rot": 60,
+     "pose": "reach",
+     "mood": "sad",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    },
+    {
+     "ref": "irmao1",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "rot": -60,
+     "pose": "shock",
+     "mood": "shock"
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "pos": [
+      0.0,
+      2.6,
+      0
+     ],
+     "scale": 0.5,
+     "color": "#b5392b",
+     "anim": {
+      "pulse": 0.08
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "count": 40
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Gênesis 45:4-5",
+     "sub": "Deus me enviou diante de vós, para conservação da vida",
+     "from": 3,
+     "until": 16
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     0,
+     1.3,
+     0
+    ],
+    "dist": 7.0,
+    "distTo": 4.5
+   }
+  },
+  {
+   "id": "s12",
+   "at": {
+    "line": 11
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "golden-hour",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "talk",
+     "mood": "happy",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    },
+    {
+     "ref": "irmao1",
+     "pos": [
+      -2.4,
+      0,
+      0.5
+     ],
+     "rot": 40,
+     "pose": "stand",
+     "mood": "sad"
+    },
+    {
+     "ref": "irmao2",
+     "pos": [
+      2.4,
+      0,
+      0.5
+     ],
+     "rot": -40,
+     "pose": "stand",
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "pos": [
+      0.0,
+      5,
+      -10
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "godrays"
+    },
+    {
+     "type": "sparkles",
+     "count": 30
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Gênesis 50:20",
+     "sub": "Deus o tornou em bem",
+     "from": 8,
+     "until": 22
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": "jose.chest",
+    "dist": 8.0
+   }
+  },
+  {
+   "id": "s13",
+   "at": {
+    "line": 12
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "golden-hour",
+   "focus": "jose",
+   "cast": [
+    {
+     "ref": "jose",
+     "pos": [
+      0.0,
+      0,
+      0
+     ],
+     "rot": 0,
+     "pose": "talk",
+     "mood": "wonder",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    }
+   ],
+   "props": [
+    {
+     "type": "sun",
+     "pos": [
+      2.0,
+      4,
+      -8
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "count": 30
+    }
+   ],
+   "ui": [
+    {
+     "type": "callout",
+     "text": "Que injustiça virou bem na sua vida?",
+     "y": 14,
+     "from": 1
+    }
+   ],
+   "camera": {
+    "rig": "pull",
+    "target": "jose.chest",
+    "dist": 5.0,
+    "distTo": 8.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="media/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Playfair"; src: url("media/PlayfairDisplay-var.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "PlayfairIt"; src: url("media/PlayfairDisplay-Italic-var.ttf"); font-weight: 400 900; font-style: italic; }
+      @font-face { font-family: "Cormorant"; src: url("media/CormorantGaramond-var.ttf"); font-weight: 300 700; }
+      @font-face { font-family: "Nunito"; src: url("media/Nunito-var.ttf"); font-weight: 200 900; }
+
+      :root {
+        --ground: #0d0906;
+        --cream: #F7EEE1;
+        --gold: #E8C39A;
+        --espresso: #38261E;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 42%;
+        filter: sepia(0.42) saturate(0.85) contrast(1.12) brightness(0.82);
+        transform-origin: 50% 45%;
+      }
+      .warm {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(56,38,30,0.72) 0%, rgba(56,38,30,0.10) 26%, rgba(20,12,8,0.40) 60%, rgba(13,9,6,0.96) 100%);
+      }
+      .vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 78% 62% at 50% 40%, rgba(0,0,0,0) 40%, rgba(10,7,5,0.72) 100%);
+      }
+      .grain {
+        position: absolute; inset: -50px;
+        opacity: 0.085; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+        background-repeat: repeat;
+      }
+
+      /* barra fixa: referencia + perfil, o video inteiro */
+      .topbar {
+        position: absolute; top: 78px; left: 84px; right: 84px;
+        display: flex; justify-content: space-between; align-items: baseline;
+      }
+      .topbar .ref {
+        font-family: "Nunito", sans-serif; font-weight: 800;
+        font-size: 27px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+      }
+      .topbar .hand {
+        font-family: "Nunito", sans-serif; font-weight: 600;
+        font-size: 26px; letter-spacing: 0.02em; color: rgba(247,238,225,0.72);
+      }
+      .hairline {
+        position: absolute; top: 142px; left: 84px; right: 84px; height: 1px;
+        background: linear-gradient(90deg, rgba(232,195,154,0) 0%, rgba(232,195,154,0.55) 50%, rgba(232,195,154,0) 100%);
+      }
+      .credit {
+        position: absolute; top: 160px; left: 84px; right: 84px;
+        text-align: center; font-family: "Nunito", sans-serif; font-weight: 500;
+        font-size: 21px; letter-spacing: 0.03em; color: rgba(247,238,225,0.52);
+      }
+
+      .cap { position: absolute; left: 84px; right: 84px; bottom: 520px; text-align: center; color: var(--cream); }
+      .kick {
+        font-family: "Nunito", sans-serif; font-weight: 700;
+        font-size: 28px; letter-spacing: 0.30em; text-transform: uppercase;
+        color: var(--gold); margin-bottom: 30px;
+      }
+      .big {
+        font-family: "Playfair", serif; font-weight: 700;
+        font-size: 92px; line-height: 1.06; letter-spacing: -0.01em;
+        text-shadow: 0 6px 40px rgba(0,0,0,0.78);
+      }
+      .big.q { font-family: "PlayfairIt", serif; font-style: italic; font-weight: 500; font-size: 74px; line-height: 1.16; }
+      .small {
+        font-family: "Nunito", sans-serif; font-weight: 500;
+        font-size: 34px; line-height: 1.35; color: var(--gold);
+        margin-top: 28px; letter-spacing: 0.02em;
+      }
+      .rule { width: 120px; height: 3px; background: var(--gold); margin: 0 auto 30px auto; opacity: 0.85; }
+
+      /* legenda da narracao, o video inteiro */
+      .sub { position: absolute; left: 90px; right: 90px; bottom: 330px; text-align: center; opacity: 0; }
+      .sub span {
+        display: inline-block; font-family: "Nunito", sans-serif; font-weight: 700;
+        font-size: 41px; line-height: 1.28; color: var(--cream);
+        background: rgba(13,9,6,0.62); border: 1px solid rgba(232,195,154,0.16);
+        padding: 14px 26px; border-radius: 16px;
+      }
+
+      /* final padrao */
+      .outro { background: radial-gradient(ellipse 70% 55% at 50% 42%, #241812 0%, #0d0906 72%); }
+      .outroGlow {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 46% 30% at 50% 44%, rgba(232,195,154,0.16) 0%, rgba(232,195,154,0) 70%);
+      }
+      .outroBox { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .emblema { width: 300px; height: 300px; object-fit: contain; margin-bottom: 46px; filter: drop-shadow(0 10px 40px rgba(232,195,154,0.28)); }
+      .oHand { font-family: "Playfair", serif; font-weight: 700; font-size: 72px; color: var(--cream); letter-spacing: -0.005em; }
+      .oRule { width: 140px; height: 3px; background: var(--gold); opacity: 0.85; margin: 34px 0; }
+      .oLine { font-family: "Nunito", sans-serif; font-weight: 500; font-size: 40px; color: var(--gold); letter-spacing: 0.04em; }
+      .oRef { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(247,238,225,0.55); margin-top: 46px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-width="1080" data-height="1920">
+
+__SCENES__
+
+      <div class="grain"></div>
+
+__SUBS__
+
+      <div class="topbar"><div class="ref">__REF__</div><div class="hand">__HANDLE__</div></div>
+      <div class="hairline"></div>
+
+      <audio id="vo" class="clip" src="media/narracao.m4a" data-start="0" data-duration="__DURATION__" data-track-index="9" preload="auto"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const KB = __KB__;
+      KB.forEach(function (k) {
+        tl.fromTo("#i" + k[0], { scale: k[3], x: k[5] }, { scale: k[4], x: k[6], duration: k[2], ease: "none" }, k[1]);
+      });
+
+      function inAt(sel, at, delay, y) {
+        tl.fromTo(sel,
+          { opacity: 0, y: y === undefined ? 30 : y, filter: "blur(12px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.50, ease: "power3.out" },
+          at + (delay || 0));
+      }
+
+      __ANIM__
+
+      // legendas da narracao
+      const CUES = __CUES__;
+      CUES.forEach(function (c) {
+        tl.set("#su" + c.i, { opacity: 1 }, c.s);
+        tl.set("#su" + c.i, { opacity: 0 }, c.s + c.d - 0.06);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

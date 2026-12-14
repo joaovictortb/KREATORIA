@@ -1,14 +1,78 @@
+# deps / build
 node_modules/
 frontend/dist/
-dados/
-__pycache__/
-.pytest_cache/
-.ruff_cache/
+**/dist/
 .venv/
 venv/
-.env
-.env.*
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# dados locais / runtime
+dados/
 *.tmp
 *.log
+.env
+.env.*
+
+# caches agentes / browser
+.agentes/
+.claude/
+**/browser/
+**/Code Cache/
+**/GPUCache/
+**/Cache/
+**/Service Worker/
+
+# mídia e pesos (GitHub 100MB)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+*.whl
+*.zip
+*.7z
+*.rar
+*.psd
+*.blend
+
+# pastas pesadas / vendor local
+shared/pylibs/
+shared/whisper/
+**/downloads/
+**/screenshots/
+**/upload/
+**/uploads/
+**/out/
+**/renders/
+**/seg/
+**/clips/
+**/clips_wan/
+
+# imagens geradas (manter só código)
+**/*.png
+**/*.jpg
+**/*.jpeg
+**/*.webp
+**/*.gif
+!**/*.svg
+
+# SO
 .DS_Store
 Thumbs.db
+desktop.ini

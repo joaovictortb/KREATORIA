@@ -1,0 +1,131 @@
+{
+ "parte": "rute/p2",
+ "resumo": {
+  "falas": 4,
+  "com_grave": 4,
+  "com_aviso": 0,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 106.0,
+  "var": 3.61
+ },
+ "falas": [
+  {
+   "arquivo": "voz/bloco01.wav",
+   "rotulo": "bloco 1 · As espigas que sobravam",
+   "texto": "Noemi e Rute chegaram a Belém no começo da colheita da cevada. E Rute disse: deixa-me ir ao campo, colher as espigas que ficarem para trás. Ela foi, e colhia atrás dos ceifeiros, no campo de Boaz.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 12.86,
+    "cauda": 0.036,
+    "entrada": 0.0,
+    "saida_rel_db": -8.5,
+    "entrada_rel_db": 3.1,
+    "saturado": 0,
+    "voz_db": -20.6,
+    "dinamica_db": 7.9,
+    "segundos_fala": 12.82
+   },
+   "entonacao": {
+    "f0_mediano": 100.0,
+    "variacao_st": 3.44,
+    "final_st": -0.79
+   },
+   "ritmo": 2.89,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.5 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco02.wav",
+   "rotulo": "bloco 2 · O campo de Boaz",
+   "texto": "Então Boaz chegou de Belém e saudou os trabalhadores: o Senhor seja convosco. E perguntou ao seu servo: de quem é esta moça? Boaz disse a Rute: não vás colher em outro campo. Fica aqui, com as minhas servas.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 13.7,
+    "cauda": 0.035,
+    "entrada": 0.0,
+    "saida_rel_db": -12.3,
+    "entrada_rel_db": 3.2,
+    "saturado": 0,
+    "voz_db": -20.7,
+    "dinamica_db": 7.8,
+    "segundos_fala": 13.66
+   },
+   "entonacao": {
+    "f0_mediano": 108.1,
+    "variacao_st": 3.39,
+    "final_st": 1.29
+   },
+   "ritmo": 2.86,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco03.wav",
+   "rotulo": "bloco 3 · Por que eu, estrangeira?",
+   "texto": "Ela se inclinou até o chão e perguntou: por que achei graça aos teus olhos, sendo eu estrangeira? Ele respondeu: contaram-me tudo o que fizeste pela tua sogra. O Senhor te recompense.",
+   "emocao": "alegre",
+   "pontas": {
+    "duracao": 12.17,
+    "cauda": 0.034,
+    "entrada": 0.0,
+    "saida_rel_db": -12.9,
+    "entrada_rel_db": 4.3,
+    "saturado": 0,
+    "voz_db": -20.6,
+    "dinamica_db": 7.4,
+    "segundos_fala": 12.14
+   },
+   "entonacao": {
+    "f0_mediano": 103.9,
+    "variacao_st": 3.78,
+    "final_st": -3.14
+   },
+   "ritmo": 2.64,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco04.wav",
+   "rotulo": "bloco 4 · O resgatador",
+   "texto": "Na hora da refeição, ele lhe deu pão e grão tostado, e ela comeu até se fartar. À tarde, Rute voltou para casa carregando tudo o que tinha colhido. E Noemi disse: bendito seja ele do Senhor! Esse homem é nosso parente, um dos nossos resgatadores.",
+   "emocao": "forte",
+   "pontas": {
+    "duracao": 15.53,
+    "cauda": 0.033,
+    "entrada": 0.0,
+    "saida_rel_db": -6.3,
+    "entrada_rel_db": 2.6,
+    "saturado": 0,
+    "voz_db": -19.9,
+    "dinamica_db": 7.5,
+    "segundos_fala": 15.5
+   },
+   "entonacao": {
+    "f0_mediano": 110.0,
+    "variacao_st": 4.33,
+    "final_st": -3.3
+   },
+   "ritmo": 2.97,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -6.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  }
+ ]
+}

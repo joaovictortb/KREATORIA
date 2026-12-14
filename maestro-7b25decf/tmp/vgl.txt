@@ -1,0 +1,14 @@
+arquivo                      F0  dur
+sex_b0_Charon                87   4.4
+sex_b1_Charon                78   8.0
+sex_b2_Charon               119  10.8
+sex_b3_Charon                95   6.6
+sex_b4_Charon                88   5.5
+ter_b0_Charon                95   5.2
+ter_b1_Charon               102   9.1
+ter_b2_Charon                91   8.7
+ter_b3_Charon                94   6.8
+ter_b4_Charon                98   5.6
+DEST C:\Users\Jo�o\agentes\os-xilas\shared\imagens\_voz_gemini\grave
+
+--ERR--

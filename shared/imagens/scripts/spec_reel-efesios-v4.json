@@ -1,0 +1,77 @@
+{
+  "slug": "reel-efesios-v4",
+  "ref": "Efésios 4:32 · ARC",
+  "audio_source": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v2\\media\\narracao.m4a",
+  "blocks": [
+    {
+      "narr": "Perdão não é sentimento. É decisão.",
+      "kick": "Carta aos Efésios · capítulo 4",
+      "big": [
+        "Perdoar é",
+        "se libertar."
+      ],
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\sdxl\\cenas\\efesios_b0.png",
+      "credit": ""
+    },
+    {
+      "narr": "Machucar é humano. Guardar a mágoa é escolha. E escolha se desfaz.",
+      "kick": "O peso da mágoa",
+      "big": [
+        "Machucar é humano.",
+        "Guardar é escolha."
+      ],
+      "small": "E toda escolha pode se desfazer hoje.",
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\sdxl\\cenas\\efesios_b1.png",
+      "credit": ""
+    },
+    {
+      "narr": "Antes, sede uns para com os outros benignos, misericordiosos,",
+      "kick": "Efésios 4:32 · ARC",
+      "big": [
+        "Antes, sede uns para com",
+        "os outros benignos,",
+        "misericordiosos,"
+      ],
+      "quote": true,
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\sdxl\\cenas\\efesios_b2.png",
+      "credit": "",
+      "hide_topbar": true
+    },
+    {
+      "narr": "perdoando-vos uns aos outros, como também Deus vos perdoou em Cristo.",
+      "kick": "Como Deus perdoou",
+      "big": [
+        "perdoando-vos uns aos",
+        "outros, como também Deus",
+        "vos perdoou em Cristo."
+      ],
+      "quote": true,
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\sdxl\\cenas\\efesios_b3.png",
+      "credit": ""
+    },
+    {
+      "narr": "Se Deus perdoou você, comece por perdoar quem está perto.",
+      "kick": "Como começar",
+      "big": [
+        "Comece por quem",
+        "está perto."
+      ],
+      "small": "Em casa, no trabalho, naquela conversa pendente.",
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\sdxl\\cenas\\efesios_b4.png",
+      "credit": "",
+      "hide_topbar": true
+    },
+    {
+      "kind": "outro",
+      "narr": "Salve pra lembrar disso quando a mágoa bater."
+    }
+  ],
+  "chunks": [
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b0_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b1_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b2a_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b2b_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b3_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\sex_b4_Charon_grave.mp3"
+  ]
+}

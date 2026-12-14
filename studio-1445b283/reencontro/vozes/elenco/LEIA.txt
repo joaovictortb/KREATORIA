@@ -1,0 +1,22 @@
+Frase: Minha filha, o caminho foi longo. Mas a promessa de Deus nunca falhou, e amanhã voltaremos para casa.
+Ordem no elenco_amostras.mp3 (bip entre vozes):
+ 1. mls_12114  mulher, tom 232 Hz, limpeza 47.5 dB, Whisper 1.0
+ 2. mls_3050  mulher, tom 213 Hz, limpeza 56.4 dB, Whisper 1.0
+ 3. mls_9056  mulher, tom 211 Hz, limpeza 53.0 dB, Whisper 1.0
+ 4. mls_11247  mulher, tom 200 Hz, limpeza 42.7 dB, Whisper 1.0
+ 5. mls_7925  mulher, tom 193 Hz, limpeza 70.7 dB, Whisper 1.0
+ 6. mls_11995  mulher, tom 186 Hz, limpeza 45.8 dB, Whisper 1.0
+ 7. mls_13069  mulher, tom 184 Hz, limpeza 49.3 dB, Whisper 1.0
+ 8. mls_6549  mulher, tom 182 Hz, limpeza 59.7 dB, Whisper 1.0
+ 9. mls_12670  mulher, tom 165 Hz, limpeza 68.8 dB, Whisper 1.0
+10. mls_13063  homem, tom 153 Hz, limpeza 60.4 dB, Whisper 1.0
+11. mls_6566  homem, tom 152 Hz, limpeza 60.2 dB, Whisper 1.0
+12. mls_12710  homem, tom 148 Hz, limpeza 56.3 dB, Whisper 1.0
+13. mls_12626  homem, tom 144 Hz, limpeza 42.1 dB, Whisper 1.0
+14. mls_5739  homem, tom 144 Hz, limpeza 53.5 dB, Whisper 1.0
+15. mls_4067  homem, tom 144 Hz, limpeza 37.4 dB, Whisper 1.0
+16. mls_5417  homem, tom 139 Hz, limpeza 49.3 dB, Whisper 1.0
+17. mls_12287  homem, tom 126 Hz, limpeza 43.3 dB, Whisper 0.94
+18. mls_12707  homem, tom 123 Hz, limpeza 41.9 dB, Whisper 1.0
+19. mls_4405  homem, tom 119 Hz, limpeza 34.2 dB, Whisper 1.0
+20. mls_8655  homem, tom 101 Hz, limpeza 65.8 dB, Whisper 1.0

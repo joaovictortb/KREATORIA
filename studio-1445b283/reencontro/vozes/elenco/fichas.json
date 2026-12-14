@@ -1,0 +1,202 @@
+{
+ "mls_11247": {
+  "f0": 200,
+  "sexo": "F",
+  "limpeza_db": 42.7,
+  "dur": 16.6,
+  "id": "11247_10229_000028",
+  "particao": "test",
+  "n": 4,
+  "whisper": 1.0
+ },
+ "mls_12626": {
+  "f0": 144,
+  "sexo": "M",
+  "limpeza_db": 42.1,
+  "dur": 17.0,
+  "id": "12626_10229_000037",
+  "particao": "test",
+  "n": 13,
+  "whisper": 1.0
+ },
+ "mls_12114": {
+  "f0": 232,
+  "sexo": "F",
+  "limpeza_db": 47.5,
+  "dur": 17.0,
+  "id": "12114_10229_000000",
+  "particao": "test",
+  "n": 1,
+  "whisper": 1.0
+ },
+ "mls_12287": {
+  "f0": 126,
+  "sexo": "M",
+  "limpeza_db": 43.3,
+  "dur": 16.2,
+  "id": "12287_12742_000079",
+  "particao": "test",
+  "n": 17,
+  "whisper": 0.94
+ },
+ "mls_12670": {
+  "f0": 165,
+  "sexo": "F",
+  "limpeza_db": 68.8,
+  "dur": 16.2,
+  "id": "12670_13511_000038",
+  "particao": "test",
+  "n": 9,
+  "whisper": 1.0
+ },
+ "mls_13063": {
+  "f0": 153,
+  "sexo": "M",
+  "limpeza_db": 60.4,
+  "dur": 16.6,
+  "id": "13063_13511_000029",
+  "particao": "test",
+  "n": 10,
+  "whisper": 1.0
+ },
+ "mls_3050": {
+  "f0": 213,
+  "sexo": "F",
+  "limpeza_db": 56.4,
+  "dur": 16.0,
+  "id": "3050_2941_000021",
+  "particao": "test",
+  "n": 2,
+  "whisper": 1.0
+ },
+ "mls_4405": {
+  "f0": 119,
+  "sexo": "M",
+  "limpeza_db": 34.2,
+  "dur": 16.8,
+  "id": "4405_3604_000026",
+  "particao": "test",
+  "n": 19,
+  "whisper": 1.0
+ },
+ "mls_5739": {
+  "f0": 144,
+  "sexo": "M",
+  "limpeza_db": 53.5,
+  "dur": 16.6,
+  "id": "5739_4739_000005",
+  "particao": "test",
+  "n": 14,
+  "whisper": 1.0
+ },
+ "mls_7925": {
+  "f0": 193,
+  "sexo": "F",
+  "limpeza_db": 70.7,
+  "dur": 16.8,
+  "id": "7925_6390_000048",
+  "particao": "test",
+  "n": 5,
+  "whisper": 1.0
+ },
+ "mls_12710": {
+  "f0": 148,
+  "sexo": "M",
+  "limpeza_db": 56.3,
+  "dur": 16.7,
+  "id": "12710_10229_000067",
+  "particao": "dev",
+  "n": 12,
+  "whisper": 1.0
+ },
+ "mls_11995": {
+  "f0": 186,
+  "sexo": "F",
+  "limpeza_db": 45.8,
+  "dur": 14.6,
+  "id": "11995_10229_000023",
+  "particao": "dev",
+  "n": 6,
+  "whisper": 1.0
+ },
+ "mls_12707": {
+  "f0": 123,
+  "sexo": "M",
+  "limpeza_db": 41.9,
+  "dur": 14.0,
+  "id": "12707_10229_000058",
+  "particao": "dev",
+  "n": 18,
+  "whisper": 1.0
+ },
+ "mls_13069": {
+  "f0": 184,
+  "sexo": "F",
+  "limpeza_db": 49.3,
+  "dur": 16.4,
+  "id": "13069_13511_000044",
+  "particao": "dev",
+  "n": 7,
+  "whisper": 1.0
+ },
+ "mls_6549": {
+  "f0": 182,
+  "sexo": "F",
+  "limpeza_db": 59.7,
+  "dur": 16.0,
+  "id": "6549_4272_000012",
+  "particao": "dev",
+  "n": 8,
+  "whisper": 1.0
+ },
+ "mls_4067": {
+  "f0": 144,
+  "sexo": "M",
+  "limpeza_db": 37.4,
+  "dur": 15.8,
+  "id": "4067_3313_000065",
+  "particao": "dev",
+  "n": 15,
+  "whisper": 1.0
+ },
+ "mls_5417": {
+  "f0": 139,
+  "sexo": "M",
+  "limpeza_db": 49.3,
+  "dur": 16.0,
+  "id": "5417_3702_000053",
+  "particao": "dev",
+  "n": 16,
+  "whisper": 1.0
+ },
+ "mls_6566": {
+  "f0": 152,
+  "sexo": "M",
+  "limpeza_db": 60.2,
+  "dur": 16.7,
+  "id": "6566_5323_000012",
+  "particao": "dev",
+  "n": 11,
+  "whisper": 1.0
+ },
+ "mls_8655": {
+  "f0": 101,
+  "sexo": "M",
+  "limpeza_db": 65.8,
+  "dur": 17.0,
+  "id": "8655_6390_000041",
+  "particao": "dev",
+  "n": 20,
+  "whisper": 1.0
+ },
+ "mls_9056": {
+  "f0": 211,
+  "sexo": "F",
+  "limpeza_db": 53.0,
+  "dur": 16.5,
+  "id": "9056_7087_000042",
+  "particao": "dev",
+  "n": 3,
+  "whisper": 1.0
+ }
+}

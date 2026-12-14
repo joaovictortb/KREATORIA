@@ -1,0 +1,347 @@
+{
+ "parte": "rute/p1",
+ "resumo": {
+  "falas": 12,
+  "com_grave": 12,
+  "com_aviso": 0,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 100.5,
+  "var": 2.925
+ },
+ "falas": [
+  {
+   "arquivo": "voz/cena01.wav",
+   "rotulo": "cena 1",
+   "texto": "Nos dias dos juízes, houve fome em Belém de Judá.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 3.85,
+    "cauda": 0.046,
+    "entrada": 0.0,
+    "saida_rel_db": -9.3,
+    "entrada_rel_db": -7.5,
+    "saturado": 0,
+    "voz_db": -21.7,
+    "dinamica_db": 6.6,
+    "segundos_fala": 3.8
+   },
+   "entonacao": {
+    "f0_mediano": 97.0,
+    "variacao_st": 3.07,
+    "final_st": -5.71
+   },
+   "ritmo": 2.63,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -9.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena02.wav",
+   "rotulo": "cena 2",
+   "texto": "Então Elimeleque partiu com sua esposa Noemi e seus dois filhos, para a terra de Moabe.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 7.4,
+    "cauda": 0.037,
+    "entrada": 0.1,
+    "saida_rel_db": -8.7,
+    "entrada_rel_db": -26.0,
+    "saturado": 0,
+    "voz_db": -22.1,
+    "dinamica_db": 8.0,
+    "segundos_fala": 7.26
+   },
+   "entonacao": {
+    "f0_mediano": 97.0,
+    "variacao_st": 2.46,
+    "final_st": -4.75
+   },
+   "ritmo": 2.2,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.7 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena03.wav",
+   "rotulo": "cena 3",
+   "texto": "Lá, Elimeleque morreu, e Noemi ficou sozinha com seus filhos.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 4.62,
+    "cauda": 0.039,
+    "entrada": 0.0,
+    "saida_rel_db": -11.0,
+    "entrada_rel_db": -5.4,
+    "saturado": 0,
+    "voz_db": -19.4,
+    "dinamica_db": 7.4,
+    "segundos_fala": 4.58
+   },
+   "entonacao": {
+    "f0_mediano": 101.3,
+    "variacao_st": 3.32,
+    "final_st": -4.62
+   },
+   "ritmo": 2.18,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.0 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena04.wav",
+   "rotulo": "cena 4",
+   "texto": "Os filhos se casaram com duas moças moabitas: Orfa e Rute.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.24,
+    "cauda": 0.038,
+    "entrada": 0.0,
+    "saida_rel_db": -11.2,
+    "entrada_rel_db": 0.8,
+    "saturado": 0,
+    "voz_db": -22.9,
+    "dinamica_db": 7.8,
+    "segundos_fala": 5.2
+   },
+   "entonacao": {
+    "f0_mediano": 99.7,
+    "variacao_st": 2.9,
+    "final_st": -4.54
+   },
+   "ritmo": 2.12,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.2 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena05.wav",
+   "rotulo": "cena 5",
+   "texto": "Dez anos depois, os dois filhos também morreram.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.69,
+    "cauda": 0.046,
+    "entrada": 0.46,
+    "saida_rel_db": -11.7,
+    "entrada_rel_db": -29.2,
+    "saturado": 0,
+    "voz_db": -18.5,
+    "dinamica_db": 6.8,
+    "segundos_fala": 3.18
+   },
+   "entonacao": {
+    "f0_mediano": 91.4,
+    "variacao_st": 2.68,
+    "final_st": -4.24
+   },
+   "ritmo": 2.52,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.7 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena06.wav",
+   "rotulo": "cena 6",
+   "texto": "Noemi soube que o Senhor tinha dado pão ao seu povo, e decidiu voltar.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.49,
+    "cauda": 0.048,
+    "entrada": 0.0,
+    "saida_rel_db": -13.9,
+    "entrada_rel_db": -8.2,
+    "saturado": 0,
+    "voz_db": -19.4,
+    "dinamica_db": 7.4,
+    "segundos_fala": 5.44
+   },
+   "entonacao": {
+    "f0_mediano": 106.7,
+    "variacao_st": 2.91,
+    "final_st": -1.51
+   },
+   "ritmo": 2.57,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -13.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena07.wav",
+   "rotulo": "cena 7",
+   "texto": "No caminho, ela disse às noras: voltem, cada uma para a casa de sua mãe.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.36,
+    "cauda": 0.056,
+    "entrada": 0.46,
+    "saida_rel_db": -15.5,
+    "entrada_rel_db": -24.8,
+    "saturado": 0,
+    "voz_db": -19.8,
+    "dinamica_db": 7.0,
+    "segundos_fala": 4.84
+   },
+   "entonacao": {
+    "f0_mediano": 101.3,
+    "variacao_st": 3.41,
+    "final_st": -4.61
+   },
+   "ritmo": 3.1,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -15.5 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena08.wav",
+   "rotulo": "cena 8",
+   "texto": "Orfa beijou a sogra, e voltou para o seu povo.",
+   "emocao": "alegre",
+   "pontas": {
+    "duracao": 3.78,
+    "cauda": 0.036,
+    "entrada": 0.0,
+    "saida_rel_db": -12.9,
+    "entrada_rel_db": -14.8,
+    "saturado": 0,
+    "voz_db": -19.5,
+    "dinamica_db": 8.0,
+    "segundos_fala": 3.74
+   },
+   "entonacao": {
+    "f0_mediano": 101.9,
+    "variacao_st": 3.34,
+    "final_st": -6.06
+   },
+   "ritmo": 2.67,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena09.wav",
+   "rotulo": "cena 9",
+   "texto": "Mas Rute se apegou a ela.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 1.89,
+    "cauda": 0.051,
+    "entrada": 0.0,
+    "saida_rel_db": -11.7,
+    "entrada_rel_db": -4.4,
+    "saturado": 0,
+    "voz_db": -20.2,
+    "dinamica_db": 7.1,
+    "segundos_fala": 1.84
+   },
+   "entonacao": {
+    "f0_mediano": 88.6,
+    "variacao_st": 2.22,
+    "final_st": -3.27
+   },
+   "ritmo": 3.26,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.7 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)",
+    "corrido demais (3.26 palavras/s)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena10.wav",
+   "rotulo": "cena 10",
+   "texto": "Aonde quer que fores, irei eu. O teu povo é o meu povo, e o teu Deus é o meu Deus.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 7.91,
+    "cauda": 0.047,
+    "entrada": 0.0,
+    "saida_rel_db": -15.0,
+    "entrada_rel_db": -5.8,
+    "saturado": 0,
+    "voz_db": -20.3,
+    "dinamica_db": 8.4,
+    "segundos_fala": 7.86
+   },
+   "entonacao": {
+    "f0_mediano": 98.2,
+    "variacao_st": 2.66,
+    "final_st": -3.42
+   },
+   "ritmo": 2.67,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -15.0 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena11.wav",
+   "rotulo": "cena 11",
+   "texto": "E as duas seguiram juntas, até chegarem a Belém.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.92,
+    "cauda": 0.041,
+    "entrada": 0.0,
+    "saida_rel_db": -14.2,
+    "entrada_rel_db": -6.4,
+    "saturado": 0,
+    "voz_db": -19.2,
+    "dinamica_db": 6.6,
+    "segundos_fala": 3.88
+   },
+   "entonacao": {
+    "f0_mediano": 104.6,
+    "variacao_st": 2.94,
+    "final_st": -4.72
+   },
+   "ritmo": 2.32,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -14.2 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cartao.wav",
+   "rotulo": "cartão final",
+   "texto": "",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.84,
+    "cauda": 0.045,
+    "entrada": 0.0,
+    "saida_rel_db": -12.3,
+    "entrada_rel_db": -13.0,
+    "saturado": 0,
+    "voz_db": -21.3,
+    "dinamica_db": 7.2,
+    "segundos_fala": 6.8
+   },
+   "entonacao": {
+    "f0_mediano": 106.7,
+    "variacao_st": 3.0,
+    "final_st": -3.05
+   },
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  }
+ ]
+}

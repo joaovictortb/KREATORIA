@@ -1,0 +1,918 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"0\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"6.0\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"15.8\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"25.2\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"32.7\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i0\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i4\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"vo\" is 38.41s but its slot (data-duration) is 39.00s — the slot is shortened to the media length when rendered. Set data-duration to ~38.41s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "39",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 5,
+    "findings": [
+      {
+        "selector": "#k0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 257.48,
+          "y": 1221.45,
+          "width": 565.02,
+          "height": 35
+        },
+        "time": 2.167,
+        "rect": {
+          "left": 257.48,
+          "top": 1221.45,
+          "right": 822.5,
+          "bottom": 1256.45,
+          "width": 565.02,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "História bíblica · Rute 1",
+        "message": "<div> \"História bíblica · Rute 1\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.167,
+        "lastSeen": 2.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.167
+        ]
+      },
+      {
+        "selector": "#b0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 117.59,
+          "y": 1314.45,
+          "width": 844.82,
+          "height": 220.52
+        },
+        "time": 2.167,
+        "rect": {
+          "left": 117.59,
+          "top": 1314.45,
+          "right": 962.41,
+          "bottom": 1534.97,
+          "width": 844.82,
+          "height": 220.52
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ela podia ter voltado pra casa.",
+        "message": "<div> \"Ela podia ter voltado pra casa.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.167,
+        "lastSeen": 2.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.167
+        ]
+      },
+      {
+        "selector": "#b1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 140.95,
+          "y": 1337.53,
+          "width": 798.1,
+          "height": 220.52
+        },
+        "time": 6.5,
+        "rect": {
+          "left": 140.95,
+          "top": 1337.53,
+          "right": 939.05,
+          "bottom": 1558.05,
+          "width": 798.1,
+          "height": 220.52
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Rute não aceitou se despedir.",
+        "message": "<div> \"Rute não aceitou se despedir.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.5,
+        "lastSeen": 15.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          10.833,
+          15.167
+        ]
+      },
+      {
+        "selector": "#s1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 184.25,
+          "y": 1573.11,
+          "width": 711.5,
+          "height": 46
+        },
+        "time": 10.833,
+        "rect": {
+          "left": 184.25,
+          "top": 1573.11,
+          "right": 895.75,
+          "bottom": 1619.11,
+          "width": 711.5,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Noemi voltava sem o marido e sem os filhos.",
+        "message": "<div> \"Noemi voltava sem o marido e sem os filhos.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 10.833,
+        "lastSeen": 15.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.833,
+          15.167
+        ]
+      },
+      {
+        "selector": "#k2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 435.72,
+          "y": 1253.28,
+          "width": 208.55,
+          "height": 35
+        },
+        "time": 19.5,
+        "rect": {
+          "left": 435.72,
+          "top": 1253.28,
+          "right": 644.27,
+          "bottom": 1288.28,
+          "width": 208.55,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Rute 1:16",
+        "message": "<div> \"Rute 1:16\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.5,
+        "lastSeen": 23.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          19.5,
+          23.833
+        ]
+      },
+      {
+        "selector": "#b2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 87.11,
+          "y": 1347.28,
+          "width": 905.78,
+          "height": 283.81
+        },
+        "time": 19.5,
+        "rect": {
+          "left": 87.11,
+          "top": 1347.28,
+          "right": 992.89,
+          "bottom": 1631.09,
+          "width": 905.78,
+          "height": 283.81
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“O teu povo é o meu povo, e o teu Deus é o meu D",
+        "message": "<div> \"“O teu povo é o meu povo, e o teu Deus é o meu D\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.5,
+        "lastSeen": 23.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          19.5,
+          23.833
+        ]
+      },
+      {
+        "selector": "#b3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 209.38,
+          "y": 1433.59,
+          "width": 661.23,
+          "height": 123
+        },
+        "time": 28.167,
+        "rect": {
+          "left": 209.38,
+          "top": 1433.59,
+          "right": 870.61,
+          "bottom": 1556.59,
+          "width": 661.23,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ficou por amor.",
+        "message": "<div> \"Ficou por amor.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.167,
+        "lastSeen": 32.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.167,
+          32.5
+        ]
+      },
+      {
+        "selector": "#s3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 293.67,
+          "y": 1573.11,
+          "width": 492.64,
+          "height": 46
+        },
+        "time": 28.167,
+        "rect": {
+          "left": 293.67,
+          "top": 1573.11,
+          "right": 786.31,
+          "bottom": 1619.11,
+          "width": 492.64,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "E Deus honrou essa fidelidade.",
+        "message": "<div> \"E Deus honrou essa fidelidade.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.167,
+        "lastSeen": 32.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.167,
+          32.5
+        ]
+      },
+      {
+        "selector": "#b4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 199.36,
+          "y": 1336.08,
+          "width": 681.27,
+          "height": 220.51
+        },
+        "time": 36.833,
+        "rect": {
+          "left": 199.36,
+          "top": 1336.08,
+          "right": 880.63,
+          "bottom": 1556.59,
+          "width": 681.27,
+          "height": 220.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Marque quem é família pra você.",
+        "message": "<div> \"Marque quem é família pra você.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 36.833,
+        "lastSeen": 36.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.833
+        ]
+      },
+      {
+        "selector": "#s4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 342.55,
+          "y": 1573.11,
+          "width": 394.89,
+          "height": 46
+        },
+        "time": 36.833,
+        "rect": {
+          "left": 342.55,
+          "top": 1573.11,
+          "right": 737.44,
+          "bottom": 1619.11,
+          "width": 394.89,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "de sangue ou de coração",
+        "message": "<div> \"de sangue ou de coração\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 36.833,
+        "lastSeen": 36.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2.167,
+        "selector": "#i0",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -58.39,
+          "top": -83.03,
+          "right": 1125.39,
+          "bottom": 2021.48,
+          "width": 1183.79,
+          "height": 2104.51
+        },
+        "containerSelector": "#root > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 58.39,
+          "right": 45.39,
+          "top": 83.03,
+          "bottom": 101.48
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "i0",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -58.39,
+          "y": -83.03,
+          "width": 1183.79,
+          "height": 2104.51
+        },
+        "firstSeen": 2.167,
+        "lastSeen": 2.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.5,
+        "selector": "#i1",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -74.82,
+          "top": -99.27,
+          "right": 1129.27,
+          "bottom": 2041.33,
+          "width": 1204.09,
+          "height": 2140.61
+        },
+        "containerSelector": "[data-start=\"6.0\"]",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 74.82,
+          "right": 49.27,
+          "top": 99.27,
+          "bottom": 121.33
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "i1",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -74.82,
+          "y": -99.27,
+          "width": 1204.09,
+          "height": 2140.61
+        },
+        "firstSeen": 6.5,
+        "lastSeen": 15.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          6.5,
+          10.833,
+          15.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 19.5,
+        "selector": "#i2",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -42.07,
+          "top": -71.97,
+          "right": 1127.9,
+          "bottom": 2007.96,
+          "width": 1169.96,
+          "height": 2079.94
+        },
+        "containerSelector": "[data-start=\"15.8\"]",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 42.07,
+          "right": 47.9,
+          "top": 71.97,
+          "bottom": 87.96
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "i2",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -42.07,
+          "y": -71.97,
+          "width": 1169.96,
+          "height": 2079.94
+        },
+        "firstSeen": 19.5,
+        "lastSeen": 23.833,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          19.5,
+          23.833
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 28.167,
+        "selector": "#i3",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -57.89,
+          "top": -86.75,
+          "right": 1130.54,
+          "bottom": 2026.02,
+          "width": 1188.43,
+          "height": 2112.77
+        },
+        "containerSelector": "[data-start=\"25.2\"]",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 57.89,
+          "right": 50.54,
+          "top": 86.75,
+          "bottom": 106.02
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "i3",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -57.89,
+          "y": -86.75,
+          "width": 1188.43,
+          "height": 2112.77
+        },
+        "firstSeen": 28.167,
+        "lastSeen": 32.5,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.167,
+          32.5
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 36.833,
+        "selector": "#i4",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -65.15,
+          "top": -93.83,
+          "right": 1132.14,
+          "bottom": 2034.68,
+          "width": 1197.29,
+          "height": 2128.51
+        },
+        "containerSelector": "[data-start=\"32.7\"]",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 65.15,
+          "right": 52.14,
+          "top": 93.83,
+          "bottom": 114.68
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "i4",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -65.15,
+          "y": -93.83,
+          "width": 1197.29,
+          "height": 2128.51
+        },
+        "firstSeen": 36.833,
+        "lastSeen": 36.833,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          36.833
+        ]
+      }
+    ],
+    "duration": 39,
+    "samples": [
+      2.167,
+      6.5,
+      10.833,
+      15.167,
+      19.5,
+      23.833,
+      28.167,
+      32.5,
+      36.833
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 15,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.167,
+      10.833,
+      19.5,
+      28.167,
+      36.833
+    ],
+    "checked": 10,
+    "passed": 10
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"História bíblica · Rute 1\" at 26 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "História bíblica · Rute 1",
+        "selector": "#k0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 257.48,
+          "y": 1227.38,
+          "width": 565.02,
+          "height": 35
+        },
+        "time": 0.25,
+        "times": [
+          0.25,
+          16.125
+        ],
+        "fontPx": 26,
+        "floorPx": 28,
+        "seconds": 5.75,
+        "elements": [
+          {
+            "selector": "#k0",
+            "text": "História bíblica · Rute 1",
+            "fontPx": 26,
+            "time": 0.25,
+            "seconds": 5.75
+          },
+          {
+            "selector": "#k2",
+            "text": "Rute 1:16",
+            "fontPx": 26,
+            "time": 16.125,
+            "seconds": 9.125
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 312
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

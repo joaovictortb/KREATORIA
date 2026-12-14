@@ -1,0 +1,1 @@
+﻿10/12 19:40 - T2 parado pela sessao do estudio a pedido do Joao: estava travado em 'Loading - Preparing Models' desde 19:25 (0 GB RAM, placa 0%) e segurava a trava da GPU, bloqueando o video do Filho Prodigo. Nada foi apagado. Rodar de novo: python rodar_t2.py (ele espera a trava da GPU sozinho).

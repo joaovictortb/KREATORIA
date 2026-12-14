@@ -1,0 +1,14 @@
+node_modules/
+frontend/dist/
+dados/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+*.tmp
+*.log
+.DS_Store
+Thumbs.db

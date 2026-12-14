@@ -1,0 +1,859 @@
+{
+ "meta": {
+  "title": "What If You Invested $10 a Day for 40 Years?",
+  "look": "gold-finance",
+  "fps": 24,
+  "quality": "standard",
+  "captions": {
+   "style": "karaoke",
+   "position": "bottom"
+  }
+ },
+ "cast": {
+  "you": {
+   "preset": "hoodie",
+   "color": "#f5c04a"
+  }
+ },
+ "shots": [
+  {
+   "id": "hook",
+   "at": {
+    "line": 0,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "city"
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -1.6,
+      0,
+      0
+     ],
+     "rot": 14,
+     "pose": "talk",
+     "mood": "wonder",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "type": "coinStack",
+     "pos": [
+      1.5,
+      0,
+      0.5
+     ],
+     "n": 12,
+     "enter": "rise",
+     "from": 0.4
+    },
+    {
+     "type": "coin",
+     "pos": [
+      2.3,
+      0,
+      1.0
+     ],
+     "anim": {
+      "spin": [
+       0,
+       2.2,
+       0
+      ]
+     }
+    },
+    {
+     "type": "coin",
+     "pos": [
+      0.6,
+      0,
+      1.3
+     ],
+     "rot": [
+      0,
+      0,
+      0
+     ],
+     "flat": true
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "color": "#f5c04a"
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "text": "WHAT IF YOU INVESTED *$10 A DAY* FOR 40 YEARS?",
+     "from": 0.3,
+     "until": 3.3,
+     "y": 13,
+     "size": 50
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "you.chest",
+    "dist": 6.6,
+    "distTo": 4.6,
+    "offset": [
+     1.2,
+     0.2,
+     0
+    ]
+   }
+  },
+  {
+   "id": "daily",
+   "at": {
+    "line": 1,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "studio",
+    "wall": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -2.2,
+      0,
+      0
+     ],
+     "rot": 14,
+     "pose": "point",
+     "mood": "happy",
+     "lookAt": "c1"
+    }
+   ],
+   "props": [
+    {
+     "type": "coin",
+     "id": "c1",
+     "pos": [
+      0.0,
+      0,
+      0.8
+     ],
+     "r": 0.5,
+     "anim": {
+      "spin": [
+       0,
+       1.6,
+       0
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "pos": [
+      1.6,
+      0,
+      -0.2
+     ],
+     "text": "$10 x 365",
+     "w": 3.2,
+     "h": 0.8,
+     "lift": 2.2
+    },
+    {
+     "type": "text",
+     "pos": [
+      1.6,
+      0,
+      -0.1
+     ],
+     "text": "= $3,650 / YEAR",
+     "w": 3.8,
+     "h": 0.8,
+     "lift": 1.3,
+     "glowColor": "#3ddc97",
+     "from": 1.4,
+     "enter": "pop"
+    }
+   ],
+   "ui": [
+    {
+     "type": "counter",
+     "label": "saved per year",
+     "value": 3650,
+     "format": "money",
+     "over": 1.8,
+     "x": 50,
+     "y": 14,
+     "from": 0.6
+    }
+   ],
+   "camera": {
+    "rig": "orbit",
+    "target": [
+     0,
+     1.1,
+     0
+    ],
+    "radius": 6.6,
+    "from": -14,
+    "angle": 28,
+    "height": 0.5
+   }
+  },
+  {
+   "id": "deposits",
+   "at": {
+    "line": 2,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "studio",
+    "wall": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -2.8,
+      0,
+      0.6
+     ],
+     "rot": 14,
+     "pose": "idle",
+     "mood": "wonder",
+     "lookAt": "stack"
+    }
+   ],
+   "props": [
+    {
+     "type": "coinStack",
+     "id": "stack",
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "n": 34,
+     "r": 0.55,
+     "enter": "grow",
+     "from": 0.2
+    },
+    {
+     "type": "coinStack",
+     "pos": [
+      2.0,
+      0,
+      0.7
+     ],
+     "n": 22,
+     "r": 0.45,
+     "enter": "grow",
+     "from": 0.6
+    },
+    {
+     "type": "coinStack",
+     "pos": [
+      -0.8,
+      0,
+      0.9
+     ],
+     "n": 14,
+     "r": 0.4,
+     "enter": "grow",
+     "from": 1.0
+    }
+   ],
+   "ui": [
+    {
+     "type": "counter",
+     "label": "you put in",
+     "value": 146000,
+     "format": "money",
+     "over": 2.4,
+     "x": 50,
+     "y": 14,
+     "from": 0.5,
+     "accent": "#3ddc97"
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": [
+     0,
+     1.4,
+     0
+    ],
+    "pos": [
+     2.6,
+     1.6,
+     8
+    ],
+    "to": [
+     1.4,
+     2.8,
+     8.2
+    ]
+   }
+  },
+  {
+   "id": "rate",
+   "at": {
+    "line": 3,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "void",
+    "grid": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -2.6,
+      0,
+      0.5
+     ],
+     "rot": 14,
+     "pose": "hands-hips",
+     "mood": "smug"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "pos": [
+      0.6,
+      0,
+      0
+     ],
+     "text": "7% / YEAR",
+     "w": 3.4,
+     "h": 0.95,
+     "lift": 1.6,
+     "glow": true,
+     "textColor": "#3ddc97",
+     "enter": "pop",
+     "from": 0.4
+    },
+    {
+     "type": "arrow",
+     "pos": [
+      3.4,
+      0.4,
+      0.2
+     ],
+     "dir": "up",
+     "len": 1.5,
+     "from": 1.0
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "color": "#3ddc97",
+     "count": 40
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "you.chest",
+    "dist": 7.4,
+    "distTo": 5.2,
+    "offset": [
+     1.6,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "id": "slow",
+   "at": {
+    "line": 4,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "studio",
+    "wall": true,
+    "grid": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -3.1,
+      0,
+      0.8
+     ],
+     "rot": 14,
+     "pose": "arms-crossed",
+     "mood": "sleepy"
+    }
+   ],
+   "props": [
+    {
+     "type": "lineChart",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "values": [
+      3.7,
+      7.6,
+      11.7,
+      16.2,
+      21.0,
+      26.1,
+      31.6,
+      37.4,
+      43.7,
+      50.4
+     ],
+     "grow": 3.0,
+     "start": 0.3,
+     "color": "#f5c04a",
+     "w": 4.6,
+     "h": 2.4
+    }
+   ],
+   "ui": [
+    {
+     "type": "label",
+     "text": "YEARS 1 \u2013 10",
+     "y": 14,
+     "size": 44,
+     "from": 0.3
+    }
+   ],
+   "camera": {
+    "rig": "static",
+    "target": [
+     0.3,
+     1.3,
+     0
+    ],
+    "dist": 7.8,
+    "offset": [
+     0.4,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "bend",
+   "at": {
+    "line": 5,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "studio",
+    "wall": true,
+    "grid": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -3.0,
+      0,
+      0.8
+     ],
+     "rot": 14,
+     "pose": "point",
+     "mood": "wonder",
+     "lookAt": "chart"
+    }
+   ],
+   "props": [
+    {
+     "type": "lineChart",
+     "id": "chart",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "values": [
+      16.2,
+      37.4,
+      65.3,
+      101.8,
+      149.6,
+      212.3,
+      294.5,
+      402.3,
+      543.5,
+      728.7
+     ],
+     "grow": 3.4,
+     "start": 0.2,
+     "color": "#3ddc97",
+     "w": 4.8,
+     "h": 2.8
+    }
+   ],
+   "ui": [
+    {
+     "type": "label",
+     "text": "GROWTH EARNS *GROWTH*",
+     "y": 14,
+     "size": 46,
+     "from": 0.4
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     -0.3,
+     1.5,
+     0
+    ],
+    "dist": 8.6,
+    "distTo": 7.2
+   }
+  },
+  {
+   "id": "payoff",
+   "at": {
+    "line": 6,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "city"
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -2.4,
+      0,
+      0.6
+     ],
+     "rot": 14,
+     "pose": "cheer",
+     "mood": "laugh",
+     "from": 2.4,
+     "enter": "pop"
+    }
+   ],
+   "props": [
+    {
+     "type": "vault",
+     "pos": [
+      1.8,
+      0,
+      0
+     ],
+     "swing": true,
+     "openStart": 0.5,
+     "openEnd": 1.8,
+     "scale": 1.15
+    },
+    {
+     "type": "gem",
+     "pos": [
+      0.0,
+      0,
+      1.6
+     ],
+     "from": 1.9,
+     "enter": "pop"
+    },
+    {
+     "type": "coinStack",
+     "pos": [
+      3.7,
+      0,
+      1.2
+     ],
+     "n": 16,
+     "from": 1.9,
+     "enter": "rise"
+    }
+   ],
+   "fx": [
+    {
+     "type": "confetti",
+     "from": 2.4,
+     "count": 70
+    }
+   ],
+   "ui": [
+    {
+     "type": "counter",
+     "label": "after 40 years",
+     "value": 728668,
+     "format": "money",
+     "over": 2.6,
+     "x": 50,
+     "y": 14,
+     "from": 0.5,
+     "accent": "#f5c04a"
+    }
+   ],
+   "camera": {
+    "rig": "orbit",
+    "target": [
+     0.4,
+     1.3,
+     0.4
+    ],
+    "radius": 7.6,
+    "from": -18,
+    "angle": 30,
+    "height": 0.6
+   },
+   "flash": 2.4
+  },
+  {
+   "id": "split",
+   "at": {
+    "line": 7,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "studio",
+    "wall": true
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -3.2,
+      0,
+      0.6
+     ],
+     "rot": 14,
+     "pose": "talk",
+     "mood": "think",
+     "talk": true
+    }
+   ],
+   "props": [
+    {
+     "type": "pie",
+     "pos": [
+      1.2,
+      0.4,
+      0.2
+     ],
+     "r": 1.5,
+     "tilt": 0,
+     "slices": [
+      {
+       "v": 20,
+       "label": "YOU PUT IN",
+       "color": "#3ddc97"
+      },
+      {
+       "v": 80,
+       "label": "TIME ADDED",
+       "color": "#f5c04a"
+      }
+     ],
+     "start": 0.2,
+     "explode": 1.4
+    }
+   ],
+   "ui": [
+    {
+     "type": "bar",
+     "label": "growth from time",
+     "value": 80,
+     "suffix": "%",
+     "x": 50,
+     "y": 15,
+     "width": 560,
+     "from": 0.5,
+     "accent": "#f5c04a"
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": [
+     0.4,
+     1.0,
+     0
+    ],
+    "pos": [
+     1.4,
+     3.2,
+     8.4
+    ],
+    "to": [
+     0.8,
+     4.6,
+     7.4
+    ]
+   }
+  },
+  {
+   "id": "caveat",
+   "at": {
+    "line": 8,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "void"
+   },
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -2.4,
+      0,
+      0.5
+     ],
+     "rot": 14,
+     "pose": "shrug",
+     "mood": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "scale",
+     "pos": [
+      1.8,
+      0,
+      0
+     ],
+     "tilt": 0.2
+    },
+    {
+     "type": "lineChart",
+     "pos": [
+      -0.2,
+      2.3,
+      -2.4
+     ],
+     "values": [
+      3,
+      5,
+      4,
+      6,
+      3.6,
+      5.2,
+      7,
+      5.5,
+      8.2
+     ],
+     "grow": 2.6,
+     "color": "#ff5a67",
+     "w": 3.6,
+     "h": 1.6,
+     "start": 0.4
+    }
+   ],
+   "ui": [
+    {
+     "type": "label",
+     "text": "AN ASSUMPTION. *NOT A PROMISE.*",
+     "y": 14,
+     "size": 44,
+     "from": 0.3
+    }
+   ],
+   "camera": {
+    "rig": "pan",
+    "target": "you.chest",
+    "pos": [
+     0.4,
+     1.7,
+     7.4
+    ],
+    "lookTo": [
+     0.5,
+     1.4,
+     0
+    ],
+    "offset": [
+     0.3,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "lesson",
+   "at": {
+    "line": 9,
+    "offset": -0.1
+   },
+   "env": {
+    "type": "landscape",
+    "trees": 14
+   },
+   "look": "golden-hour",
+   "focus": "you",
+   "cast": [
+    {
+     "ref": "you",
+     "pos": [
+      -1.4,
+      0,
+      0.8
+     ],
+     "rot": 15,
+     "pose": "wave",
+     "mood": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "hourglass",
+     "pos": [
+      1.6,
+      0,
+      0.6
+     ],
+     "over": 5,
+     "scale": 1.4
+    },
+    {
+     "type": "tree",
+     "pos": [
+      3.6,
+      0,
+      -1.5
+     ],
+     "s": 1.4
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "text": "START EARLY. STAY STEADY. *LET TIME WORK.*",
+     "y": 13,
+     "size": 46,
+     "from": 0.8
+    }
+   ],
+   "camera": {
+    "rig": "pull",
+    "target": "you.chest",
+    "dist": 4.4,
+    "distTo": 6.4,
+    "offset": [
+     0.9,
+     0.1,
+     0
+    ]
+   }
+  }
+ ]
+}

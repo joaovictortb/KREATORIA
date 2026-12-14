@@ -1,0 +1,25 @@
+{
+ "title": "Noé e a arca",
+ "serie_kick": "A HISTÓRIA DE NOÉ · PARTE {p} DE {n}",
+ "default_ref": "Gênesis 6-9",
+ "parts": {
+  "1": {
+   "sel": [
+    1,
+    2,
+    3
+   ],
+   "end_quote": "“Assim fez Noé; conforme tudo quanto Deus lhe ordenara, assim fez.”",
+   "end_ref": "GÊNESIS 6:22 · CONTINUA NA PARTE 2"
+  },
+  "2": {
+   "sel": [
+    4,
+    5,
+    6
+   ],
+   "end_quote": "“Tenho posto o meu arco nas nuvens, o qual será por sinal da aliança.”",
+   "end_ref": "GÊNESIS 9:13"
+  }
+ }
+}

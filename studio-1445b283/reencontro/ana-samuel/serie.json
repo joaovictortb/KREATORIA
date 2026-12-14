@@ -1,0 +1,43 @@
+{
+ "slug": "ana-samuel",
+ "titulo": "Ana e Samuel",
+ "livro": "1 Samuel",
+ "abrev": "1Sm",
+ "total": 2,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "juggernaut_xl_v9",
+ "candidatos": 3,
+ "formato": "jose",
+ "ritmo": {
+  "velocidade": 0.9,
+  "pausa_frase": 0.45,
+  "pausa_virgula": 0.15,
+  "gap": 1.0
+ },
+ "ambiente": true,
+ "personagens": {
+  "ana": {
+   "classe": "middle-aged woman",
+   "ficha": "Hebrew woman about 35 years old, dark hair covered by a blue-grey veil, kind but sorrowful face, simple beige linen robe, ancient Israel, Shiloh"
+  },
+  "elcana": {
+   "classe": "middle-aged man",
+   "ficha": "Hebrew man about 45 years old, short dark beard with grey, plain brown robe and cloak, gentle eyes, ancient Israel"
+  },
+  "penina": {
+   "classe": "woman",
+   "ficha": "Hebrew woman about 40 years old, proud expression, bright red-orange veil, rich ochre robe, ancient Israel"
+  },
+  "eli": {
+   "classe": "old man",
+   "ficha": "elderly Hebrew priest about 90 years old, white beard, plain linen priestly robe, slow weary posture, ancient Shiloh temple"
+  },
+  "samuel": {
+   "classe": "child",
+   "ficha": "Hebrew boy, first a baby, then about 5 years old, dark curly hair, small simple linen tunic, ancient Israel"
+  }
+ },
+ "_nota": "Série inédita (aprovada pelo João em 12/12): Ana e Samuel, 2 partes. Roteiro v1 de 12/12. Sem Deus ou Jesus em cena. Imagens e narração ainda não geradas. NÃO publicar sem aprovação."
+}

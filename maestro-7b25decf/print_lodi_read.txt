@@ -1,0 +1,67 @@
+===== gemini-3.5-flash-lite
+Com base na imagem fornecida, aqui está a descrição detalhada e fiel da captura de tela:
+
+### **Identificação do App / Site**
+A interface exibida é a página de **Uso (Usage)** da plataforma da **DeepSeek** (conforme indicado pelo texto "deepseek-flash" visível parcialmente no canto inferior esquerdo e o padrão visual de gerenciamento de API/créditos). A interface utiliza um tema escuro (*dark mode*).
+
+---
+
+### **Transcrição Completa e Literal do Texto (por localização na tela)**
+
+#### **1. Cabeçalho (Topo da página)**
+*   **Canto superior esquerdo:**
+    *   Título principal: `Usage`
+    *   Subtítulo logo abaixo: `All dates and times are GMT-3, and data may be delayed up to 5 minutes.` (com um ícone de interrogação ao lado).
+
+#### **2. Seção de Resumo Financeiro (Dois cartões superiores)**
+*   **Cartão esquerdo ("Topped-up balance"):**
+    *   Texto explicativo com ícone: `Topped-up balance`
+    *   Alerta/Tag (com fundo escuro e letras amaranhadas/amarelas): `Balance alert disabled` seguido por um link/botão `Settings`.
+    *   Valor principal em destaque: `$7.69` seguido de `USD`.
+    *   À direita, um botão branco oval: `Top up`.
+*   **Cartão direito ("Total cost"):**
+    *   Título: `Total cost`
+    *   Valor principal em destaque: `$2.30` seguido de `USD`.
+
+#### **3. Barra de Filtros e Ferramentas**
+*   **Alinhado à esquerda:**
+    *   Um menu suspenso (*dropdown*) de período: `Time` | `Last 30 days` (com uma seta para baixo).
+    *   Um menu suspenso de filtro por chave: `API Key` | `All` (com uma seta para baixo).
+*   **Alinhado à direita:**
+    *   Botão com ícone e texto: `Export`
+    *   Um ícone de três pontos verticais `⋮`.
+
+#### **4. Seção de Métricas Principais (Três cartões)**
+*   **Cartão 1 (Esquerda):**
+    *   Título: `Cost`
+    *   Valor: `$2.30` seguido de `USD`.
+*   **Cartão 2 (Centro):**
+    *   Título: `API requests`
+    *   Valor: `1,258` seguido de `requests`.
+*   **Cartão 3 (Direita):**
+    *   Título: `Tokens`
+    *   Valor: `42,307,862`.
+
+#### **5. Gráfico de Custos (Seção inferior)**
+*   **Cabeçalho do gráfico:**
+    *   Esquerda: `Cost(USD)` e o valor `$2.30`.
+    *   Direita: Um seletor de tipo de visualização com duas opções (estilo pílula): `Usage Type` (cinza escuro) e `API Key` (cinza mais claro com texto branco).
+*   **Eixo Y (Vertical):**
+    *   Marcações de valores: `2.8` (no topo), `1.4` (no meio), `0` (na base).
+*   **Eixo X (Horizontal - Datas):**
+    *   `11/4` (início)
+    *   `11/14`
+    *   `11/23`
+    *   `12/3` (fim)
+*   **Conteúdo do gráfico:**
+    *   Há uma única barra vertical acumulada concentrada na data mais recente (`12/3`), dividida em duas cores: a parte superior em amarelo/creme e a parte inferior em laranja.
+
+#### **6. Rodapé (Parcial)**
+*   No canto inferior esquerdo, vê-se o início de um texto: `deepseek-flash`.
+
+---
+
+### **Erros, Avisos, Alertas ou Destaques em Vermelho**
+*   **Avisos:** Há um aviso em destaque na cor **amarela/laranja** no primeiro cartão ("Topped-up balance") que diz: `Balance alert disabled` com o link `Settings`.
+*   **Erros / Alertas em Vermelho:** **Não há** nenhum texto, ícone ou destaque na cor vermelha nesta tela.
+

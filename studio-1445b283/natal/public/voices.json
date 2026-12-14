@@ -1,0 +1,72 @@
+[
+ {
+  "scene": 1,
+  "file": "audio/s1_0.mp3",
+  "start": 0.8,
+  "dur": 2.02,
+  "text": "Tá escrevendo pro Papai Noel?"
+ },
+ {
+  "scene": 1,
+  "file": "audio/s1_1.mp3",
+  "start": 3.6,
+  "dur": 2.62,
+  "text": "Esse ano eu também sou Papai Noel."
+ },
+ {
+  "scene": 2,
+  "file": "audio/s2_2.mp3",
+  "start": 0.4,
+  "dur": 3.12,
+  "text": "Uma caneca pra mãe, uma lanterna pro pai..."
+ },
+ {
+  "scene": 2,
+  "file": "audio/s2_3.mp3",
+  "start": 3.6,
+  "dur": 1.87,
+  "text": "O meu pode ser roxo?"
+ },
+ {
+  "scene": 2,
+  "file": "audio/s2_4.mp3",
+  "start": 5.5,
+  "dur": 3.29,
+  "text": "Ô, Bia! É surpresa!"
+ },
+ {
+  "scene": 3,
+  "file": "audio/s3_5.mp3",
+  "start": 0.8,
+  "dur": 2.64,
+  "text": "Se eu comprar esse, só dá pra um."
+ },
+ {
+  "scene": 3,
+  "file": "audio/s3_6.mp3",
+  "start": 4.5,
+  "dur": 1.87,
+  "text": "Põe a minha junto."
+ },
+ {
+  "scene": 4,
+  "file": "audio/s4_7.mp3",
+  "start": 0.4,
+  "dur": 2.5,
+  "text": "Já olhou no Nerdão das Ofertas?"
+ },
+ {
+  "scene": 4,
+  "file": "audio/s4_8.mp3",
+  "start": 5.0,
+  "dur": 2.52,
+  "text": "Ó, Bia... tem roxo!"
+ },
+ {
+  "scene": 5,
+  "file": "audio/s5_9.mp3",
+  "start": 0.8,
+  "dur": 2.54,
+  "text": "Seu segredo tá guardado, Papai Noel."
+ }
+]

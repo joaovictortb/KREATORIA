@@ -1,0 +1,8 @@
+{
+ "_nota": "Elenco da novela: papel mulher_madura. Clone MLS português (mls_12670), CC BY 4.0.",
+ "engine": "voxcpm2",
+ "seed": 7,
+ "speed": 0.95,
+ "ref_audio": "elenco/refs/mls_12670.wav",
+ "ref_text_arquivo": "elenco/refs/mls_12670.txt"
+}

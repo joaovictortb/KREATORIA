@@ -1,0 +1,8 @@
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000000.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000001.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000002.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000003.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000004.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000005.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000006.wav'
+file 'D:/agentes/os-xilas/studio-1445b283/vozes/clips/8655_8655_6390_000007.wav'

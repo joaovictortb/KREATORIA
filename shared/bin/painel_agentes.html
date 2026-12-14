@@ -1,0 +1,106 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Agentes ao vivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1300px;padding:20px;background:#0c0b14;color:#ecebf5;font:14px "Segoe UI",system-ui}
+h1{margin:0;font-size:24px}h2{font-size:16px;margin:26px 0 10px}.mut{color:#8f8ca6}a{color:#c4a8ff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:12px;margin-top:14px}
+.card{background:#16141f;border:1px solid #2a2739;border-radius:12px;padding:14px;overflow:hidden}
+.card.trabalhando{border-color:#a855f7;box-shadow:0 0 18px #7c3aed44}.card.sem_sinal{border-color:#d9a94a}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:#232033;font-size:12px;margin-left:8px}
+.trabalhando .pill{background:#2a1f4a;color:#c4a8ff}.sem_sinal .pill{background:#3a2c10;color:#ffd98a}
+.agora{font-size:18px;margin:10px 0 4px}.erro{color:#ff8f8f}.ok{color:#5ee59a}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mini img{height:70px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.grid figure{margin:0}.grid img{width:100%;height:150px;object-fit:cover;border-radius:8px}figcaption{font-size:11px;color:#8f8ca6;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.voz{display:flex;gap:10px;align-items:center;margin:4px 0}.voz audio{height:30px}video{height:300px;max-width:100%;border-radius:10px;margin:0 8px 8px 0}
+pre{background:#000;border-radius:8px;padding:10px;white-space:pre-wrap;font-size:12px}table{border-collapse:collapse;width:100%}td{border-top:1px solid #24213a;padding:6px 8px;vertical-align:top}
+select{background:#1a1826;color:inherit;border:1px solid #2d2a3e;border-radius:8px;padding:5px}
+</style>
+<h1>Agentes ao vivo</h1><div class="mut" id="topo">Carregando...</div>
+<div class="cards" id="agentes"></div>
+<h2>No computador agora</h2><div class="card" id="maquina"></div><div id="recado"></div>
+<h2>Tarefas</h2><div class="card"><table id="tarefas"></table></div>
+<h2>Publicado</h2><div class="card"><table id="publicados"></table></div>
+<h2>Arquivos do projeto <select id="projeto"></select></h2>
+<h3 id="ti">Imagens</h3><div class="grid" id="imagens"></div>
+<h3 id="tv">Vozes</h3><div id="vozes"></div>
+<h3>Vídeos</h3><div id="videos"></div>
+<h3>Registros</h3><div id="logs"></div>
+<script>
+const $=id=>document.getElementById(id), cache={};
+let escolhido="", agora=0, timer;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+// só redesenha o que mudou, para não interromper o áudio ou o vídeo que está tocando
+const set=(id,html)=>{if(cache[id]!==html){cache[id]=html;$(id).innerHTML=html}};
+const hora=t=>new Date(t*1000).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+const ha=t=>{const s=Math.max(0,Math.round(agora-t));return s<60?s+" s":s<3600?Math.floor(s/60)+" min":s<86400?Math.floor(s/3600)+" h "+Math.floor(s%3600/60)+" min":Math.floor(s/86400)+" dias"};
+const ATIV={imagens:"Gerando imagens",video:"Gerando vídeo",voz:"Gerando voz",edicao:"Editando",publicando:"Publicando",revisando:"Revisando",outro:"Trabalhando"};
+const ESTADO={trabalhando:"trabalhando",parado:"parado",sem_sinal:"sem sinal",sem_registro:"sem registro"};
+const TAREFA={todo:"A fazer",in_progress:"Em andamento",in_review:"Em revisão",done:"Concluída",canceled:"Cancelada"};
+const vazio=texto=>`<span class="mut">${texto}</span>`;
+
+function cartao(a,midias,processos){
+  // programas desse agente rodando no computador: aparecem mesmo sem ele escrever status
+  const meus=processos.filter(p=>p.agente===a.agente);
+  let corpo=meus.map(p=>`<div class="agora">${esc(p.funcao)} <span class="mut">(${esc(p.programa)})</span></div>
+    <div class="mut">rodando desde ${hora(p.desde)} (há ${ha(p.desde)})</div>`).join("");
+  const estado=meus.length?"trabalhando":a.estado;
+  if(a.estado==="sem_registro") corpo+=meus.length?"":'<div class="mut agora">Ainda não escreveu nenhum status.</div>';
+  else{
+    if(a.trabalhando) corpo+=`<div class="agora">${esc(ATIV[a.atividade])}: ${esc(a.texto)}</div>
+      <div class="mut">${a.etapa?"Etapa "+esc(a.etapa)+" · ":""}desde ${hora(a.desde)} (há ${ha(a.desde)}) · último sinal há ${ha(a.atualizado)}</div>`;
+    const r=a.resultado;
+    if(r) corpo+=`<p class="${r.ok?"ok":"erro"}">Último resultado (${hora(r.quando)}): ${esc(r.texto)}</p>`;
+    const m=midias[a.projeto];
+    if(m) corpo+=`<div class="mut">Projeto ${esc(m.nome)}: ${m.totalImagens} imagens, ${m.totalVozes} vozes</div>
+      <div class="mini">${m.imagens.slice(0,6).map(i=>`<a href="${esc(i.url)}" target="_blank"><img src="${esc(i.url)}" title="${esc(i.nome)}"></a>`).join("")}</div>`;
+  }
+  return `<div class="card ${estado}"><b>@${esc(a.agente)}</b><span class="pill">${ESTADO[estado]}</span>${corpo}</div>`;
+}
+
+function desenharPublicados({registro,calendario}){
+  const url=(l,texto)=>l?.startsWith("https://")?`<a href="${esc(l)}" target="_blank" rel="noreferrer">${esc(texto)}</a>`:esc(texto);
+  const novos=registro.map(p=>`<tr><td>${hora(p.quando)}</td><td>${esc(p.titulo)}</td><td>${url(p.link,p.rede)}</td></tr>`);
+  const antigos=calendario.map(p=>`<tr><td class="mut">${esc(p.data)}</td><td>${esc(p.titulo)} <span class="mut">(calendário)</span></td><td>${p.redes.map(x=>url(x.link,x.rede)).join(" · ")}</td></tr>`);
+  set("publicados",novos.concat(antigos).join("")||`<tr><td>${vazio("Nada registrado.")}</td></tr>`);
+}
+
+function desenharArquivos(d){
+  set("projeto",'<option value="">o mais recente</option>'+d.projetos.map(p=>`<option>${esc(p)}</option>`).join(""));
+  $("projeto").value=escolhido;
+  const m=d.midias[d.atual]||{imagens:[],vozes:[],videos:[],logs:[],totalImagens:0,totalVozes:0};
+  $("ti").textContent=`Imagens de ${d.atual} (${m.totalImagens})`;
+  set("imagens",m.imagens.map(i=>`<figure><a href="${esc(i.url)}" target="_blank"><img loading="lazy" src="${esc(i.url)}"></a><figcaption>${esc(i.nome)} · ${hora(i.quando)}</figcaption></figure>`).join("")||vazio("Nenhuma ainda."));
+  $("tv").textContent=`Vozes (${m.totalVozes})`;
+  set("vozes",m.vozes.map(v=>`<div class="voz"><audio controls preload="none" src="${esc(v.url)}"></audio><span>${esc(v.nome)} <span class="mut">${hora(v.quando)}</span></span></div>`).join("")||vazio("Nenhuma ainda."));
+  set("videos",m.videos.map(v=>`<video controls preload="metadata" src="${esc(v.url)}" title="${esc(v.nome)}"></video>`).join("")||vazio("Nenhum ainda."));
+  set("logs",m.logs.map(l=>`<div class="mut">${esc(l.nome)} · ${hora(l.quando)}</div><pre>${esc(l.linhas.join("\n"))}</pre>`).join("")||vazio("Sem registros neste projeto."));
+}
+
+function desenhar(d){
+  agora=d.agora;
+  $("topo").textContent="Atualizado às "+new Date(agora*1000).toLocaleTimeString("pt-BR")+" · atualiza sozinho a cada 3 segundos";
+  const {processos,gpu}=d.maquina;
+  set("agentes",d.agentes.map(a=>cartao(a,d.midias,processos)).join(""));
+  set("maquina",(processos.map(p=>`<div>${esc(p.funcao)} <span class="mut">(${esc(p.programa)})</span></div>`).join("")||'<div class="mut">Nenhum programa de criação rodando.</div>')
+    +(gpu?`<div class="mut">Placa de vídeo: ${gpu.uso}% · ${(gpu.mem/1024).toFixed(1)} de ${(gpu.total/1024).toFixed(1)} GB · ${gpu.temp} °C</div>`:""));
+  const r=d.recado;
+  set("recado",r?`<p class="mut">Último recado do projeto ${esc(r.projeto)} (${hora(r.quando)}):</p><pre>${esc(r.linhas.join("\n"))}</pre>`:"");
+  set("tarefas",d.tarefas.map(t=>t.estado?`<tr><td>#${esc(t.numero)}</td><td>${esc(t.titulo)}<div class="mut">${esc(t.nota)}</div></td><td>${TAREFA[t.estado]}</td><td class="mut">informado ${hora(t.atualizado)}</td></tr>`
+    :`<tr><td>#${esc(t.numero)}</td><td class="mut" colspan="3">sem informação</td></tr>`).join(""));
+  desenharPublicados(d.publicados);
+  desenharArquivos(d);
+}
+
+async function tick(){
+  clearTimeout(timer);
+  try{
+    const r=await fetch("/api?projeto="+encodeURIComponent(escolhido));
+    if(!r.ok) throw new Error(r.status);
+    desenhar(await r.json());
+  }catch(e){console.error(e);$("topo").textContent="Sem resposta do painel. Abra de novo o 'Painel dos agentes ao vivo'."}
+  clearTimeout(timer);
+  timer=setTimeout(tick,3000);
+}
+$("projeto").onchange=e=>{escolhido=e.target.value;tick()};
+tick();
+</script></html>

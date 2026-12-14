@@ -1,0 +1,22 @@
+{
+ "_nota": "Protótipo Moisés v2 (10/12). Fórmula: ação exata da frase + enquadramento + cenário + luz + clima. Cenas 3 e 4 com esboço guia (o modelo não monta 'mar aberto' só com texto). anima = movimento no LTX.",
+ "cenas": {
+  "1": {"ip": 0,
+        "prompt": "old Moses with long grey beard, brown cloak blowing, standing on a high rock seen from behind, raising his wooden staff over a dark stormy sea at night, moonlight breaking through clouds, huge waves below",
+        "neg": "beach, calm water, modern clothes",
+        "anima": "an old man stands on a rock holding his staff out over the stormy sea, his cloak and beard blowing strongly in the wind, waves crashing below, clouds moving, camera still, cinematic"},
+  "2": {"ip": 0,
+        "prompt": "wide view of a dark sea at night whipped by a violent east wind, spray and mist flying sideways off the waves, storm clouds racing under the moon, tiny campfires of tents on the distant shore",
+        "neg": "people, boat, ship, beach umbrella"},
+  "3": {"ip": 0,
+        "prompt": "the parting of the sea, two towering walls of translucent blue-green ocean water on both sides, long dry sandy path in the middle, foam spray on top of the water, golden dawn light at the far end",
+        "neg": "brick, stone wall, rock, canyon, cliff, sand wall, people",
+        "guia": {"tipo": "corredor_agua", "pessoas": 0, "forca": 0.9},
+        "anima": "the two giant walls of sea water churn and ripple on both sides of the dry path, foam spraying from the top, mist drifting, dawn light glowing, slow camera push forward, cinematic"},
+  "4": {"ip": 0,
+        "prompt": "Hebrew families walking away on dry sand between two towering walls of translucent ocean water, mothers holding children, old men with staffs, sheep and donkeys, seen from behind, golden dawn light",
+        "neg": "brick, stone wall, rock, canyon, cliff, sand wall",
+        "guia": {"tipo": "corredor_agua", "pessoas": 7, "perto": true, "forca": 0.9},
+        "anima": "families walk slowly away from the camera on the dry seabed between towering walls of water, robes fluttering, sheep and donkeys walking, water walls rippling, camera still, cinematic"}
+ }
+}

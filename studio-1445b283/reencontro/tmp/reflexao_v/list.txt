@@ -1,0 +1,6 @@
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/c0.mp4'
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/c1.mp4'
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/c2.mp4'
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/c3.mp4'
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/c4.mp4'
+file 'C:/Users/João/agentes/os-xilas/studio-1445b283/reencontro/tmp/reflexao_v/card.mp4'

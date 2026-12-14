@@ -1,0 +1,125 @@
+â—†  Checking reel-efesios-v3
+â—‡ Nothing changed since the pass at 2026-12-03T19:52:04.681Z; showing that result. Remote scripts and assets were not fetched again. Run with --no-cache to check again.
+
+Lint
+  âš  studio_missing_editable_id: <div class="scene" data-start="0.150" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  âš  studio_missing_editable_id: <div class="scene" data-start="4.851" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  âš  studio_missing_editable_id: <div class="scene" data-start="13.165" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  âš  studio_missing_editable_id: <div class="scene" data-start="24.041" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  âš  studio_missing_editable_id: <div class="scene" data-start="30.560" data-track-index="0"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Add a stable, human-readable id such as id="hero-title" or id="scene-1-card" to every timeline-visible element you want agents or Studio to edit.
+  âš  timeline_track_too_dense: This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate.
+  âš  nested_structure_needs_subcomposition: <div> is a timeline element that contains nested <img id="i0">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move <div> and its contents into a sub-composition file and mount it with data-composition-src.
+  âš  nested_structure_needs_subcomposition: <div> is a timeline element that contains nested <img id="i1">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move <div> and its contents into a sub-composition file and mount it with data-composition-src.
+  âš  nested_structure_needs_subcomposition: <div> is a timeline element that contains nested <img id="i2">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move <div> and its contents into a sub-composition file and mount it with data-composition-src.
+  âš  nested_structure_needs_subcomposition: <div> is a timeline element that contains nested <img id="i3">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move <div> and its contents into a sub-composition file and mount it with data-composition-src.
+  âš  nested_structure_needs_subcomposition: <div> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.
+    C:\Users\JoÃ£o\agentes\os-xilas\shared\video\reel-efesios-v3\index.html [data-composition-id] t=0s
+    Fix: Move <div> and its contents into a sub-composition file and mount it with data-composition-src.
+  0 error(s), 11 warning(s), 0 info(s)
+
+Runtime
+  âš  clip_media_fit: Audio "vo" is 35.90s but its slot (data-duration) is 36.45s â€” the slot is shortened to the media length when rendered. Set data-duration to ~35.90s if that isn't intended.
+    index.html [data-composition-id] t=0s
+  0 error(s), 1 warning(s), 0 info(s)
+
+Layout
+  âš  t=2.025s outside_safe_zone #cr0 "Gustave DorÃ© Â· Davi e JÃ´natas Â· domÃ­nio pÃºblico" â€” <div> "Gustave DorÃ© Â· Davi e JÃ´natas Â· domÃ­nio pÃºblico" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025s outside_safe_zone #kk0 "Carta aos EfÃ©sios Â· capÃ­tulo 4" â€” <div> "Carta aos EfÃ©sios Â· capÃ­tulo 4" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025s outside_safe_zone #bb0_0 "Perdoar nÃ£o Ã© sentir." â€” <div> "Perdoar nÃ£o Ã© sentir." is outside the safe area: TikTok (left and right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025s outside_safe_zone #bb0_1 "Ã‰ decidir." â€” <div> "Ã‰ decidir." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025s outside_safe_zone #su0 "PerdÃ£o nÃ£o Ã© sentimento. Ã‰ decisÃ£o." â€” <div> "PerdÃ£o nÃ£o Ã© sentimento. Ã‰ decisÃ£o." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025, 6.076, 10.126, 14.177, 18.228, 22.278, 26.329, 30.379, 34.43s outside_safe_zone div.ref "EfÃ©sios 4:32 Â· ARC" â€” <div> "EfÃ©sios 4:32 Â· ARC" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=2.025, 6.076, 10.126, 14.177, 18.228, 22.278, 26.329, 30.379, 34.43s outside_safe_zone div.hand "@reencontroemfamilia" â€” <div> "@reencontroemfamilia" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=6.076, 10.126s outside_safe_zone #cr1 "Gustave DorÃ© Â· O Beijo de Judas Â· domÃ­nio pÃºblic" â€” <div> "Gustave DorÃ© Â· O Beijo de Judas Â· domÃ­nio pÃºblic" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=6.076, 10.126s outside_safe_zone #bb1_0 "Machucar Ã© humano." â€” <div> "Machucar Ã© humano." is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=6.076, 10.126s outside_safe_zone #bb1_1 "Guardar Ã© escolha." â€” <div> "Guardar Ã© escolha." is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=6.076, 10.126s outside_safe_zone #sm1 "E toda escolha pode se desfazer hoje." â€” <div> "E toda escolha pode se desfazer hoje." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=6.076, 10.126s outside_safe_zone #su1 "Machucar Ã© humano. Guardar a mÃ¡goa Ã© escolha. E" â€” <div> "Machucar Ã© humano. Guardar a mÃ¡goa Ã© escolha. E " is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=14.177, 18.228, 22.278s outside_safe_zone #cr2 "Rembrandt Â· O Retorno do Filho PrÃ³digo Â· domÃ­nio" â€” <div> "Rembrandt Â· O Retorno do Filho PrÃ³digo Â· domÃ­nio" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=14.177, 18.228, 22.278s outside_safe_zone #bb2_0 "Antes, sede uns para com os outros benignos, mis" â€” <div> "Antes, sede uns para com os outros benignos, mis" is outside the safe area: TikTok (left and right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=14.177, 18.228, 22.278s outside_safe_zone #sm2 "como tambÃ©m Deus vos perdoou em Cristo." â€” <div> "como tambÃ©m Deus vos perdoou em Cristo." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=14.177, 18.228s outside_safe_zone #su2 "Antes, sede uns para com os outros benignos, mis" â€” <div> "Antes, sede uns para com os outros benignos, mis" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=22.278s outside_safe_zone #su3 "perdoando-vos uns aos outros, como tambÃ©m Deus v" â€” <div> "perdoando-vos uns aos outros, como tambÃ©m Deus v" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=26.329, 30.379s outside_safe_zone #cr3 "Jan Steen Â· A OraÃ§Ã£o em FamÃ­lia Â· domÃ­nio pÃºblic" â€” <div> "Jan Steen Â· A OraÃ§Ã£o em FamÃ­lia Â· domÃ­nio pÃºblic" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=26.329, 30.379s outside_safe_zone #bb3_0 "Comece por quem" â€” <div> "Comece por quem" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=26.329, 30.379s outside_safe_zone #bb3_1 "estÃ¡ perto." â€” <div> "estÃ¡ perto." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=26.329, 30.379s outside_safe_zone #sm3 "Em casa, no trabalho, naquela conversa pendente." â€” <div> "Em casa, no trabalho, naquela conversa pendente." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=26.329, 30.379s outside_safe_zone #su4 "Se Deus perdoou vocÃª, comece por perdoar quem es" â€” <div> "Se Deus perdoou vocÃª, comece por perdoar quem es" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=34.43s outside_safe_zone #oh4 "@reencontroemfamilia" â€” <div> "@reencontroemfamilia" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  âš  t=34.43s outside_safe_zone #su5 "Salve pra lembrar disso quando a mÃ¡goa bater." â€” <div> "Salve pra lembrar disso quando a mÃ¡goa bater." is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).
+        Fix: Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.
+  0 error(s), 24 warning(s), 0 info(s)
+
+Motion
+  â—‡ 0 errors, 0 warnings
+
+Contrast
+  âš  #cr0 "Gustave DorÃ© Â· Davi e JÃ´natas Â· domÃ­nio pÃºblico" 3.85:1 (need 4.5:1, t=2.025s)
+    Try rgb(174,166,156); source index.html
+  âš  #oh4 "@reencontroemfamilia" 1.07:1 (need 3:1, t=34.43s)
+    Try rgb(137,132,124); source index.html
+  âš  #ot4 "A Palavra todos os dias" 1.4:1 (need 3:1, t=34.43s)
+    Try rgb(103,86,68); source index.html
+  âš  #of4 "EfÃ©sios 4:32 Â· ARC" 1.01:1 (need 3:1, t=34.43s)
+    Try rgb(145,138,127); source index.html
+  âš  div > div:nth-of-type(13) > div:nth-of-type(1) "EfÃ©sios 4:32 Â· ARC" 1.32:1 (need 3:1, t=34.43s)
+    Try rgb(151,127,100); source index.html
+  âš  div > div:nth-of-type(13) > div:nth-of-type(2) "@reencontroemfamilia" 1.08:1 (need 3:1, t=34.43s)
+    Try rgb(149,145,139); source index.html
+  0 error(s), 6 warning(s), 0 info(s)
+
+Craft
+  âš  text_below_floor: Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest "Gustave DorÃ© Â· Davi e JÃ´natas Â· domÃ­n..." at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.
+    index.html #cr0 t=0, 0, 0.25, 4.994, 13.359, 24.22, 31.336s
+  0 error(s), 1 warning(s), 0 info(s)
+
+Audio
+  â—‡ 0 errors, 0 warnings
+
+Snapshots
+  â—‡ disabled
+
+â—‡  Check passed

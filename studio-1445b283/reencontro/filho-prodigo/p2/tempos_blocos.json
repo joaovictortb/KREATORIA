@@ -1,0 +1,894 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "Esquecido em casa",
+  "texto": "Você já se sentiu esquecido dentro da sua própria casa? O irmão mais velho voltava do campo, cansado do trabalho. Ao chegar perto de casa, ouviu música e dança.",
+  "frases": [
+   "Você já se sentiu esquecido dentro da sua própria casa?",
+   "O irmão mais velho voltava do campo, cansado do trabalho.",
+   "Ao chegar perto de casa, ouviu música e dança."
+  ],
+  "ref": "Lucas 15:25",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "Você",
+    "t": 0.0,
+    "d": 0.38
+   },
+   {
+    "w": "já",
+    "t": 0.38,
+    "d": 0.3
+   },
+   {
+    "w": "se",
+    "t": 0.68,
+    "d": 0.18
+   },
+   {
+    "w": "sentiu",
+    "t": 0.86,
+    "d": 0.5
+   },
+   {
+    "w": "esquecido",
+    "t": 1.36,
+    "d": 0.86
+   },
+   {
+    "w": "dentro",
+    "t": 2.22,
+    "d": 0.7
+   },
+   {
+    "w": "da",
+    "t": 2.92,
+    "d": 0.36
+   },
+   {
+    "w": "sua",
+    "t": 3.28,
+    "d": 0.22
+   },
+   {
+    "w": "própria",
+    "t": 3.5,
+    "d": 0.54
+   },
+   {
+    "w": "casa?",
+    "t": 4.04,
+    "d": 1.46
+   },
+   {
+    "w": "O",
+    "t": 6.2,
+    "d": 0.1
+   },
+   {
+    "w": "irmão",
+    "t": 6.3,
+    "d": 0.32
+   },
+   {
+    "w": "mais",
+    "t": 6.62,
+    "d": 0.22
+   },
+   {
+    "w": "velho",
+    "t": 6.84,
+    "d": 0.46
+   },
+   {
+    "w": "voltava",
+    "t": 7.3,
+    "d": 0.52
+   },
+   {
+    "w": "do",
+    "t": 7.82,
+    "d": 0.16
+   },
+   {
+    "w": "campo,",
+    "t": 7.98,
+    "d": 0.46
+   },
+   {
+    "w": "cansado",
+    "t": 8.69,
+    "d": 1.04
+   },
+   {
+    "w": "do",
+    "t": 9.73,
+    "d": 0.14
+   },
+   {
+    "w": "trabalho.",
+    "t": 9.87,
+    "d": 1.38
+   },
+   {
+    "w": "Ao",
+    "t": 11.95,
+    "d": 0.18
+   },
+   {
+    "w": "chegar",
+    "t": 12.13,
+    "d": 0.32
+   },
+   {
+    "w": "perto",
+    "t": 12.45,
+    "d": 0.52
+   },
+   {
+    "w": "de",
+    "t": 12.97,
+    "d": 0.2
+   },
+   {
+    "w": "casa,",
+    "t": 13.17,
+    "d": 0.58
+   },
+   {
+    "w": "ouviu",
+    "t": 13.75,
+    "d": 0.64
+   },
+   {
+    "w": "música",
+    "t": 14.64,
+    "d": 0.58
+   },
+   {
+    "w": "e",
+    "t": 15.22,
+    "d": 0.28
+   },
+   {
+    "w": "dança.",
+    "t": 15.5,
+    "d": 0.5
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "A resposta do servo",
+  "texto": "Ele chamou um servo e perguntou o que estava acontecendo. O servo respondeu: seu irmão voltou, e seu pai fez festa. Ele ficou com raiva e não quis entrar.",
+  "frases": [
+   "Ele chamou um servo e perguntou o que estava acontecendo.",
+   "O servo respondeu: seu irmão voltou, e seu pai fez festa.",
+   "Ele ficou com raiva e não quis entrar."
+  ],
+  "ref": "Lucas 15:26-27",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Ele",
+    "t": 0.0,
+    "d": 0.24
+   },
+   {
+    "w": "chamou",
+    "t": 0.24,
+    "d": 0.62
+   },
+   {
+    "w": "um",
+    "t": 0.86,
+    "d": 0.2
+   },
+   {
+    "w": "servo",
+    "t": 1.06,
+    "d": 0.66
+   },
+   {
+    "w": "e",
+    "t": 1.72,
+    "d": 0.38
+   },
+   {
+    "w": "perguntou",
+    "t": 2.1,
+    "d": 0.62
+   },
+   {
+    "w": "o",
+    "t": 2.72,
+    "d": 0.16
+   },
+   {
+    "w": "que",
+    "t": 2.88,
+    "d": 0.08
+   },
+   {
+    "w": "estava",
+    "t": 2.96,
+    "d": 0.44
+   },
+   {
+    "w": "acontecendo.",
+    "t": 3.4,
+    "d": 1.76
+   },
+   {
+    "w": "O",
+    "t": 5.86,
+    "d": 0.16
+   },
+   {
+    "w": "servo",
+    "t": 6.02,
+    "d": 0.48
+   },
+   {
+    "w": "respondeu:",
+    "t": 6.5,
+    "d": 1.4
+   },
+   {
+    "w": "seu",
+    "t": 7.9,
+    "d": 0.16
+   },
+   {
+    "w": "irmão",
+    "t": 8.06,
+    "d": 0.32
+   },
+   {
+    "w": "voltou,",
+    "t": 8.38,
+    "d": 0.64
+   },
+   {
+    "w": "e",
+    "t": 9.02,
+    "d": 0.42
+   },
+   {
+    "w": "seu",
+    "t": 9.44,
+    "d": 0.14
+   },
+   {
+    "w": "pai",
+    "t": 9.58,
+    "d": 0.3
+   },
+   {
+    "w": "fez",
+    "t": 9.88,
+    "d": 0.32
+   },
+   {
+    "w": "festa.",
+    "t": 10.2,
+    "d": 1.12
+   },
+   {
+    "w": "Ele",
+    "t": 11.32,
+    "d": 0.06
+   },
+   {
+    "w": "ficou",
+    "t": 11.38,
+    "d": 0.34
+   },
+   {
+    "w": "com",
+    "t": 11.72,
+    "d": 0.24
+   },
+   {
+    "w": "raiva",
+    "t": 11.96,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 12.44,
+    "d": 0.1
+   },
+   {
+    "w": "não",
+    "t": 12.54,
+    "d": 0.14
+   },
+   {
+    "w": "quis",
+    "t": 12.68,
+    "d": 0.3
+   },
+   {
+    "w": "entrar.",
+    "t": 12.98,
+    "d": 0.44
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "titulo": "A raiva do irmão",
+  "texto": "O pai saiu e pediu para ele entrar. Ele respondeu: eu trabalho para você há tantos anos. Nunca desobedeci, e você nunca me deu nem um cabrito. Mas esse seu filho gastou tudo com más companhias.",
+  "frases": [
+   "O pai saiu e pediu para ele entrar.",
+   "Ele respondeu: eu trabalho para você há tantos anos.",
+   "Nunca desobedeci, e você nunca me deu nem um cabrito.",
+   "Mas esse seu filho gastou tudo com más companhias."
+  ],
+  "ref": "Lucas 15:28-30",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "O",
+    "t": 0.0,
+    "d": 0.16
+   },
+   {
+    "w": "pai",
+    "t": 0.16,
+    "d": 0.38
+   },
+   {
+    "w": "saiu",
+    "t": 0.54,
+    "d": 0.64
+   },
+   {
+    "w": "e",
+    "t": 1.18,
+    "d": 0.42
+   },
+   {
+    "w": "pediu",
+    "t": 1.6,
+    "d": 0.48
+   },
+   {
+    "w": "para",
+    "t": 2.08,
+    "d": 0.24
+   },
+   {
+    "w": "ele",
+    "t": 2.32,
+    "d": 0.26
+   },
+   {
+    "w": "entrar.",
+    "t": 2.58,
+    "d": 1.16
+   },
+   {
+    "w": "Ele",
+    "t": 4.44,
+    "d": 0.14
+   },
+   {
+    "w": "respondeu:",
+    "t": 4.58,
+    "d": 1.64
+   },
+   {
+    "w": "eu",
+    "t": 6.47,
+    "d": 0.16
+   },
+   {
+    "w": "trabalho",
+    "t": 6.63,
+    "d": 0.58
+   },
+   {
+    "w": "para",
+    "t": 7.21,
+    "d": 0.26
+   },
+   {
+    "w": "você",
+    "t": 7.47,
+    "d": 0.44
+   },
+   {
+    "w": "há",
+    "t": 7.91,
+    "d": 0.2
+   },
+   {
+    "w": "tantos",
+    "t": 8.11,
+    "d": 0.6
+   },
+   {
+    "w": "anos.",
+    "t": 8.71,
+    "d": 0.92
+   },
+   {
+    "w": "Nunca",
+    "t": 10.33,
+    "d": 0.4
+   },
+   {
+    "w": "desobedeci,",
+    "t": 10.73,
+    "d": 1.1
+   },
+   {
+    "w": "e",
+    "t": 11.83,
+    "d": 0.58
+   },
+   {
+    "w": "você",
+    "t": 12.41,
+    "d": 0.28
+   },
+   {
+    "w": "nunca",
+    "t": 12.69,
+    "d": 0.48
+   },
+   {
+    "w": "me",
+    "t": 13.17,
+    "d": 0.24
+   },
+   {
+    "w": "deu",
+    "t": 13.41,
+    "d": 0.28
+   },
+   {
+    "w": "nem",
+    "t": 13.69,
+    "d": 0.34
+   },
+   {
+    "w": "um",
+    "t": 14.03,
+    "d": 0.18
+   },
+   {
+    "w": "cabrito.",
+    "t": 14.21,
+    "d": 1.24
+   },
+   {
+    "w": "Mas",
+    "t": 16.15,
+    "d": 0.3
+   },
+   {
+    "w": "esse",
+    "t": 16.45,
+    "d": 0.3
+   },
+   {
+    "w": "seu",
+    "t": 16.75,
+    "d": 0.26
+   },
+   {
+    "w": "filho",
+    "t": 17.01,
+    "d": 0.44
+   },
+   {
+    "w": "gastou",
+    "t": 17.45,
+    "d": 0.6
+   },
+   {
+    "w": "tudo",
+    "t": 18.05,
+    "d": 0.46
+   },
+   {
+    "w": "com",
+    "t": 18.51,
+    "d": 0.32
+   },
+   {
+    "w": "más",
+    "t": 18.83,
+    "d": 0.38
+   },
+   {
+    "w": "companhias.",
+    "t": 19.21,
+    "d": 0.86
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   11,
+   12,
+   13
+  ],
+  "titulo": "O pai responde",
+  "texto": "E você matou o bezerro gordo para ele. O pai respondeu: filho, você está sempre comigo. Tudo o que é meu já é seu.",
+  "frases": [
+   "E você matou o bezerro gordo para ele.",
+   "O pai respondeu: filho, você está sempre comigo.",
+   "Tudo o que é meu já é seu."
+  ],
+  "ref": "Lucas 15:31",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "E",
+    "t": 0.0,
+    "d": 0.12
+   },
+   {
+    "w": "você",
+    "t": 0.12,
+    "d": 0.28
+   },
+   {
+    "w": "matou",
+    "t": 0.4,
+    "d": 0.58
+   },
+   {
+    "w": "o",
+    "t": 0.98,
+    "d": 0.16
+   },
+   {
+    "w": "bezerro",
+    "t": 1.14,
+    "d": 0.58
+   },
+   {
+    "w": "gordo",
+    "t": 1.72,
+    "d": 0.58
+   },
+   {
+    "w": "para",
+    "t": 2.3,
+    "d": 0.24
+   },
+   {
+    "w": "ele.",
+    "t": 2.54,
+    "d": 1.2
+   },
+   {
+    "w": "O",
+    "t": 4.44,
+    "d": 0.1
+   },
+   {
+    "w": "pai",
+    "t": 4.54,
+    "d": 0.3
+   },
+   {
+    "w": "respondeu:",
+    "t": 4.84,
+    "d": 1.46
+   },
+   {
+    "w": "filho,",
+    "t": 6.55,
+    "d": 0.9
+   },
+   {
+    "w": "você",
+    "t": 7.7,
+    "d": 0.28
+   },
+   {
+    "w": "está",
+    "t": 7.98,
+    "d": 0.28
+   },
+   {
+    "w": "sempre",
+    "t": 8.26,
+    "d": 0.58
+   },
+   {
+    "w": "comigo.",
+    "t": 8.84,
+    "d": 1.14
+   },
+   {
+    "w": "Tudo",
+    "t": 10.68,
+    "d": 0.22
+   },
+   {
+    "w": "o",
+    "t": 10.9,
+    "d": 0.05
+   },
+   {
+    "w": "que",
+    "t": 10.9,
+    "d": 0.36
+   },
+   {
+    "w": "é",
+    "t": 11.26,
+    "d": 0.2
+   },
+   {
+    "w": "meu",
+    "t": 11.46,
+    "d": 0.22
+   },
+   {
+    "w": "já",
+    "t": 11.68,
+    "d": 0.3
+   },
+   {
+    "w": "é",
+    "t": 11.98,
+    "d": 0.24
+   },
+   {
+    "w": "seu.",
+    "t": 12.22,
+    "d": 0.32
+   }
+  ]
+ },
+ {
+  "b": 5,
+  "cenas": [
+   14,
+   15
+  ],
+  "titulo": "A festa",
+  "texto": "Mas era preciso festejar: seu irmão estava morto, e voltou à vida. Ele estava perdido, e foi achado.",
+  "frases": [
+   "Mas era preciso festejar: seu irmão estava morto, e voltou à vida.",
+   "Ele estava perdido, e foi achado."
+  ],
+  "ref": "Lucas 15:32",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco05.wav",
+  "palavras": [
+   {
+    "w": "Mas",
+    "t": 0.0,
+    "d": 0.36
+   },
+   {
+    "w": "era",
+    "t": 0.36,
+    "d": 0.26
+   },
+   {
+    "w": "preciso",
+    "t": 0.62,
+    "d": 0.74
+   },
+   {
+    "w": "festejar:",
+    "t": 1.36,
+    "d": 2.02
+   },
+   {
+    "w": "seu",
+    "t": 3.63,
+    "d": 0.32
+   },
+   {
+    "w": "irmão",
+    "t": 3.95,
+    "d": 0.36
+   },
+   {
+    "w": "estava",
+    "t": 4.31,
+    "d": 0.34
+   },
+   {
+    "w": "morto,",
+    "t": 4.65,
+    "d": 1.32
+   },
+   {
+    "w": "e",
+    "t": 5.97,
+    "d": 0.28
+   },
+   {
+    "w": "voltou",
+    "t": 6.5,
+    "d": 0.6
+   },
+   {
+    "w": "à",
+    "t": 7.1,
+    "d": 0.22
+   },
+   {
+    "w": "vida.",
+    "t": 7.32,
+    "d": 1.1
+   },
+   {
+    "w": "Ele",
+    "t": 9.12,
+    "d": 0.16
+   },
+   {
+    "w": "estava",
+    "t": 9.28,
+    "d": 0.38
+   },
+   {
+    "w": "perdido,",
+    "t": 9.66,
+    "d": 0.9
+   },
+   {
+    "w": "e",
+    "t": 10.56,
+    "d": 0.7
+   },
+   {
+    "w": "foi",
+    "t": 11.51,
+    "d": 0.26
+   },
+   {
+    "w": "achado.",
+    "t": 11.77,
+    "d": 0.7
+   }
+  ]
+ },
+ {
+  "b": 6,
+  "cenas": [
+   16,
+   17
+  ],
+  "titulo": "Deus também espera",
+  "texto": "Deus também espera por quem ficou com raiva por dentro. A festa de Deus é para todos os seus filhos.",
+  "frases": [
+   "Deus também espera por quem ficou com raiva por dentro.",
+   "A festa de Deus é para todos os seus filhos."
+  ],
+  "ref": "Lucas 15:32",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\voz\\bloco06.wav",
+  "palavras": [
+   {
+    "w": "Deus",
+    "t": 0.0,
+    "d": 0.4
+   },
+   {
+    "w": "também",
+    "t": 0.4,
+    "d": 0.7
+   },
+   {
+    "w": "espera",
+    "t": 1.1,
+    "d": 0.78
+   },
+   {
+    "w": "por",
+    "t": 1.88,
+    "d": 0.28
+   },
+   {
+    "w": "quem",
+    "t": 2.16,
+    "d": 0.3
+   },
+   {
+    "w": "ficou",
+    "t": 2.46,
+    "d": 0.38
+   },
+   {
+    "w": "com",
+    "t": 2.84,
+    "d": 0.26
+   },
+   {
+    "w": "raiva",
+    "t": 3.1,
+    "d": 0.56
+   },
+   {
+    "w": "por",
+    "t": 3.66,
+    "d": 0.24
+   },
+   {
+    "w": "dentro.",
+    "t": 3.9,
+    "d": 1.1
+   },
+   {
+    "w": "A",
+    "t": 5.7,
+    "d": 0.16
+   },
+   {
+    "w": "festa",
+    "t": 5.86,
+    "d": 0.46
+   },
+   {
+    "w": "de",
+    "t": 6.32,
+    "d": 0.32
+   },
+   {
+    "w": "Deus",
+    "t": 6.64,
+    "d": 0.4
+   },
+   {
+    "w": "é",
+    "t": 7.04,
+    "d": 0.7
+   },
+   {
+    "w": "para",
+    "t": 7.74,
+    "d": 0.26
+   },
+   {
+    "w": "todos",
+    "t": 8.0,
+    "d": 0.56
+   },
+   {
+    "w": "os",
+    "t": 8.56,
+    "d": 0.36
+   },
+   {
+    "w": "seus",
+    "t": 8.92,
+    "d": 0.18
+   },
+   {
+    "w": "filhos.",
+    "t": 9.1,
+    "d": 0.66
+   }
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+node_modules
+out
+.cache
+public/data/mix.wav
+public/data/narration.wav

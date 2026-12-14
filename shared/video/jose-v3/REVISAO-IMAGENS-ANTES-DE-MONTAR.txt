@@ -1,0 +1,21 @@
+Revisão das imagens x narração (Maestro, 07/12 20:07). Pedido do João: a imagem tem de refletir 100% o que é narrado.
+NÃO montar o vídeo final antes de refazer e conferir. Números = nome do arquivo (v/h + índice); no estúdio é índice+1.
+
+REFAZER (erradas):
+02 deve ser Jacó (idoso) vestindo a túnica colorida em José (jovem, sem barba). v02 saiu com dois idosos.
+03 José tem de usar a túnica COLORIDA (saiu marrom), irmãos de costas/ressentidos.
+04 feixes de trigo se inclinando ao feixe central. h04 saiu fardo redondo moderno; v04 é uma coroa de trigo.
+08 mãos segurando a túnica colorida manchada de sangue. Saiu gente em pé / multidão.
+19 irmãos prostrados com o rosto em terra diante do governador. Ninguém está curvado.
+20 José chorando. Está sereno.
+21 abraço de irmãos, com os outros em volta. Saiu dois homens de armadura em pose que parece casal.
+22 irmãos ajoelhados e com medo. Saiu dois velhos conversando.
+
+MELHORAR (fracas):
+00/01 a fala é sobre os irmãos com inveja; não aparecem.
+06 José dentro da cova. 07 José cativo na caravana. 09 Jacó com a túnica rasgada, chorando.
+15 vacas gordas e magras. 17 celeiros cheios de trigo. 18 irmãos a pé com jumentos, sem chapéu moderno.
+23 José levantando os irmãos.
+Geral: manter o mesmo José (jovem, mesmo rosto e cabelo; linho branco depois de governador).
+
+Como: gerar várias sementes por cena (grátis), escolher olhando uma a uma contra a fala; prompts mais simples e planos mais próximos.

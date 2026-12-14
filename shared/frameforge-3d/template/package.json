@@ -1,0 +1,38 @@
+{
+  "name": "frameforge-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A FrameForge 3D video project: Remotion + Three.js (React Three Fiber), storyboard-driven.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts --public-dir=public",
+    "validate": "tsx tools/validate.ts",
+    "check": "tsx tools/frame-check.ts",
+    "typecheck": "tsc --noEmit",
+    "doctor": "tsx tools/doctor.ts",
+    "library": "tsx tools/library.ts",
+    "cues": "tsx tools/make-cues.ts",
+    "still": "tsx tools/render.ts still",
+    "sheet": "tsx tools/render.ts sheet",
+    "draft": "tsx tools/render.ts video --draft",
+    "render": "tsx tools/render.ts video"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/bundler": "4.0.541",
+    "@remotion/cli": "4.0.541",
+    "@remotion/renderer": "4.0.541",
+    "@remotion/three": "4.0.541",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.541",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

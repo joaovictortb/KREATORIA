@@ -1,0 +1,9 @@
+{
+ "_nota": "Narrador do painel: Vovó Cida. Voz sintética desenhada por descrição, sem pessoa real.",
+ "engine": "voxcpm2",
+ "seed": 19,
+ "speed": 0.88,
+ "instruct": "Elderly Brazilian woman about 70 years old, soft warm sweet voice, gentle and loving, calm slow pace with tender pauses, like a grandmother telling a Bible story to her grandchildren at bedtime",
+ "ref_audio": "narradores/vovo-cida_ref.wav",
+ "ref_text_arquivo": "narradores/vovo-cida_ref.txt"
+}

@@ -1,0 +1,771 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "O conselho de Noemi",
+  "texto": "Noemi disse a Rute: minha filha, quero buscar descanso para ti. Esta noite, Boaz vai joeirar a cevada na eira. Rute foi à eira, e fez tudo o que a sogra lhe mandou.",
+  "frases": [
+   "Noemi disse a Rute: minha filha, quero buscar descanso para ti.",
+   "Esta noite, Boaz vai joeirar a cevada na eira.",
+   "Rute foi à eira, e fez tudo o que a sogra lhe mandou."
+  ],
+  "ref": "Rute 3:1-6",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p3\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "Noemi",
+    "t": 0.0,
+    "d": 0.44
+   },
+   {
+    "w": "disse",
+    "t": 0.44,
+    "d": 0.3
+   },
+   {
+    "w": "a",
+    "t": 0.74,
+    "d": 0.2
+   },
+   {
+    "w": "Rute:",
+    "t": 0.94,
+    "d": 0.58
+   },
+   {
+    "w": "minha",
+    "t": 1.52,
+    "d": 0.24
+   },
+   {
+    "w": "filha,",
+    "t": 1.76,
+    "d": 0.74
+   },
+   {
+    "w": "quero",
+    "t": 2.5,
+    "d": 0.14
+   },
+   {
+    "w": "buscar",
+    "t": 2.64,
+    "d": 0.34
+   },
+   {
+    "w": "descanso",
+    "t": 2.98,
+    "d": 0.6
+   },
+   {
+    "w": "para",
+    "t": 3.58,
+    "d": 0.14
+   },
+   {
+    "w": "ti.",
+    "t": 3.72,
+    "d": 0.78
+   },
+   {
+    "w": "Esta",
+    "t": 4.5,
+    "d": 0.2
+   },
+   {
+    "w": "noite,",
+    "t": 4.7,
+    "d": 0.66
+   },
+   {
+    "w": "Boaz",
+    "t": 5.36,
+    "d": 0.4
+   },
+   {
+    "w": "vai",
+    "t": 5.76,
+    "d": 0.2
+   },
+   {
+    "w": "joeirar",
+    "t": 5.96,
+    "d": 0.44
+   },
+   {
+    "w": "a",
+    "t": 6.4,
+    "d": 0.12
+   },
+   {
+    "w": "cevada",
+    "t": 6.52,
+    "d": 0.38
+   },
+   {
+    "w": "na",
+    "t": 6.9,
+    "d": 0.12
+   },
+   {
+    "w": "eira.",
+    "t": 7.02,
+    "d": 0.28
+   },
+   {
+    "w": "Rute",
+    "t": 7.3,
+    "d": 0.68
+   },
+   {
+    "w": "foi",
+    "t": 7.98,
+    "d": 0.24
+   },
+   {
+    "w": "à",
+    "t": 8.22,
+    "d": 0.14
+   },
+   {
+    "w": "eira,",
+    "t": 8.36,
+    "d": 0.28
+   },
+   {
+    "w": "e",
+    "t": 8.64,
+    "d": 0.34
+   },
+   {
+    "w": "fez",
+    "t": 8.98,
+    "d": 0.22
+   },
+   {
+    "w": "tudo",
+    "t": 9.2,
+    "d": 0.32
+   },
+   {
+    "w": "o",
+    "t": 9.52,
+    "d": 0.18
+   },
+   {
+    "w": "que",
+    "t": 9.7,
+    "d": 0.06
+   },
+   {
+    "w": "a",
+    "t": 9.76,
+    "d": 0.1
+   },
+   {
+    "w": "sogra",
+    "t": 9.86,
+    "d": 0.36
+   },
+   {
+    "w": "lhe",
+    "t": 10.22,
+    "d": 0.14
+   },
+   {
+    "w": "mandou.",
+    "t": 10.36,
+    "d": 0.3
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "Aos pés de Boaz",
+  "texto": "À meia-noite, Boaz acordou, e viu uma mulher aos seus pés. Ela disse: estende a tua capa sobre a tua serva, porque tu és o resgatador. Ele respondeu: não temas, minha filha. Todo o meu povo sabe que és mulher virtuosa.",
+  "frases": [
+   "À meia-noite, Boaz acordou, e viu uma mulher aos seus pés.",
+   "Ela disse: estende a tua capa sobre a tua serva, porque tu és o resgatador.",
+   "Ele respondeu: não temas, minha filha. Todo o meu povo sabe que és mulher virtuosa."
+  ],
+  "ref": "Rute 3:8-11",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p3\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "À",
+    "t": 0.0,
+    "d": 0.08
+   },
+   {
+    "w": "meia-noite,",
+    "t": 0.08,
+    "d": 0.98
+   },
+   {
+    "w": "Boaz",
+    "t": 1.06,
+    "d": 0.44
+   },
+   {
+    "w": "acordou,",
+    "t": 1.5,
+    "d": 0.54
+   },
+   {
+    "w": "e",
+    "t": 2.04,
+    "d": 0.44
+   },
+   {
+    "w": "viu",
+    "t": 2.48,
+    "d": 0.14
+   },
+   {
+    "w": "uma",
+    "t": 2.62,
+    "d": 0.14
+   },
+   {
+    "w": "mulher",
+    "t": 2.76,
+    "d": 0.24
+   },
+   {
+    "w": "aos",
+    "t": 3.0,
+    "d": 0.18
+   },
+   {
+    "w": "seus",
+    "t": 3.18,
+    "d": 0.14
+   },
+   {
+    "w": "pés.",
+    "t": 3.32,
+    "d": 0.84
+   },
+   {
+    "w": "Ela",
+    "t": 4.16,
+    "d": 0.18
+   },
+   {
+    "w": "disse:",
+    "t": 4.34,
+    "d": 0.68
+   },
+   {
+    "w": "estende",
+    "t": 5.02,
+    "d": 0.38
+   },
+   {
+    "w": "a",
+    "t": 5.4,
+    "d": 0.1
+   },
+   {
+    "w": "tua",
+    "t": 5.5,
+    "d": 0.08
+   },
+   {
+    "w": "capa",
+    "t": 5.58,
+    "d": 0.36
+   },
+   {
+    "w": "sobre",
+    "t": 5.94,
+    "d": 0.2
+   },
+   {
+    "w": "a",
+    "t": 6.14,
+    "d": 0.14
+   },
+   {
+    "w": "tua",
+    "t": 6.28,
+    "d": 0.1
+   },
+   {
+    "w": "serva,",
+    "t": 6.38,
+    "d": 0.76
+   },
+   {
+    "w": "porque",
+    "t": 7.14,
+    "d": 0.26
+   },
+   {
+    "w": "tu",
+    "t": 7.4,
+    "d": 0.2
+   },
+   {
+    "w": "és",
+    "t": 7.6,
+    "d": 0.2
+   },
+   {
+    "w": "o",
+    "t": 7.8,
+    "d": 0.12
+   },
+   {
+    "w": "resgatador.",
+    "t": 7.92,
+    "d": 1.12
+   },
+   {
+    "w": "Ele",
+    "t": 9.04,
+    "d": 0.14
+   },
+   {
+    "w": "respondeu:",
+    "t": 9.18,
+    "d": 0.98
+   },
+   {
+    "w": "não",
+    "t": 10.16,
+    "d": 0.1
+   },
+   {
+    "w": "temas,",
+    "t": 10.26,
+    "d": 0.28
+   },
+   {
+    "w": "minha",
+    "t": 10.54,
+    "d": 0.22
+   },
+   {
+    "w": "filha.",
+    "t": 10.76,
+    "d": 0.68
+   },
+   {
+    "w": "Todo",
+    "t": 11.44,
+    "d": 0.14
+   },
+   {
+    "w": "o",
+    "t": 11.58,
+    "d": 0.18
+   },
+   {
+    "w": "meu",
+    "t": 11.76,
+    "d": 0.06
+   },
+   {
+    "w": "povo",
+    "t": 11.82,
+    "d": 0.28
+   },
+   {
+    "w": "sabe",
+    "t": 12.1,
+    "d": 0.4
+   },
+   {
+    "w": "que",
+    "t": 12.5,
+    "d": 0.22
+   },
+   {
+    "w": "és",
+    "t": 12.72,
+    "d": 0.14
+   },
+   {
+    "w": "mulher",
+    "t": 12.86,
+    "d": 0.22
+   },
+   {
+    "w": "virtuosa.",
+    "t": 13.08,
+    "d": 0.64
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8
+  ],
+  "titulo": "O resgate",
+  "texto": "Na porta da cidade, diante de dez anciãos, Boaz resgatou tudo o que era de Elimeleque. E Boaz tomou Rute por esposa.",
+  "frases": [
+   "Na porta da cidade, diante de dez anciãos, Boaz resgatou tudo o que era de Elimeleque.",
+   "E Boaz tomou Rute por esposa."
+  ],
+  "ref": "Rute 4:2-13",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p3\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Na",
+    "t": 0.0,
+    "d": 0.1
+   },
+   {
+    "w": "porta",
+    "t": 0.1,
+    "d": 0.22
+   },
+   {
+    "w": "da",
+    "t": 0.32,
+    "d": 0.18
+   },
+   {
+    "w": "cidade,",
+    "t": 0.5,
+    "d": 0.58
+   },
+   {
+    "w": "diante",
+    "t": 1.08,
+    "d": 0.2
+   },
+   {
+    "w": "de",
+    "t": 1.28,
+    "d": 0.18
+   },
+   {
+    "w": "dez",
+    "t": 1.46,
+    "d": 0.28
+   },
+   {
+    "w": "anciãos,",
+    "t": 1.74,
+    "d": 0.98
+   },
+   {
+    "w": "Boaz",
+    "t": 2.72,
+    "d": 0.3
+   },
+   {
+    "w": "resgatou",
+    "t": 3.02,
+    "d": 0.66
+   },
+   {
+    "w": "tudo",
+    "t": 3.68,
+    "d": 0.4
+   },
+   {
+    "w": "o",
+    "t": 4.08,
+    "d": 0.3
+   },
+   {
+    "w": "que",
+    "t": 4.38,
+    "d": 0.1
+   },
+   {
+    "w": "era",
+    "t": 4.48,
+    "d": 0.28
+   },
+   {
+    "w": "de",
+    "t": 4.76,
+    "d": 0.14
+   },
+   {
+    "w": "Elimeleque.",
+    "t": 4.9,
+    "d": 1.12
+   },
+   {
+    "w": "E",
+    "t": 6.02,
+    "d": 0.16
+   },
+   {
+    "w": "Boaz",
+    "t": 6.18,
+    "d": 0.46
+   },
+   {
+    "w": "tomou",
+    "t": 6.64,
+    "d": 0.48
+   },
+   {
+    "w": "Rute",
+    "t": 7.12,
+    "d": 0.42
+   },
+   {
+    "w": "por",
+    "t": 7.54,
+    "d": 0.56
+   },
+   {
+    "w": "esposa.",
+    "t": 8.1,
+    "d": 0.48
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   9,
+   10,
+   11
+  ],
+  "titulo": "Da perda nasceu uma família",
+  "texto": "O Senhor lhe deu um filho, e as mulheres disseram a Noemi: bendito seja o Senhor! Noemi tomou o menino no colo, e cuidou dele. O nome dele era Obede. Obede foi o pai de Jessé, e Jessé, o pai do rei Davi.",
+  "frases": [
+   "O Senhor lhe deu um filho, e as mulheres disseram a Noemi: bendito seja o Senhor!",
+   "Noemi tomou o menino no colo, e cuidou dele. O nome dele era Obede.",
+   "Obede foi o pai de Jessé, e Jessé, o pai do rei Davi."
+  ],
+  "ref": "Rute 4:13-17",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p3\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "O",
+    "t": 0.0,
+    "d": 0.08
+   },
+   {
+    "w": "Senhor",
+    "t": 0.08,
+    "d": 0.22
+   },
+   {
+    "w": "lhe",
+    "t": 0.3,
+    "d": 0.26
+   },
+   {
+    "w": "deu",
+    "t": 0.56,
+    "d": 0.12
+   },
+   {
+    "w": "um",
+    "t": 0.68,
+    "d": 0.12
+   },
+   {
+    "w": "filho,",
+    "t": 0.8,
+    "d": 0.52
+   },
+   {
+    "w": "e",
+    "t": 1.32,
+    "d": 0.18
+   },
+   {
+    "w": "as",
+    "t": 1.5,
+    "d": 0.12
+   },
+   {
+    "w": "mulheres",
+    "t": 1.62,
+    "d": 0.28
+   },
+   {
+    "w": "disseram",
+    "t": 1.9,
+    "d": 0.64
+   },
+   {
+    "w": "a",
+    "t": 2.54,
+    "d": 0.1
+   },
+   {
+    "w": "Noemi:",
+    "t": 2.64,
+    "d": 0.3
+   },
+   {
+    "w": "bendito",
+    "t": 2.94,
+    "d": 1.0
+   },
+   {
+    "w": "seja",
+    "t": 3.94,
+    "d": 0.22
+   },
+   {
+    "w": "o",
+    "t": 4.16,
+    "d": 0.14
+   },
+   {
+    "w": "Senhor!",
+    "t": 4.3,
+    "d": 0.7
+   },
+   {
+    "w": "Noemi",
+    "t": 5.0,
+    "d": 0.28
+   },
+   {
+    "w": "tomou",
+    "t": 5.28,
+    "d": 0.4
+   },
+   {
+    "w": "o",
+    "t": 5.68,
+    "d": 0.08
+   },
+   {
+    "w": "menino",
+    "t": 5.76,
+    "d": 0.28
+   },
+   {
+    "w": "no",
+    "t": 6.04,
+    "d": 0.12
+   },
+   {
+    "w": "colo,",
+    "t": 6.16,
+    "d": 0.66
+   },
+   {
+    "w": "e",
+    "t": 6.82,
+    "d": 0.06
+   },
+   {
+    "w": "cuidou",
+    "t": 6.88,
+    "d": 0.28
+   },
+   {
+    "w": "dele.",
+    "t": 7.16,
+    "d": 0.72
+   },
+   {
+    "w": "O",
+    "t": 7.88,
+    "d": 0.1
+   },
+   {
+    "w": "nome",
+    "t": 7.98,
+    "d": 0.16
+   },
+   {
+    "w": "dele",
+    "t": 8.14,
+    "d": 0.28
+   },
+   {
+    "w": "era",
+    "t": 8.42,
+    "d": 0.38
+   },
+   {
+    "w": "Obede.",
+    "t": 8.8,
+    "d": 0.84
+   },
+   {
+    "w": "Obede",
+    "t": 9.64,
+    "d": 0.44
+   },
+   {
+    "w": "foi",
+    "t": 10.08,
+    "d": 0.14
+   },
+   {
+    "w": "o",
+    "t": 10.22,
+    "d": 0.08
+   },
+   {
+    "w": "pai",
+    "t": 10.3,
+    "d": 0.16
+   },
+   {
+    "w": "de",
+    "t": 10.46,
+    "d": 0.14
+   },
+   {
+    "w": "Jessé,",
+    "t": 10.6,
+    "d": 0.66
+   },
+   {
+    "w": "e",
+    "t": 11.26,
+    "d": 0.12
+   },
+   {
+    "w": "Jessé,",
+    "t": 11.38,
+    "d": 0.68
+   },
+   {
+    "w": "o",
+    "t": 12.06,
+    "d": 0.1
+   },
+   {
+    "w": "pai",
+    "t": 12.16,
+    "d": 0.2
+   },
+   {
+    "w": "do",
+    "t": 12.36,
+    "d": 0.14
+   },
+   {
+    "w": "rei",
+    "t": 12.5,
+    "d": 0.18
+   },
+   {
+    "w": "Davi.",
+    "t": 12.68,
+    "d": 0.3
+   }
+  ]
+ }
+]

@@ -1,0 +1,289 @@
+{
+ "parte": "rute-novela/p1",
+ "resumo": {
+  "falas": 8,
+  "com_grave": 0,
+  "com_aviso": 8,
+  "aprovada": true
+ },
+ "referencia": {
+  "f0": 103.3,
+  "var": 3.72
+ },
+ "falas": [
+  {
+   "arquivo": "voz/bloco01.wav",
+   "rotulo": "bloco 1",
+   "texto": "Uma jovem estrangeira fez uma promessa. E essa promessa mudou a história.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 7.22,
+    "cauda": 0.1,
+    "entrada": 0.02,
+    "saida_rel_db": -23.6,
+    "entrada_rel_db": -10.4,
+    "saturado": 0,
+    "voz_db": -18.0,
+    "dinamica_db": 6.1,
+    "segundos_fala": 7.1
+   },
+   "entonacao": {
+    "f0_mediano": 86.5,
+    "variacao_st": 3.43,
+    "final_st": -4.8
+   },
+   "ritmo": 1.69,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "historia",
+    "ultima_ok": true,
+    "ouvido": "Uma jovem estrangeira fez uma promessa, e essa promessa mudou a história.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -23.6 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco02.wav",
+   "rotulo": "bloco 2",
+   "texto": "Nos dias dos juízes, houve fome em Belém de Judá. Elimeleque partiu com Noemi e os dois filhos, para a terra de Moabe. Lá, Elimeleque morreu. E Noemi ficou viúva, longe de casa.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 19.12,
+    "cauda": 0.18,
+    "entrada": 0.02,
+    "saida_rel_db": -21.5,
+    "entrada_rel_db": -8.5,
+    "saturado": 0,
+    "voz_db": -17.9,
+    "dinamica_db": 6.9,
+    "segundos_fala": 18.92
+   },
+   "entonacao": {
+    "f0_mediano": 90.4,
+    "variacao_st": 3.74,
+    "final_st": -2.77
+   },
+   "ritmo": 1.74,
+   "texto_ouvido": {
+    "semelhanca": 0.88,
+    "ultima_palavra": "casa",
+    "ultima_ok": true,
+    "ouvido": "Nos dias dos juízes, houve fome em Belém de Judá. Ele meleque partiu com Noemi e os dois filhos para a terra de Moabi. Lá, ele meleque morreu e Noemi ficou viúva, longe de casa.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -21.5 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco03.wav",
+   "rotulo": "bloco 3",
+   "texto": "Os filhos se casaram com duas moças moabitas: Orfa e Rute. Dez anos depois, os dois filhos também morreram. Noemi soube que o Senhor tinha dado pão ao seu povo. Então decidiu voltar, e chamou as noras.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 20.57,
+    "cauda": 0.11,
+    "entrada": 0.02,
+    "saida_rel_db": -23.3,
+    "entrada_rel_db": -5.5,
+    "saturado": 0,
+    "voz_db": -18.8,
+    "dinamica_db": 6.2,
+    "segundos_fala": 20.44
+   },
+   "entonacao": {
+    "f0_mediano": 98.2,
+    "variacao_st": 3.7,
+    "final_st": -2.99
+   },
+   "ritmo": 1.81,
+   "texto_ouvido": {
+    "semelhanca": 0.97,
+    "ultima_palavra": "noras",
+    "ultima_ok": true,
+    "ouvido": "Os filhos se casaram com duas moças moabitas, Orfa e Ruti. Dez anos depois, os dois filhos também morreram. Noemi soube que o Senhor tinha dado pão ao seu povo. Então decidiu voltar e chamou as noras.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -23.3 dB do normal (não é corte seco; ouvir a última sílaba)",
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco04.wav",
+   "rotulo": "bloco 4",
+   "texto": "Ide, voltai cada uma à casa de sua mãe; e o Senhor use convosco de benevolência.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.93,
+    "cauda": 0.147,
+    "entrada": 0.06,
+    "saida_rel_db": -19.4,
+    "entrada_rel_db": -2.6,
+    "saturado": 0,
+    "voz_db": -20.7,
+    "dinamica_db": 6.7,
+    "segundos_fala": 6.72
+   },
+   "entonacao": {
+    "f0_mediano": 145.5,
+    "variacao_st": 4.39,
+    "final_st": -2.98
+   },
+   "ritmo": 2.38,
+   "texto_ouvido": {
+    "semelhanca": 0.88,
+    "ultima_palavra": "benevolencia",
+    "ultima_ok": true,
+    "ouvido": "Id, voltar cada uma a casa de sua mãe, e o Senhor use convosco de benevolência.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -19.4 dB do normal (não é corte seco; ouvir a última sílaba)",
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco05.wav",
+   "rotulo": "bloco 5",
+   "texto": "Orfa beijou a sua sogra, e voltou para o seu povo. Porém Rute se apegou a ela.",
+   "emocao": "alegre",
+   "pontas": {
+    "duracao": 8.49,
+    "cauda": 0.15,
+    "entrada": 0.02,
+    "saida_rel_db": -24.7,
+    "entrada_rel_db": -12.0,
+    "saturado": 0,
+    "voz_db": -21.1,
+    "dinamica_db": 7.0,
+    "segundos_fala": 8.32
+   },
+   "entonacao": {
+    "f0_mediano": 106.0,
+    "variacao_st": 5.06,
+    "final_st": -2.52
+   },
+   "ritmo": 2.04,
+   "texto_ouvido": {
+    "semelhanca": 0.94,
+    "ultima_palavra": "ela",
+    "ultima_ok": true,
+    "ouvido": "Orfa beijou a sua sogra e voltou para o seu povo, porém Ruth se apegou a ela.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -24.7 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco06.wav",
+   "rotulo": "bloco 6",
+   "texto": "Aonde quer que tu fores, irei eu. O teu povo é o meu povo, o teu Deus é o meu Deus.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.8,
+    "cauda": 0.138,
+    "entrada": 0.06,
+    "saida_rel_db": -19.1,
+    "entrada_rel_db": -31.9,
+    "saturado": 0,
+    "voz_db": -22.2,
+    "dinamica_db": 7.3,
+    "segundos_fala": 6.6
+   },
+   "entonacao": {
+    "f0_mediano": 190.5,
+    "variacao_st": 2.98,
+    "final_st": 0.0
+   },
+   "ritmo": 3.18,
+   "texto_ouvido": {
+    "semelhanca": 0.9,
+    "ultima_palavra": "deus",
+    "ultima_ok": true,
+    "ouvido": "Aonde quer que tu fures? Mirei eu. O teu povo é o meu povo. O teu Deus é o meu Deus.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -19.1 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco07.wav",
+   "rotulo": "bloco 7",
+   "texto": "Não me chameis Noemi; chamai-me Mara, porque grande amargura me tem dado o Todo-Poderoso.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.42,
+    "cauda": 0.125,
+    "entrada": 0.06,
+    "saida_rel_db": -24.8,
+    "entrada_rel_db": -7.2,
+    "saturado": 0,
+    "voz_db": -20.4,
+    "dinamica_db": 6.5,
+    "segundos_fala": 6.24
+   },
+   "entonacao": {
+    "f0_mediano": 150.9,
+    "variacao_st": 2.84,
+    "final_st": -3.36
+   },
+   "ritmo": 2.24,
+   "texto_ouvido": {
+    "semelhanca": 0.8,
+    "ultima_palavra": "todopoderoso",
+    "ultima_ok": true,
+    "ouvido": "Não me chameis noemi, chamai -me Mara, porque grande amargura me tem dado todo o poderoso.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -24.8 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco08.wav",
+   "rotulo": "bloco 8",
+   "texto": "Mas Deus ainda não tinha terminado. O amor fiel abre caminhos que a dor fechou.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 8.82,
+    "cauda": 0.1,
+    "entrada": 0.02,
+    "saida_rel_db": -24.6,
+    "entrada_rel_db": -7.8,
+    "saturado": 0,
+    "voz_db": -18.6,
+    "dinamica_db": 5.8,
+    "segundos_fala": 8.7
+   },
+   "entonacao": {
+    "f0_mediano": 100.6,
+    "variacao_st": 3.95,
+    "final_st": -4.7
+   },
+   "ritmo": 1.72,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "fechou",
+    "ultima_ok": true,
+    "ouvido": "Mas Deus ainda não tinha terminado. O amor fiel abre caminhos que a dor fechou.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -24.6 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  }
+ ]
+}

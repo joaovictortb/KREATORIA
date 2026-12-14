@@ -1,0 +1,44 @@
+{
+ "title": "The Empty Ship: The Mary Celeste",
+ "voice": "am_michael",
+ "speed": 0.98,
+ "lead": 0.5,
+ "outro": 1.2,
+ "gap": 0.35,
+ "music": "bed",
+ "sources": [
+  "Mary Celeste was found adrift in the Atlantic on 4 December 1872 by the Dei Gratia; nobody was aboard (Encyclopaedia Britannica; Smithsonian).",
+  "Ten people were aboard when she sailed from New York: Captain Benjamin Briggs, his wife and daughter, and seven crew.",
+  "The cargo of industrial alcohol was largely intact; the lifeboat was missing, as were the ship's chronometer, sextant and papers; the last log entry was dated 25 November.",
+  "Theories (piracy, storm, alcohol fumes, mutiny) are speculation; no explanation has been proven."
+ ],
+ "lines": [
+  {
+   "text": "In December 1872, a ship was found drifting in the Atlantic, with nobody on board."
+  },
+  {
+   "text": "She was the Mary Celeste, and ten people had vanished."
+  },
+  {
+   "text": "The cargo was still there, and the ship was in good shape."
+  },
+  {
+   "text": "But the lifeboat was gone, along with her navigation tools and papers."
+  },
+  {
+   "text": "The last log entry was nine days earlier, far from where she was found."
+  },
+  {
+   "text": "Some blamed pirates, but nothing of value was taken."
+  },
+  {
+   "text": "Others blamed a storm, or fumes from the alcohol she carried."
+  },
+  {
+   "text": "To this day, nobody knows for certain what happened."
+  },
+  {
+   "text": "The only thing everyone agrees on is the empty deck."
+  }
+ ]
+}

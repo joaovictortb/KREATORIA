@@ -1,0 +1,32 @@
+{
+  "lote": "lote_01",
+  "posts": [
+    {
+      "id": "p01_nao_esqueceu",
+      "cena": "watercolor painting, soft blue sky with fluffy white clouds, warm golden sunlight rays bursting from the top, a small white dove flying with open wings, gentle light, hopeful",
+      "linhas": [["Deus não esqueceu", "n"], ["de", "n"], ["VOCÊ!", "d"], ["Amém!", "a"]],
+      "versiculo": "\"Eu, todavia, me não esquecerei de ti.\"",
+      "referencia": "Isaías 49:15 (ARC)",
+      "legenda": "Mesmo quando parece que ninguém vê, Deus vê você. 🙏\n\n\"Pode uma mulher esquecer-se tanto do filho que cria, que se não compadeça dele, do filho do seu ventre? Mas, ainda que esta se esquecesse, eu, todavia, me não esquecerei de ti.\" — Isaías 49:15 (ARC)\n\nAmém? 🙌\n\n#fé #Deus #amém #palavradedeus #reencontroemfamilia",
+      "seed": 4101
+    },
+    {
+      "id": "p02_entrega",
+      "cena": "watercolor painting, two weathered hands of an elderly person raised open in prayer, palms up, toward warm golden light from heaven, soft blue sky and clouds, peaceful, faith",
+      "linhas": [["Entregue tudo", "n"], ["nas mãos de", "n"], ["DEUS!", "d"], ["Amém!", "a"]],
+      "versiculo": "\"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.\"",
+      "referencia": "Salmos 37:5 (ARC)",
+      "legenda": "O que pesa no seu coração hoje? Entregue a Deus. 🙏\n\n\"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.\" — Salmos 37:5 (ARC)\n\nAmém? 🙌\n\n#fé #confiança #Deus #amém #reencontroemfamilia",
+      "seed": 4202
+    },
+    {
+      "id": "p03_familia",
+      "cena": "watercolor painting, small cozy country house on a green hill at golden sunset, warm light in the windows, wildflowers, a family of small distant silhouettes walking together on a path, soft sky, peaceful",
+      "linhas": [["Senhor, abençoa", "n"], ["a minha", "n"], ["FAMÍLIA!", "d"], ["Amém!", "a"]],
+      "versiculo": "\"Eu e a minha casa serviremos ao Senhor.\"",
+      "referencia": "Josué 24:15 (ARC)",
+      "legenda": "Uma oração por cada lar que está lendo isto agora. 🏡🙏\n\n\"...porém eu e a minha casa serviremos ao Senhor.\" — Josué 24:15 (ARC)\n\nAmém? 🙌\n\n#família #oração #Deus #amém #reencontroemfamilia",
+      "seed": 4303
+    }
+  ]
+}

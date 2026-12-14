@@ -1,0 +1,4924 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0A12">
+<title>Estúdio Reencontro · Agentes ao vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: dark;
+
+  /* Cores */
+  --bg: #0B0A12;
+  --bg-deep: #090812;
+  --surface: #12101C;
+  --surface-2: #171425;
+  --surface-3: #1D1830;
+  --surface-hover: #211A36;
+  --border: #2A2440;
+  --border-soft: #211C33;
+  --text: #F5F3FF;
+  --text-secondary: #C3BED7;
+  --muted: #8D86A8;
+  --muted-2: #625C7B;
+  --purple: #A855F7;
+  --purple-bright: #8B35FF;
+  --indigo: #6366F1;
+  --green: #34D399;
+  --green-dark: #10B981;
+  --red: #F87171;
+  --red-strong: #F43F5E;
+  --yellow: #FBBF24;
+  --blue: #38BDF8;
+  --cyan: #22D3EE;
+  --pink: #D8B4FE;
+
+  /* Gradientes */
+  --gradient-active: linear-gradient(110deg, #A855F7 0%, #6366F1 100%);
+  --gradient-button: linear-gradient(110deg, #8B35FF 0%, #7136F5 100%);
+  --gradient-page: radial-gradient(ellipse at 42% 0%, #19112B 0%, #0B0A12 55%);
+  --gradient-image: linear-gradient(160deg, #F9B95B 0%, #7A4938 34%, #352238 63%, #10101B 100%);
+  --gradient-image-2: linear-gradient(155deg, #F6D2A1 0%, #B87D48 30%, #604034 56%, #191526 100%);
+  --gradient-image-3: linear-gradient(155deg, #E7D9B6 0%, #9A7D6A 34%, #333048 75%, #15111F 100%);
+  --gradient-image-4: linear-gradient(160deg, #FBD49B 0%, #9B5637 38%, #322239 72%, #11101B 100%);
+  --gradient-green: linear-gradient(140deg, #0F654C, #123329);
+  --gradient-blue: linear-gradient(140deg, #153C73, #171D38);
+
+  /* Tipografia */
+  --font-ui: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-xs: 10px;
+  --font-sm: 11px;
+  --font-base: 12px;
+  --font-md: 13px;
+  --font-lg: 15px;
+  --font-xl: 18px;
+  --font-title: 30px;
+
+  /* Medidas */
+  --sidebar-width: 212px;
+  --sidebar-collapsed: 72px;
+  --topbar-height: 80px;
+  --mobile-nav-height: 68px;
+  --page-padding: 16px;
+  --gap: 12px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+
+  /* Sombras */
+  --shadow-panel: 0 8px 24px rgba(0,0,0,.18);
+  --shadow-active: 0 0 16px rgba(168,85,247,.24);
+  --shadow-image: 0 0 14px rgba(168,85,247,.22);
+  --shadow-button: 0 4px 12px rgba(139,53,255,.18);
+
+  /* Animações */
+  --transition: 180ms ease;
+  --transition-slow: 280ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--gradient-page);
+  font-family: var(--font-ui);
+  font-size: var(--font-base);
+  font-weight: 450;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-sm {
+  width: 14px;
+  height: 14px;
+}
+
+.icon-lg {
+  width: 23px;
+  height: 23px;
+}
+
+.icon-xl {
+  width: 29px;
+  height: 29px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.text-green {
+  color: var(--green);
+}
+
+.text-purple {
+  color: var(--purple);
+}
+
+.text-red {
+  color: var(--red);
+}
+
+.text-blue {
+  color: var(--blue);
+}
+
+.text-cyan {
+  color: var(--cyan);
+}
+
+.text-yellow {
+  color: var(--yellow);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Sprite SVG de ícones */
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  color: #D6B4FF;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #38205D, #171025);
+}
+
+.brand-icon .icon {
+  width: 31px;
+  height: 31px;
+  stroke-width: 1.8;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-name {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 750;
+  line-height: 1.3;
+  letter-spacing: -.55px;
+}
+
+.live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(52,211,153,.17);
+}
+
+.status-dot.pulsing {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(52,211,153,.2);
+  }
+  50% {
+    opacity: .72;
+    box-shadow: 0 0 0 5px rgba(52,211,153,0);
+  }
+}
+
+@keyframes image-arrive {
+  0% {
+    opacity: .45;
+    filter: brightness(1.45);
+    box-shadow: 0 0 20px rgba(168,85,247,.45);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes progress-shimmer {
+  0% {
+    background-position: 180% 0;
+  }
+  100% {
+    background-position: -180% 0;
+  }
+}
+
+@keyframes generating-glow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(168,85,247,.18);
+  }
+  50% {
+    box-shadow: 0 0 17px rgba(168,85,247,.36);
+  }
+}
+
+@keyframes waveform {
+  0%, 100% {
+    transform: scaleY(.4);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Estrutura principal */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  z-index: 20;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: 24px 12px 12px;
+  border-right: var(--border-width) solid var(--border);
+  background: rgba(11,10,18,.94);
+  transition: width var(--transition-slow);
+}
+
+.sidebar-brand {
+  padding: 0 10px;
+  margin-bottom: 28px;
+}
+
+.sidebar-brand-copy {
+  min-width: 0;
+}
+
+.sidebar-live {
+  display: flex;
+  margin-top: 6px;
+  margin-left: 2px;
+  font-size: var(--font-md);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 45px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: var(--text-secondary);
+  background: transparent;
+  text-align: left;
+  transition: background var(--transition), color var(--transition);
+}
+
+.nav-link:hover {
+  background: rgba(168,85,247,.07);
+  color: var(--text);
+}
+
+.nav-link.active {
+  color: #FFFFFF;
+  border-color: rgba(168,85,247,.09);
+  background: linear-gradient(110deg, rgba(126,50,230,.27), rgba(89,49,167,.13));
+}
+
+.nav-link.active::before {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--purple);
+  content: "";
+  box-shadow: 0 0 9px rgba(168,85,247,.5);
+}
+
+.nav-link .icon {
+  width: 21px;
+  height: 21px;
+  color: #A8A0C1;
+}
+
+.nav-link.active .icon {
+  color: #D9B5FF;
+}
+
+.nav-label {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-md);
+  white-space: nowrap;
+}
+
+.nav-count {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  color: #F6EEFF;
+  background: rgba(168,85,247,.23);
+  font-size: var(--font-sm);
+  font-weight: 700;
+}
+
+.nav-count.danger {
+  color: #FFF;
+  background: #D9234A;
+  border-radius: var(--radius-pill);
+}
+
+.sidebar-spacer {
+  flex: 1;
+  min-height: 20px;
+}
+
+.pc-card {
+  padding: 15px 14px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #17142A, #11101D);
+  box-shadow: var(--shadow-panel);
+}
+
+.pc-gpu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.gpu-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--green);
+  background: rgba(16,185,129,.14);
+}
+
+.pc-name {
+  font-size: var(--font-base);
+  font-weight: 600;
+}
+
+.pc-percent {
+  margin-top: 3px;
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+.progress {
+  position: relative;
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: #242038;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-active);
+  transition: width 400ms ease;
+}
+
+.progress.green > span {
+  background: var(--green);
+}
+
+.progress.blue > span {
+  background: #2697F5;
+}
+
+.progress.red > span {
+  background: var(--red);
+}
+
+.progress.animated > span {
+  background-image: linear-gradient(90deg, #9B51F5, #C7A1FF, #8B35FF);
+  background-size: 200% 100%;
+  animation: progress-shimmer 3s linear infinite;
+}
+
+.pc-metric {
+  margin-top: 15px;
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+}
+
+.pc-memory {
+  margin-top: 5px;
+  color: #B8F7F0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pc-temp {
+  margin-top: 13px;
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+}
+
+.pc-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--text-secondary);
+  font-size: var(--font-base);
+  line-height: 1.5;
+}
+
+.pc-service .status-dot {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Conteúdo */
+
+.main {
+  width: calc(100% - var(--sidebar-width));
+  min-width: 0;
+  margin-left: var(--sidebar-width);
+  padding: 0 var(--page-padding) 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: var(--topbar-height);
+}
+
+.topbar-title {
+  min-width: 0;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--font-title);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -1.25px;
+}
+
+.page-subtitle {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: var(--font-lg);
+  letter-spacing: -.2px;
+}
+
+.topbar-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reading-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-right: 13px;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 280px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #39304F;
+  border-radius: 11px;
+  background: rgba(17,15,29,.86);
+}
+
+.search-box .icon {
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  background: transparent;
+  font-size: var(--font-base);
+}
+
+.search-box input::placeholder {
+  color: #A49BBE;
+}
+
+.search-shortcut {
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: var(--font-sm);
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 0 3px 8px;
+  border: 0;
+  background: transparent;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 2px solid #514361;
+  border-radius: 50%;
+  color: #E8D5C6;
+  background: linear-gradient(145deg,#C39A7A,#4B3442 60%,#1B1728);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-avatar::before {
+  content: "ER";
+}
+
+.profile-button > .icon {
+  width: 17px;
+  color: var(--text-secondary);
+}
+
+/* Componentes gerais */
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(20,17,33,.96), rgba(14,12,25,.98));
+  box-shadow: var(--shadow-panel);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: var(--font-lg);
+  font-weight: 700;
+  letter-spacing: -.35px;
+}
+
+.panel-title .icon {
+  color: #C6A3FF;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 0;
+  border: 0;
+  color: var(--purple);
+  background: transparent;
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}
+
+.section-link:hover {
+  color: #D5B2FF;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.button:hover {
+  border-color: #62507F;
+  background: var(--surface-hover);
+}
+
+.button-primary {
+  border-color: transparent;
+  color: #FFF;
+  background: var(--gradient-button);
+  box-shadow: var(--shadow-button);
+}
+
+.button-primary:hover {
+  background: linear-gradient(110deg, #9E45FF, #6759F8);
+}
+
+.button-compact {
+  min-height: 25px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: var(--font-xs);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 0 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  background: rgba(30,25,47,.78);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}
+
+.pill-purple {
+  border-color: rgba(168,85,247,.2);
+  color: #E4CEFF;
+  background: rgba(126,50,230,.18);
+}
+
+.pill-green {
+  border-color: rgba(52,211,153,.18);
+  color: #6EE7B7;
+  background: rgba(16,185,129,.13);
+}
+
+.pill-red {
+  border-color: rgba(248,113,113,.2);
+  color: #FDA4AF;
+  background: rgba(244,63,94,.12);
+}
+
+.pill-yellow {
+  color: #FCD34D;
+  border-color: rgba(251,191,36,.18);
+  background: rgba(251,191,36,.09);
+}
+
+/* KPIs */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.kpi {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  height: 105px;
+  padding: 15px 15px 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, #171425, #12101C 85%);
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kpi-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+.kpi-icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.kpi-icon.purple {
+  color: #FFF;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #A855F7, #7C25E9);
+}
+
+.kpi-icon.green {
+  color: #6EE7B7;
+  background: linear-gradient(145deg, #065D4B, #0D9C78);
+}
+
+.kpi-icon.blue {
+  color: #7DD3FC;
+  background: linear-gradient(145deg, #1763A7, #148FE5);
+}
+
+.kpi-icon.red {
+  color: #FFF;
+  background: linear-gradient(145deg, #FB7185, #E11D48);
+}
+
+.kpi-label {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--font-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpi-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 0;
+}
+
+.kpi-value {
+  position: relative;
+  z-index: 1;
+  font-size: 29px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -.8px;
+}
+
+.sparkline {
+  width: 42%;
+  height: 35px;
+  overflow: visible;
+  opacity: .95;
+}
+
+.sparkline polyline {
+  fill: none;
+  stroke: var(--purple);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sparkline.green polyline {
+  stroke: var(--cyan);
+}
+
+.sparkline.blue polyline {
+  stroke: #2697F5;
+}
+
+.sparkline.red polyline {
+  stroke: #F43F5E;
+}
+
+/* Produção */
+
+.producing {
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.producing-heading {
+  margin-bottom: 10px;
+}
+
+.producing-heading .panel-title {
+  font-size: 17px;
+}
+
+.round-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: #FFF;
+  background: var(--gradient-active);
+}
+
+.project-select {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 29px;
+  padding: 0 11px;
+  border: 1px solid #39304F;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  background: #1A162C;
+  font-size: var(--font-base);
+}
+
+.producing-grid {
+  display: grid;
+  grid-template-columns: 180px minmax(0,1fr);
+  gap: 12px;
+}
+
+.live-image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #574078;
+  border-radius: 13px;
+  background: var(--gradient-image);
+  animation: image-arrive 1s ease-out both;
+}
+
+.live-image::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 54% 24%, rgba(255,218,156,.64), transparent 34%),
+    linear-gradient(180deg, rgba(255,193,110,.02), rgba(12,9,19,.05) 46%, rgba(9,7,16,.72));
+  content: "";
+}
+
+.live-image::after {
+  position: absolute;
+  right: -20%;
+  bottom: 10%;
+  left: -20%;
+  height: 45%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(15,10,21,.35), transparent 70%);
+  content: "";
+}
+
+.image-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.image-sun {
+  position: absolute;
+  top: 9%;
+  left: 26%;
+  width: 54%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,233,184,.88), rgba(255,191,100,.18) 55%, transparent 73%);
+  filter: blur(5px);
+}
+
+.image-hill {
+  position: absolute;
+  bottom: 16%;
+  left: -15%;
+  width: 130%;
+  height: 45%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(155deg, #76503E, #392B34 75%);
+  transform: rotate(-9deg);
+}
+
+.image-hill.second {
+  bottom: 4%;
+  left: -8%;
+  width: 120%;
+  height: 38%;
+  background: linear-gradient(160deg, #4D3840, #15121E);
+  transform: rotate(7deg);
+}
+
+.image-person {
+  position: absolute;
+  bottom: 8%;
+  left: 29%;
+  width: 43%;
+  height: 48%;
+  border-radius: 44% 45% 8% 8%;
+  background: linear-gradient(95deg, #C4A38A, #E0C4A4 36%, #92745F 65%, #40323A);
+  clip-path: polygon(22% 0, 73% 3%, 85% 17%, 80% 40%, 100% 100%, 0 100%, 16% 47%, 7% 23%);
+  box-shadow: inset 0 0 15px rgba(255,255,255,.12);
+}
+
+.image-person::before {
+  position: absolute;
+  top: -16%;
+  left: 19%;
+  width: 60%;
+  height: 31%;
+  border-radius: 47% 48% 44% 44%;
+  background: linear-gradient(100deg,#E4C2A1,#F4D7B7 55%,#9C735A);
+  content: "";
+}
+
+.image-person::after {
+  position: absolute;
+  top: -17%;
+  left: 14%;
+  width: 70%;
+  height: 20%;
+  border-radius: 55% 45% 15% 20%;
+  background: linear-gradient(100deg,#352126,#1D1925);
+  content: "";
+}
+
+.image-robe {
+  position: absolute;
+  bottom: 0;
+  left: 17%;
+  width: 68%;
+  height: 35%;
+  border-radius: 55% 55% 0 0;
+  background: linear-gradient(100deg,#C9B19A,#E8D3B7 42%,#9D8068);
+  clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+}
+
+.image-hands {
+  position: absolute;
+  bottom: 29%;
+  left: 47%;
+  z-index: 2;
+  width: 9%;
+  height: 24%;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#B48D6C,#F3D3AD,#A57B5F);
+  transform: rotate(-19deg);
+}
+
+.image-aurora {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 58%, rgba(245,191,117,.17), transparent 45%);
+}
+
+.live-image-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: var(--radius-pill);
+  color: #FFF;
+  background: linear-gradient(110deg,#923CFF,#7C30E8);
+  font-size: var(--font-sm);
+  font-weight: 650;
+  box-shadow: var(--shadow-active);
+}
+
+.live-image-caption {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding: 22px 11px 10px;
+  overflow: hidden;
+  background: linear-gradient(0deg,rgba(5,4,10,.88),transparent);
+  font-family: var(--font-mono);
+  font-size: var(--font-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.production-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0,1fr));
+  padding: 20px 2px 3px;
+}
+
+.pipeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.pipeline-step:not(:last-child)::after {
+  position: absolute;
+  top: 12px;
+  left: calc(50% + 13px);
+  width: calc(100% - 26px);
+  height: 2px;
+  background: #413954;
+  content: "";
+}
+
+.pipeline-step.done:not(:last-child)::after {
+  background: linear-gradient(90deg,var(--green),var(--purple));
+}
+
+.pipeline-step.current:not(:last-child)::after {
+  background: linear-gradient(90deg,var(--purple),#413954);
+}
+
+.pipeline-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border: 1px solid #3B3450;
+  border-radius: 50%;
+  color: #AAA3BF;
+  background: #29243A;
+}
+
+.pipeline-node .icon {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.5;
+}
+
+.pipeline-step.done .pipeline-node {
+  border-color: transparent;
+  color: #062C20;
+  background: var(--green);
+}
+
+.pipeline-step.current .pipeline-node {
+  color: #FFF;
+  border-color: #A855F7;
+  background: #7138D6;
+  box-shadow: 0 0 0 4px rgba(168,85,247,.13), 0 0 15px rgba(168,85,247,.42);
+}
+
+.pipeline-label {
+  max-width: 100%;
+  margin-top: 7px;
+  color: var(--text-secondary);
+  font-size: var(--font-base);
+  white-space: nowrap;
+}
+
+.pipeline-step.done .pipeline-label {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.pipeline-step.current .pipeline-label {
+  color: #E8D6FF;
+  font-weight: 650;
+}
+
+.pipeline-percent {
+  margin-top: 3px;
+  color: #E3D2FF;
+  font-size: var(--font-base);
+}
+
+/* Tira de filme */
+
+.filmstrip {
+  display: flex;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: rgba(10,9,18,.45);
+  scrollbar-width: thin;
+  scrollbar-color: #45345F transparent;
+}
+
+.film-item {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 43px;
+  max-width: 64px;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border: 1px solid #3C304D;
+  border-radius: 8px;
+  background: #12101C;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.film-item:hover {
+  border-color: #8C5AB8;
+}
+
+.film-item.generated {
+  background: var(--gradient-image-2);
+}
+
+.film-item.generated::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,transparent 45%,rgba(8,6,13,.85));
+  content: "";
+}
+
+.film-item.generated:nth-child(2) {
+  background: linear-gradient(160deg,#E8B970,#69432F 55%,#17121F);
+}
+
+.film-item.generated:nth-child(3) {
+  background: linear-gradient(160deg,#B6D8F2,#6A9BC6 45%,#423248 78%,#15111F);
+}
+
+.film-item.generated:nth-child(4) {
+  background: linear-gradient(160deg,#D8BB79,#705037 48%,#211925);
+}
+
+.film-item.generated:nth-child(5) {
+  background: var(--gradient-image);
+}
+
+.film-item-number {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  color: #FFF;
+  background: rgba(11,9,18,.75);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+.film-item-check {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  color: #FFF;
+  background: rgba(16,185,129,.9);
+}
+
+.film-item-check .icon {
+  width: 10px;
+  height: 10px;
+}
+
+.film-item.generating {
+  flex: 1.15 0 0;
+  min-width: 75px;
+  max-width: 85px;
+  border: 2px solid var(--purple);
+  background: linear-gradient(180deg,#57307A,#261936);
+  box-shadow: var(--shadow-active);
+  animation: generating-glow 2s ease-in-out infinite;
+}
+
+.film-item.generating .film-item-number {
+  display: none;
+}
+
+.generating-copy {
+  position: absolute;
+  right: 4px;
+  bottom: 8px;
+  left: 5px;
+  z-index: 2;
+  color: #FFF;
+  font-size: var(--font-xs);
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.generating-copy small {
+  display: block;
+  color: #E0C7FF;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.film-item.pending {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 8px;
+  border-style: dashed;
+  border-color: #514765;
+  background: rgba(17,15,27,.6);
+}
+
+.film-item.pending .film-item-number {
+  position: static;
+  color: #D0C7E6;
+  border: 1px solid #393149;
+  background: rgba(17,15,27,.9);
+}
+
+/* Narração */
+
+.narration {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(200px,.95fr);
+  gap: 12px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: rgba(16,14,26,.72);
+}
+
+.narration-quote {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.quote-icon {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  border: 1px solid #45305E;
+  border-radius: 7px;
+  color: var(--purple);
+  background: #251838;
+}
+
+.quote-text {
+  color: #F1ECFA;
+  font-size: var(--font-base);
+  line-height: 1.55;
+}
+
+.quote-reference {
+  margin-top: 4px;
+  color: #B985FF;
+  font-size: var(--font-base);
+}
+
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.play-button {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  border: 1px solid #39304F;
+  border-radius: 50%;
+  color: #FFF;
+  background: linear-gradient(145deg,#29203E,#171326);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.play-button:hover,
+.play-button.playing {
+  border-color: #7853A5;
+  background: #382052;
+}
+
+.play-button .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.audio-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 23px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.waveform span {
+  display: block;
+  flex: 0 0 2px;
+  height: var(--h, 40%);
+  border-radius: 2px;
+  background: linear-gradient(180deg,#D6A8FF,#9B5BEE);
+  transform-origin: center;
+  animation: waveform 1.3s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.waveform.paused span {
+  animation-play-state: paused;
+}
+
+.audio-time {
+  margin-top: 4px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+}
+
+.audio-file {
+  overflow: hidden;
+  color: #D8B4FE;
+  font-size: var(--font-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Área inferior */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.agents-panel,
+.audio-panel,
+.timeline-panel {
+  min-width: 0;
+  padding: 13px;
+}
+
+.agents-list {
+  margin-top: 12px;
+}
+
+.agent-row {
+  display: grid;
+  grid-template-columns: 43px minmax(0,1fr) 60px 65px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.agent-row + .agent-row {
+  border-top: 1px solid rgba(42,36,64,.5);
+}
+
+.agent-avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  overflow: hidden;
+  border: 2px solid var(--purple);
+  border-radius: 50%;
+  color: #F8E7FF;
+  background: radial-gradient(circle at 35% 25%,#B78B8E,#59426A 48%,#1A1427);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.agent-avatar.green {
+  border-color: #10B981;
+  background: radial-gradient(circle at 35% 25%,#D2AA83,#75543E 48%,#1B1728);
+}
+
+.agent-avatar.blue {
+  border-color: #2697F5;
+  background: radial-gradient(circle at 35% 25%,#D6A78A,#5D4B67 48%,#17152B);
+}
+
+.agent-avatar::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+.agent-main {
+  min-width: 0;
+}
+
+.agent-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.agent-name {
+  font-size: var(--font-base);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.model-tag {
+  padding: 2px 6px;
+  border: 1px solid #5A4C70;
+  border-radius: 6px;
+  color: #D6C9E9;
+  background: rgba(27,23,41,.7);
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+
+.agent-task {
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-main .progress {
+  margin-top: 7px;
+}
+
+.agent-time {
+  padding-left: 9px;
+  border-left: 1px solid #393049;
+  color: var(--muted);
+  font-size: var(--font-sm);
+  white-space: nowrap;
+}
+
+.agent-row .button {
+  padding: 0 7px;
+}
+
+.audio-list {
+  margin-top: 12px;
+}
+
+.audio-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 0;
+}
+
+.audio-row + .audio-row {
+  border-top: 1px solid rgba(42,36,64,.42);
+}
+
+.audio-row .play-button {
+  width: 36px;
+  height: 36px;
+}
+
+.audio-row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.audio-row-time {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--font-xs);
+}
+
+/* Linha do tempo */
+
+.timeline-list {
+  position: relative;
+  margin-top: 15px;
+}
+
+.timeline-list::before {
+  position: absolute;
+  top: 12px;
+  bottom: 22px;
+  left: 9px;
+  width: 1px;
+  background: #3B304F;
+  content: "";
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px minmax(0,1fr);
+  gap: 9px;
+  padding-bottom: 17px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 4px;
+}
+
+.timeline-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  color: #0C1713;
+  background: var(--green);
+}
+
+.timeline-icon .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2.4;
+}
+
+.timeline-icon.info {
+  color: #071321;
+  background: #60A5FA;
+}
+
+.timeline-icon.youtube {
+  color: #FFF;
+  background: #E11D48;
+}
+
+.timeline-icon.error {
+  color: #FFF;
+  background: var(--red-strong);
+}
+
+.timeline-time {
+  color: #E6E0F2;
+  font-family: var(--font-mono);
+  font-size: var(--font-sm);
+  font-weight: 600;
+}
+
+.timeline-copy {
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  line-height: 1.5;
+}
+
+.timeline-item.error .timeline-copy {
+  color: #FDA4AF;
+}
+
+.timeline-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 5px;
+}
+
+/* Agentes parados */
+
+.stopped-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1px solid rgba(42,36,64,.75);
+  border-radius: 12px;
+  background: rgba(18,16,28,.65);
+}
+
+.stopped-title {
+  margin-right: 4px;
+  font-size: var(--font-lg);
+  font-weight: 700;
+}
+
+.stopped-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid #302943;
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  background: #1B172B;
+  font-size: var(--font-sm);
+}
+
+.stopped-chip .status-dot {
+  width: 9px;
+  height: 9px;
+  background: #77708F;
+  box-shadow: none;
+}
+
+.stopped-chip .icon {
+  width: 13px;
+  height: 13px;
+}
+
+/* Galeria */
+
+.page-view {
+  animation: page-enter .24s ease-out;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: .65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 10px 0 20px;
+}
+
+.page-intro-copy {
+  min-width: 0;
+}
+
+.page-intro h2 {
+  margin: 0;
+  font-size: var(--font-title);
+  letter-spacing: -1px;
+}
+
+.page-intro p {
+  margin: 7px 0 0;
+  color: var(--text-secondary);
+  font-size: var(--font-lg);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.filter-select {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: var(--surface);
+  font-size: var(--font-base);
+}
+
+.filter-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #100E1A;
+}
+
+.filter-tab {
+  min-height: 29px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--text-secondary);
+  background: transparent;
+  font-size: var(--font-base);
+}
+
+.filter-tab.active {
+  color: #FFF;
+  background: var(--gradient-button);
+}
+
+.gallery-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: var(--text-secondary);
+  font-size: var(--font-base);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 15px;
+  align-items: start;
+}
+
+.gallery-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.gallery-card:hover {
+  border-color: #624780;
+  transform: translateY(-2px);
+}
+
+.gallery-art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--gradient-image);
+}
+
+.gallery-art.wide {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-art.square {
+  aspect-ratio: 1 / 1;
+}
+
+.art-cross {
+  position: absolute;
+  top: 20%;
+  left: 47%;
+  width: 4px;
+  height: 40%;
+  border-radius: 2px;
+  background: linear-gradient(#211722,#38232C);
+  box-shadow: 0 0 6px rgba(0,0,0,.25);
+}
+
+.art-cross::after {
+  position: absolute;
+  top: 25%;
+  left: -13px;
+  width: 30px;
+  height: 4px;
+  border-radius: 2px;
+  background: #2B2029;
+  content: "";
+}
+
+.art-sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 27%,rgba(255,225,159,.7),transparent 30%);
+}
+
+.art-land {
+  position: absolute;
+  right: -10%;
+  bottom: -10%;
+  left: -10%;
+  height: 42%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(160deg,#71513D,#2C2030);
+}
+
+.art-land::after {
+  position: absolute;
+  top: 40%;
+  right: -5%;
+  left: -5%;
+  height: 90%;
+  border-radius: 50% 50% 0 0;
+  background: #15111F;
+  content: "";
+}
+
+.art-bible {
+  position: absolute;
+  right: 14%;
+  bottom: 20%;
+  left: 14%;
+  height: 28%;
+  border: 1px solid rgba(255,229,174,.4);
+  border-radius: 4px;
+  background: linear-gradient(160deg,#D7C095,#7A5737);
+  box-shadow: 0 0 20px rgba(255,193,110,.23);
+  transform: perspective(180px) rotateX(10deg);
+}
+
+.art-bible::after {
+  position: absolute;
+  inset: 4px 48% 4px auto;
+  width: 2px;
+  background: rgba(68,42,32,.55);
+  content: "";
+}
+
+.art-person {
+  position: absolute;
+  bottom: 12%;
+  left: 38%;
+  width: 27%;
+  height: 42%;
+  border-radius: 45% 45% 8% 8%;
+  background: linear-gradient(100deg,#F0D1A7,#B18A6C 65%,#4A3340);
+  clip-path: polygon(22% 0,72% 0,100% 100%,0 100%);
+}
+
+.art-person::before {
+  position: absolute;
+  top: -14%;
+  left: 18%;
+  width: 63%;
+  height: 28%;
+  border-radius: 50%;
+  background: #34222B;
+  content: "";
+}
+
+.art-person.praying {
+  bottom: 17%;
+  left: 40%;
+  width: 25%;
+  height: 35%;
+}
+
+.art-person.praying::after {
+  position: absolute;
+  top: 10%;
+  right: -22%;
+  width: 30%;
+  height: 35%;
+  border-radius: 6px;
+  background: #E8C7A1;
+  transform: rotate(-25deg);
+  content: "";
+}
+
+.art-rays {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 55%,transparent 0deg 12deg,rgba(255,225,154,.13) 13deg 15deg,transparent 16deg 28deg);
+  mask-image: radial-gradient(ellipse at center,black,transparent 75%);
+}
+
+.art-cathedral {
+  position: absolute;
+  bottom: 8%;
+  left: 23%;
+  width: 54%;
+  height: 54%;
+  background: linear-gradient(90deg,#5D514C,#E7C79A 50%,#5B4850);
+  clip-path: polygon(0 100%,0 40%,12% 40%,12% 28%,20% 28%,20% 40%,33% 40%,33% 10%,41% 10%,41% 0,47% 10%,47% 40%,54% 40%,54% 24%,63% 24%,63% 40%,75% 40%,75% 16%,81% 16%,81% 40%,100% 40%,100% 100%);
+  opacity: .8;
+}
+
+.gallery-card-info {
+  padding: 11px;
+}
+
+.gallery-card-title {
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--font-base);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gallery-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--font-xs);
+}
+
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.gallery-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: #191528;
+  font-size: var(--font-xs);
+}
+
+.gallery-actions button:hover {
+  color: #FFF;
+  border-color: #72508F;
+}
+
+/* Integrações */
+
+.integrations-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(52,211,153,.17);
+  border-radius: 10px;
+  color: #A7F3D0;
+  background: rgba(16,185,129,.07);
+  font-size: var(--font-base);
+}
+
+.integrations-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+}
+
+.integration-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#171425,#11101C);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.integration-card:hover {
+  border-color: #53416C;
+  transform: translateY(-2px);
+}
+
+.integration-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.integration-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.integration-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  color: #C8A3FF;
+  background: #221934;
+}
+
+.integration-icon.green {
+  color: #6EE7B7;
+  background: #10291F;
+}
+
+.integration-icon.blue {
+  color: #7DD3FC;
+  background: #12243B;
+}
+
+.integration-icon.red {
+  color: #FDA4AF;
+  background: #321722;
+}
+
+.integration-icon.cyan {
+  color: #67E8F9;
+  background: #10282F;
+}
+
+.integration-name {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  letter-spacing: -.3px;
+}
+
+.integration-subtitle {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--font-sm);
+}
+
+.integration-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid rgba(52,211,153,.16);
+  border-radius: var(--radius-pill);
+  color: #6EE7B7;
+  background: rgba(16,185,129,.08);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+}
+
+.integration-status.working {
+  color: #D8B4FE;
+  border-color: rgba(168,85,247,.2);
+  background: rgba(168,85,247,.12);
+}
+
+.integration-status.downloading {
+  color: #FCD34D;
+  border-color: rgba(251,191,36,.18);
+  background: rgba(251,191,36,.08);
+}
+
+.integration-status.off {
+  color: var(--muted);
+  border-color: var(--border);
+  background: rgba(141,134,168,.06);
+}
+
+.integration-details {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.integration-details li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(42,36,64,.65);
+  font-size: var(--font-base);
+}
+
+.integration-details li span:first-child {
+  color: var(--muted);
+}
+
+.integration-details li span:last-child {
+  color: var(--text-secondary);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.integration-footer {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.integration-footer .progress {
+  margin-top: 10px;
+}
+
+.integration-footer-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+}
+
+/* Menu lateral recolhido */
+
+.app.sidebar-collapsed {
+  --sidebar-width: var(--sidebar-collapsed);
+}
+
+.sidebar-collapsed .sidebar {
+  padding-right: 9px;
+  padding-left: 9px;
+}
+
+.sidebar-collapsed .sidebar-brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar-collapsed .sidebar-brand-copy,
+.sidebar-collapsed .nav-label,
+.sidebar-collapsed .nav-count,
+.sidebar-collapsed .pc-card,
+.sidebar-collapsed .sidebar-live {
+  display: none;
+}
+
+.sidebar-collapsed .nav-link {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar-collapsed .nav-link.active::before {
+  left: -9px;
+}
+
+.collapse-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: -10px 0 14px auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.sidebar-collapsed .collapse-button {
+  margin: -10px auto 14px;
+}
+
+/* Modal de visualização */
+
+.modal {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: rgba(5,4,10,.86);
+  backdrop-filter: blur(12px);
+}
+
+.modal-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(700px,100%);
+  max-height: 90vh;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgba(0,0,0,.5);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 13px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: var(--font-lg);
+}
+
+.modal-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--text-secondary);
+  background: var(--surface-2);
+}
+
+.modal-art {
+  width: min(300px,100%);
+  max-height: 65vh;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--gradient-image);
+  aspect-ratio: 9 / 16;
+}
+
+.modal-art.wide {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.modal-thumbnails {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+  padding-top: 12px;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+}
+
+.modal-thumb {
+  flex: 0 0 52px;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--gradient-image-2);
+}
+
+.modal-thumb.active {
+  border: 2px solid var(--purple);
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 40px);
+  padding: 12px 16px;
+  border: 1px solid #3E3453;
+  border-radius: 11px;
+  color: var(--text);
+  background: #1B1729;
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+  animation: page-enter .2s ease-out;
+}
+
+.toast .icon {
+  color: var(--green);
+}
+
+/* Responsividade */
+
+.mobile-header,
+.mobile-nav {
+  display: none;
+}
+
+@media (min-width: 1600px) {
+  :root {
+    --page-padding: 20px;
+    --sidebar-width: 230px;
+  }
+
+  .producing-grid {
+    grid-template-columns: 195px minmax(0,1fr);
+  }
+
+  .live-image {
+    max-height: 510px;
+  }
+}
+
+@media (max-width: 1250px) {
+  :root {
+    --sidebar-width: 190px;
+    --page-padding: 12px;
+  }
+
+  .sidebar {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+
+  .topbar-tools {
+    flex-wrap: wrap;
+  }
+
+  .reading-status {
+    display: none;
+  }
+
+  .search-box {
+    width: 240px;
+  }
+
+  .kpis {
+    gap: 9px;
+  }
+
+  .kpi {
+    padding: 12px;
+  }
+
+  .kpi-icon {
+    width: 29px;
+    height: 29px;
+  }
+
+  .kpi-label {
+    font-size: var(--font-base);
+  }
+
+  .producing-grid {
+    grid-template-columns: 150px minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: minmax(0,1.3fr) minmax(0,.9fr);
+  }
+
+  .timeline-panel {
+    grid-column: 1 / -1;
+  }
+
+  .timeline-list {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+  }
+
+  .timeline-list::before {
+    display: none;
+  }
+
+  .timeline-item {
+    padding: 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  .integrations-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --sidebar-width: 72px;
+  }
+
+  .sidebar {
+    align-items: center;
+    padding: 20px 9px 12px;
+  }
+
+  .sidebar-brand {
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 25px;
+  }
+
+  .sidebar-brand-copy,
+  .sidebar-live,
+  .nav-label,
+  .nav-count,
+  .pc-card,
+  .collapse-button {
+    display: none;
+  }
+
+  .sidebar-nav {
+    width: 100%;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-link.active::before {
+    left: -9px;
+  }
+
+  .main {
+    width: calc(100% - var(--sidebar-width));
+    margin-left: var(--sidebar-width);
+  }
+
+  .producing-grid {
+    grid-template-columns: 130px minmax(0,1fr);
+  }
+
+  .pipeline-label {
+    font-size: var(--font-xs);
+  }
+
+  .narration {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-panel {
+    grid-column: auto;
+  }
+
+  .timeline-list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 12px;
+    --mobile-nav-height: 68px;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    padding-bottom: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    font-size: var(--font-base);
+  }
+
+  .app,
+  .app.sidebar-collapsed {
+    display: block;
+    --sidebar-width: 0px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    width: 100%;
+    margin: 0;
+    padding: 0 var(--page-padding) 20px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 17px 0 15px;
+  }
+
+  .topbar-title {
+    flex: 1;
+  }
+
+  .page-title {
+    font-size: 27px;
+  }
+
+  .page-subtitle {
+    max-width: 240px;
+    font-size: var(--font-base);
+    line-height: 1.5;
+  }
+
+  .topbar-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .search-box {
+    order: 3;
+    width: 100%;
+    height: 40px;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .profile-button {
+    display: none;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0 0;
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .mobile-brand .brand-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mobile-brand .brand-icon .icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .mobile-brand-name {
+    font-size: var(--font-md);
+    font-weight: 700;
+  }
+
+  .mobile-live {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 3px;
+    color: var(--green);
+    font-size: var(--font-xs);
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-icon-button {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-secondary);
+    background: var(--surface);
+  }
+
+  .reading-status {
+    display: none;
+  }
+
+  .kpis {
+    display: flex;
+    gap: 10px;
+    margin-right: calc(-1 * var(--page-padding));
+    margin-bottom: 14px;
+    padding-right: var(--page-padding);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .kpis::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kpi {
+    flex: 0 0 155px;
+    height: 96px;
+    padding: 11px;
+    scroll-snap-align: start;
+  }
+
+  .kpi-icon {
+    width: 27px;
+    height: 27px;
+  }
+
+  .kpi-icon .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .kpi-label {
+    font-size: var(--font-sm);
+  }
+
+  .kpi-value {
+    font-size: 25px;
+  }
+
+  .sparkline {
+    width: 44%;
+    height: 27px;
+  }
+
+  .producing {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .producing-heading {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .producing-heading .panel-title {
+    font-size: var(--font-lg);
+  }
+
+  .project-select {
+    max-width: 100%;
+    min-height: 27px;
+    font-size: var(--font-sm);
+  }
+
+  .producing-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .live-image {
+    width: min(100%,220px);
+    max-height: none;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+  }
+
+  .production-details {
+    gap: 11px;
+  }
+
+  .pipeline {
+    gap: 0;
+    padding: 11px 0 2px;
+  }
+
+  .pipeline-step:not(:last-child)::after {
+    top: 10px;
+    left: calc(50% + 10px);
+    width: calc(100% - 20px);
+  }
+
+  .pipeline-node {
+    width: 21px;
+    height: 21px;
+  }
+
+  .pipeline-node .icon {
+    width: 11px;
+    height: 11px;
+  }
+
+  .pipeline-label {
+    margin-top: 6px;
+    font-size: 9px;
+  }
+
+  .pipeline-percent {
+    font-size: 9px;
+  }
+
+  .filmstrip {
+    gap: 7px;
+    margin-right: -1px;
+    padding: 8px;
+    scroll-snap-type: x proximity;
+  }
+
+  .film-item {
+    flex: 0 0 57px;
+    max-width: 57px;
+    scroll-snap-align: start;
+  }
+
+  .film-item.generating {
+    flex: 0 0 77px;
+    max-width: 77px;
+  }
+
+  .film-item.pending {
+    flex-basis: 57px;
+  }
+
+  .narration {
+    gap: 11px;
+    padding: 10px;
+  }
+
+  .quote-text {
+    font-size: var(--font-base);
+  }
+
+  .audio-player {
+    padding-top: 2px;
+  }
+
+  .bottom-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+
+  .agents-panel,
+  .audio-panel,
+  .timeline-panel {
+    padding: 12px;
+  }
+
+  .agent-row {
+    grid-template-columns: 39px minmax(0,1fr) 60px;
+    gap: 9px;
+    padding: 12px 0;
+  }
+
+  .agent-avatar {
+    width: 39px;
+    height: 39px;
+  }
+
+  .agent-time {
+    display: none;
+  }
+
+  .agent-row .button {
+    min-height: 27px;
+    padding: 0 7px;
+    font-size: 9px;
+  }
+
+  .agent-name {
+    font-size: var(--font-base);
+  }
+
+  .agent-task {
+    font-size: var(--font-sm);
+  }
+
+  .timeline-list {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+
+  .timeline-list::before {
+    display: block;
+  }
+
+  .timeline-item {
+    padding-bottom: 15px;
+  }
+
+  .stopped-panel {
+    gap: 7px;
+    padding: 11px;
+  }
+
+  .stopped-title {
+    width: 100%;
+    font-size: var(--font-md);
+  }
+
+  .stopped-chip {
+    min-height: 27px;
+    padding: 0 8px;
+    font-size: var(--font-xs);
+  }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom));
+    padding: 5px 5px env(safe-area-inset-bottom);
+    border-top: 1px solid var(--border);
+    background: rgba(13,11,22,.96);
+    backdrop-filter: blur(18px);
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    min-height: 50px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--muted);
+    background: transparent;
+    font-size: 9px;
+  }
+
+  .mobile-nav-item .icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-nav-item.active {
+    color: #CDA7FF;
+  }
+
+  .mobile-nav-item.active .icon {
+    color: #B67AFF;
+    filter: drop-shadow(0 0 5px rgba(168,85,247,.2));
+  }
+
+  .mobile-nav-item.create .mobile-create-icon {
+    display: grid;
+    place-items: center;
+    width: 37px;
+    height: 37px;
+    margin-top: -12px;
+    border-radius: 50%;
+    color: #FFF;
+    background: var(--gradient-button);
+    box-shadow: 0 0 15px rgba(168,85,247,.25);
+  }
+
+  .mobile-nav-item.create .icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  /* Galeria mobile */
+
+  .page-intro {
+    align-items: flex-start;
+    margin: 10px 0 16px;
+  }
+
+  .page-intro h2 {
+    font-size: 26px;
+  }
+
+  .page-intro p {
+    font-size: var(--font-base);
+    line-height: 1.5;
+  }
+
+  .filters {
+    gap: 7px;
+  }
+
+  .filter-select {
+    flex: 1 1 calc(50% - 7px);
+    min-width: 0;
+    font-size: var(--font-sm);
+  }
+
+  .filter-tabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filter-tab {
+    flex: 1;
+    padding: 0 7px;
+    font-size: var(--font-sm);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+
+  .gallery-card-info {
+    padding: 9px;
+  }
+
+  .gallery-card-title {
+    font-size: var(--font-sm);
+  }
+
+  .gallery-actions {
+    gap: 4px;
+  }
+
+  .gallery-actions button {
+    padding: 5px;
+  }
+
+  .gallery-actions button .icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .gallery-summary {
+    align-items: flex-start;
+    font-size: var(--font-sm);
+  }
+
+  /* Integrações mobile */
+
+  .integrations-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 10px;
+  }
+
+  .integration-card {
+    padding: 13px;
+  }
+
+  .integration-header {
+    margin-bottom: 10px;
+  }
+
+  .integration-name {
+    font-size: var(--font-md);
+  }
+
+  .integration-status {
+    font-size: 9px;
+  }
+
+  .integration-details li {
+    padding: 9px 0;
+  }
+
+  .modal {
+    padding: 12px;
+  }
+
+  .modal-content {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --page-padding: 9px;
+  }
+
+  .page-title {
+    font-size: 25px;
+  }
+
+  .kpi {
+    flex-basis: 146px;
+  }
+
+  .agent-row {
+    grid-template-columns: 34px minmax(0,1fr) 55px;
+    gap: 7px;
+  }
+
+  .agent-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .agent-row .button {
+    font-size: 8px;
+  }
+
+  .film-item {
+    flex-basis: 51px;
+  }
+
+  .film-item.generating {
+    flex-basis: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sprite SVG inline -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-clapperboard" viewBox="0 0 24 24">
+    <path d="M4 7h16v14H4z"/>
+    <path d="m4 7 1.5-4L21 3l-1.5 4"/>
+    <path d="m8 3 3 4M14 3l3 4"/>
+    <path d="m10 12 5 3-5 3z"/>
+  </symbol>
+  <symbol id="i-home" viewBox="0 0 24 24">
+    <path d="m3 10 9-7 9 7"/>
+    <path d="M5 9v12h14V9M9 21v-7h6v7"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24">
+    <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+    <path d="M3 9h18"/>
+  </symbol>
+  <symbol id="i-image" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="3"/>
+    <circle cx="8.5" cy="8.5" r="1.5"/>
+    <path d="m21 15-5-5L5 21"/>
+  </symbol>
+  <symbol id="i-video" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="3"/>
+    <path d="m10 9 5 3-5 3z"/>
+  </symbol>
+  <symbol id="i-music" viewBox="0 0 24 24">
+    <path d="M9 18V5l12-2v13"/>
+    <circle cx="6" cy="18" r="3"/>
+    <circle cx="18" cy="16" r="3"/>
+  </symbol>
+  <symbol id="i-users" viewBox="0 0 24 24">
+    <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+    <circle cx="10" cy="7" r="4"/>
+    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+  </symbol>
+  <symbol id="i-network" viewBox="0 0 24 24">
+    <circle cx="12" cy="5" r="3"/>
+    <circle cx="5" cy="19" r="3"/>
+    <circle cx="19" cy="19" r="3"/>
+    <path d="m10.5 7.5-4 8.5m7-8.5 4 8.5M8 19h8"/>
+  </symbol>
+  <symbol id="i-send" viewBox="0 0 24 24">
+    <path d="m22 2-7 20-4-9-9-4Z"/>
+    <path d="M22 2 11 13"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24">
+    <path d="m10.3 3.9-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3.1l-8-14a2 2 0 0 0-3.4 0Z"/>
+    <path d="M12 9v4m0 4h.01"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3"/>
+    <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-2 -2)"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="7"/>
+    <path d="m20 20-4-4"/>
+  </symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24">
+    <path d="m6 9 6 6 6-6"/>
+  </symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24">
+    <path d="m9 18 6-6-6-6"/>
+  </symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24">
+    <path d="M5 12h14m-7-7 7 7-7 7"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="m5 12 4 4L19 6"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24">
+    <path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24">
+    <path d="M8 5h3v14H8zM15 5h3v14h-3z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24">
+    <path d="M10 11H5a2 2 0 0 0-2 2v5h7v-7Zm11 0h-5a2 2 0 0 0-2 2v5h7v-7ZM10 11a6 6 0 0 0-6-6m17 6a6 6 0 0 0-6-6"/>
+  </symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/>
+  </symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24">
+    <path d="M11 5 6 9H3v6h3l5 4z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/>
+  </symbol>
+  <symbol id="i-memory" viewBox="0 0 24 24">
+    <rect x="4" y="5" width="16" height="14" rx="2"/>
+    <path d="M9 9h6v6H9zM8 2v3m8-3v3M8 19v3m8-3v3M2 9h2m-2 6h2m16-6h2m-2 6h2"/>
+  </symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24">
+    <rect x="5" y="5" width="14" height="14" rx="2"/>
+    <rect x="9" y="9" width="6" height="6" rx="1"/>
+    <path d="M9 1v4m6-4v4M9 19v4m6-4v4M1 9h4m-4 6h4m14-6h4m-4 6h4"/>
+  </symbol>
+  <symbol id="i-microphone" viewBox="0 0 24 24">
+    <rect x="9" y="2" width="6" height="12" rx="3"/>
+    <path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 2v6h6M8 13h8m-8 4h8"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5 5 5 5-5m-5 5V3"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"/>
+    <path d="M12 3v18"/>
+  </symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="2"/>
+    <rect x="14" y="3" width="7" height="7" rx="2"/>
+    <rect x="3" y="14" width="7" height="7" rx="2"/>
+    <rect x="14" y="14" width="7" height="7" rx="2"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+  </symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 6v6l4 2"/>
+  </symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24">
+    <path d="M4 7h16M7 12h10m-7 5h4"/>
+    <circle cx="8" cy="7" r="2"/>
+    <circle cx="15" cy="12" r="2"/>
+  </symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24">
+    <path d="M20 7v5h-5M4 17v-5h5"/>
+    <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+  </symbol>
+  <symbol id="i-power" viewBox="0 0 24 24">
+    <path d="M12 2v10m6.4-6.4a9 9 0 1 1-12.8 0"/>
+  </symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="20" height="14" rx="4"/>
+    <path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24">
+    <path d="M14 8h4V3h-4a6 6 0 0 0-6 6v3H5v5h3v4h5v-4h4l1-5h-5V9a1 1 0 0 1 1-1Z"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M4 4l16 16M20 4 4 20"/>
+  </symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- MENU -->
+  <aside class="sidebar" data-bloco="menu" aria-label="Menu principal">
+    <div class="brand sidebar-brand">
+      <div class="brand-icon">
+        <svg class="icon"><use href="#i-clapperboard"/></svg>
+      </div>
+      <div class="sidebar-brand-copy">
+        <div class="brand-name">Estúdio<br>Reencontro</div>
+        <div class="sidebar-live live-status">
+          <span class="status-dot pulsing"></span>
+          <span>ao vivo</span>
+        </div>
+      </div>
+    </div>
+
+    <button class="collapse-button" id="collapse-sidebar" aria-label="Recolher menu" title="Recolher menu">
+      <svg class="icon icon-sm"><use href="#i-columns"/></svg>
+    </button>
+
+    <nav class="sidebar-nav">
+      <button class="nav-link active" data-page="ao-vivo" aria-current="page">
+        <svg class="icon"><use href="#i-home"/></svg>
+        <span class="nav-label">Ao vivo</span>
+        <span class="nav-count">2</span>
+      </button>
+      <button class="nav-link" data-page="producao">
+        <svg class="icon"><use href="#i-folder"/></svg>
+        <span class="nav-label">Produção</span>
+      </button>
+      <button class="nav-link" data-page="galeria">
+        <svg class="icon"><use href="#i-image"/></svg>
+        <span class="nav-label">Galeria</span>
+      </button>
+      <button class="nav-link" data-page="videos">
+        <svg class="icon"><use href="#i-video"/></svg>
+        <span class="nav-label">Vídeos</span>
+      </button>
+      <button class="nav-link" data-page="audios">
+        <svg class="icon"><use href="#i-music"/></svg>
+        <span class="nav-label">Áudios</span>
+      </button>
+      <button class="nav-link" data-page="agentes">
+        <svg class="icon"><use href="#i-users"/></svg>
+        <span class="nav-label">Agentes</span>
+      </button>
+      <button class="nav-link" data-page="integracoes">
+        <svg class="icon"><use href="#i-network"/></svg>
+        <span class="nav-label">Integrações</span>
+      </button>
+      <button class="nav-link" data-page="publicacoes">
+        <svg class="icon"><use href="#i-send"/></svg>
+        <span class="nav-label">Publicações</span>
+      </button>
+      <button class="nav-link" data-page="erros">
+        <svg class="icon"><use href="#i-alert"/></svg>
+        <span class="nav-label">Erros</span>
+        <span class="nav-count danger">1</span>
+      </button>
+      <button class="nav-link" data-page="configuracoes">
+        <svg class="icon"><use href="#i-settings"/></svg>
+        <span class="nav-label">Configurações</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="pc-card">
+      <div class="pc-gpu-row">
+        <div class="gpu-icon">
+          <svg class="icon"><use href="#i-image"/></svg>
+        </div>
+        <div>
+          <div class="pc-name">RTX 5060 Ti</div>
+          <div class="pc-percent">72%</div>
+        </div>
+      </div>
+
+      <div class="progress green"><span style="width:72%"></span></div>
+
+      <div class="pc-metric">Memória</div>
+      <div class="pc-memory">6,9 / 8,0 GB</div>
+
+      <div class="pc-temp">Temp. <strong>64°C</strong></div>
+
+      <div class="pc-service">
+        <span class="status-dot"></span>
+        <span>Voice Studio<br>ligado</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="main">
+
+    <div class="mobile-header">
+      <div class="mobile-brand">
+        <div class="brand-icon">
+          <svg class="icon"><use href="#i-clapperboard"/></svg>
+        </div>
+        <div>
+          <div class="mobile-brand-name">Estúdio Reencontro</div>
+          <div class="mobile-live">
+            <span class="status-dot pulsing"></span>
+            <span>ao vivo</span>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-header-actions">
+        <button class="mobile-icon-button" id="mobile-search-toggle" aria-label="Buscar">
+          <svg class="icon"><use href="#i-search"/></svg>
+        </button>
+        <button class="mobile-icon-button" aria-label="Notificações" id="notifications-button">
+          <svg class="icon"><use href="#i-bell"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- TOPO -->
+    <header class="topbar" data-bloco="topo">
+      <div class="topbar-title">
+        <h1 class="page-title" id="page-title">Ao vivo</h1>
+        <div class="page-subtitle" id="page-subtitle">Acompanhe seus agentes em tempo real</div>
+      </div>
+
+      <div class="topbar-tools">
+        <div class="reading-status">
+          <span class="status-dot"></span>
+          <span>Leitura às <span class="mono" id="reading-time">10:12:05</span></span>
+        </div>
+
+        <label class="search-box" id="global-search">
+          <svg class="icon"><use href="#i-search"/></svg>
+          <input id="search-input" type="search" placeholder="Buscar projeto, cena, arquivo…" aria-label="Buscar projeto, cena ou arquivo">
+          <span class="search-shortcut">⌘ K</span>
+        </label>
+
+        <button class="profile-button" aria-label="Perfil do administrador" id="profile-button">
+          <span class="profile-avatar"></span>
+          <svg class="icon"><use href="#i-chevron-down"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- PÁGINA AO VIVO -->
+    <section class="page-view" id="page-ao-vivo" data-page-view="ao-vivo">
+
+      <!-- KPIS -->
+      <section class="kpis" data-bloco="kpis" aria-label="Indicadores de hoje">
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon purple">
+              <svg class="icon"><use href="#i-play"/></svg>
+            </div>
+            <span class="kpi-label">Agentes ativos</span>
+          </div>
+          <div class="kpi-bottom">
+            <strong class="kpi-value">2</strong>
+            <svg class="sparkline" viewBox="0 0 100 35" preserveAspectRatio="none" aria-label="Tendência crescente">
+              <polyline points="0,32 13,32 24,32 31,30 39,21 46,18 53,20 61,24 69,17 78,10 87,14 95,5 100,7"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon green">
+              <svg class="icon"><use href="#i-image"/></svg>
+            </div>
+            <span class="kpi-label">Imagens hoje</span>
+          </div>
+          <div class="kpi-bottom">
+            <strong class="kpi-value">24</strong>
+            <svg class="sparkline green" viewBox="0 0 100 35" preserveAspectRatio="none" aria-label="Tendência crescente">
+              <polyline points="0,32 13,32 20,32 26,29 33,31 42,21 49,24 57,18 65,23 73,13 82,17 90,8 100,12"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon blue">
+              <svg class="icon"><use href="#i-video"/></svg>
+            </div>
+            <span class="kpi-label">Vídeos prontos hoje</span>
+          </div>
+          <div class="kpi-bottom">
+            <strong class="kpi-value">3</strong>
+            <svg class="sparkline blue" viewBox="0 0 100 35" preserveAspectRatio="none" aria-label="Tendência crescente">
+              <polyline points="0,32 17,32 29,31 36,31 43,22 49,20 58,24 67,18 76,13 83,17 91,6 100,11"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="kpi">
+          <div class="kpi-top">
+            <div class="kpi-icon red">
+              <svg class="icon"><use href="#i-alert"/></svg>
+            </div>
+            <span class="kpi-label">Erros nas últimas 24 h</span>
+          </div>
+          <div class="kpi-bottom">
+            <strong class="kpi-value">1</strong>
+            <svg class="sparkline red" viewBox="0 0 100 35" preserveAspectRatio="none" aria-label="Histórico de erros">
+              <polyline points="0,32 18,32 26,32 33,27 41,26 48,23 57,25 66,19 75,22 83,11 91,15 97,5 100,7"/>
+            </svg>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- PRODUZINDO AGORA -->
+      <section class="panel producing" data-bloco="produzindo">
+
+        <div class="panel-heading producing-heading">
+          <h2 class="panel-title">
+            <span class="round-icon">
+              <svg class="icon icon-sm"><use href="#i-play"/></svg>
+            </span>
+            Produzindo agora
+          </h2>
+
+          <button class="project-select" id="project-select">
+            <span>Projeto: Jonas · parte 3</span>
+            <svg class="icon icon-sm"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <div class="producing-grid">
+
+          <!-- IMAGEM AO VIVO -->
+          <div class="live-image" data-bloco="imagem-ao-vivo" role="img" aria-label="Prévia ilustrativa da cena bíblica de Jonas em oração">
+            <div class="image-scene">
+              <div class="image-sun"></div>
+              <div class="image-aurora"></div>
+              <div class="image-hill"></div>
+              <div class="image-hill second"></div>
+              <div class="image-robe"></div>
+              <div class="image-person"></div>
+              <div class="image-hands"></div>
+            </div>
+            <span class="live-image-badge">
+              <span class="status-dot" style="width:6px;height:6px;background:#fff"></span>
+              Nova há 3 s
+            </span>
+            <div class="live-image-caption">cena04_v10_v.png</div>
+          </div>
+
+          <div class="production-details">
+
+            <!-- ETAPAS -->
+            <div class="pipeline" aria-label="Etapas da produção">
+
+              <div class="pipeline-step done">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-check"/></svg>
+                </div>
+                <div class="pipeline-label">Roteiro</div>
+              </div>
+
+              <div class="pipeline-step current">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-refresh"/></svg>
+                </div>
+                <div class="pipeline-label">Imagens</div>
+                <div class="pipeline-percent">(40%)</div>
+              </div>
+
+              <div class="pipeline-step">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-check"/></svg>
+                </div>
+                <div class="pipeline-label">Narração</div>
+              </div>
+
+              <div class="pipeline-step">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-check"/></svg>
+                </div>
+                <div class="pipeline-label">Legendas</div>
+              </div>
+
+              <div class="pipeline-step">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-check"/></svg>
+                </div>
+                <div class="pipeline-label">Edição</div>
+              </div>
+
+              <div class="pipeline-step">
+                <div class="pipeline-node">
+                  <svg class="icon"><use href="#i-check"/></svg>
+                </div>
+                <div class="pipeline-label">Publicação</div>
+              </div>
+
+            </div>
+
+            <!-- TIRA DE FILME -->
+            <div class="filmstrip" data-bloco="tira" aria-label="Cenas do projeto Jonas parte 3">
+
+              <button class="film-item generated" data-scene="1" aria-label="Cena 1 pronta" data-open-scene="1">
+                <span class="film-item-check"><svg class="icon"><use href="#i-check"/></svg></span>
+                <span class="film-item-number">1</span>
+                <span class="image-scene">
+                  <span class="image-sun"></span>
+                  <span class="image-hill"></span>
+                  <span class="image-person" style="left:25%;width:48%;height:45%"></span>
+                </span>
+              </button>
+
+              <button class="film-item generated" data-scene="2" aria-label="Cena 2 pronta" data-open-scene="2">
+                <span class="film-item-check"><svg class="icon"><use href="#i-check"/></svg></span>
+                <span class="film-item-number">2</span>
+                <span class="image-scene">
+                  <span class="image-sun"></span>
+                  <span class="image-hill"></span>
+                  <span class="image-person" style="left:40%;width:24%;height:40%"></span>
+                </span>
+              </button>
+
+              <button class="film-item generated" data-scene="3" aria-label="Cena 3 pronta" data-open-scene="3">
+                <span class="film-item-check"><svg class="icon"><use href="#i-check"/></svg></span>
+                <span class="film-item-number">3</span>
+                <span class="image-scene">
+                  <span class="image-sun"></span>
+                  <span class="art-cathedral"></span>
+                  <span class="image-hill second"></span>
+                </span>
+              </button>
+
+              <button class="film-item generated" data-scene="4" aria-label="Cena 4 pronta" data-open-scene="4">
+                <span class="film-item-check"><svg class="icon"><use href="#i-check"/></svg></span>
+                <span class="film-item-number">4</span>
+                <span class="image-scene">
+                  <span class="image-sun"></span>
+                  <span class="image-hill"></span>
+                  <span class="image-person" style="left:34%;width:29%;height:46%"></span>
+                </span>
+              </button>
+
+              <button class="film-item generating" data-scene="5" aria-label="Cena 5 sendo gerada" data-open-scene="5">
+                <span class="film-item-number">5</span>
+                <span class="image-scene">
+                  <span class="image-sun"></span>
+                  <span class="image-hill"></span>
+                  <span class="image-person" style="left:28%;width:45%;height:48%"></span>
+                </span>
+                <span class="generating-copy">gerando…<small>24/32 passos</small></span>
+              </button>
+
+              <button class="film-item pending" data-scene="6" aria-label="Cena 6 aguardando" data-open-scene="6">
+                <span class="film-item-number">6</span>
+              </button>
+              <button class="film-item pending" data-scene="7" aria-label="Cena 7 aguardando" data-open-scene="7">
+                <span class="film-item-number">7</span>
+              </button>
+              <button class="film-item pending" data-scene="8" aria-label="Cena 8 aguardando" data-open-scene="8">
+                <span class="film-item-number">8</span>
+              </button>
+              <button class="film-item pending" data-scene="9" aria-label="Cena 9 aguardando" data-open-scene="9">
+                <span class="film-item-number">9</span>
+              </button>
+              <button class="film-item pending" data-scene="10" aria-label="Cena 10 aguardando" data-open-scene="10">
+                <span class="film-item-number">10</span>
+              </button>
+
+            </div>
+
+            <!-- NARRAÇÃO -->
+            <div class="narration" data-bloco="narracao">
+
+              <div class="narration-quote">
+                <div class="quote-icon">
+                  <svg class="icon"><use href="#i-quote"/></svg>
+                </div>
+                <div>
+                  <div class="quote-text">"Na angústia, ele clamou ao Senhor, e Deus o ouviu."</div>
+                  <div class="quote-reference">Jn 2:2</div>
+                </div>
+              </div>
+
+              <div class="audio-player" data-audio-player>
+                <button class="play-button" aria-label="Reproduzir narração" data-play>
+                  <svg class="icon"><use href="#i-play"/></svg>
+                </button>
+                <div class="audio-content">
+                  <div class="waveform" aria-label="Forma de onda do áudio">
+                    <span style="--h:35%;--d:0s"></span><span style="--h:70%;--d:.1s"></span><span style="--h:45%;--d:.2s"></span><span style="--h:90%;--d:.3s"></span><span style="--h:55%;--d:.4s"></span><span style="--h:80%;--d:.5s"></span><span style="--h:40%;--d:.6s"></span><span style="--h:100%;--d:.7s"></span><span style="--h:65%;--d:.8s"></span><span style="--h:40%;--d:.9s"></span><span style="--h:85%;--d:1s"></span><span style="--h:50%;--d:1.1s"></span><span style="--h:75%;--d:1.2s"></span><span style="--h:35%;--d:1.3s"></span><span style="--h:90%;--d:1.4s"></span><span style="--h:50%;--d:1.5s"></span><span style="--h:65%;--d:1.6s"></span><span style="--h:40%;--d:1.7s"></span><span style="--h:75%;--d:1.8s"></span><span style="--h:30%;--d:1.9s"></span><span style="--h:55%;--d:2s"></span><span style="--h:25%;--d:2.1s"></span>
+                  </div>
+                  <div class="audio-time"><span data-current-time>0:00</span> / 0:08</div>
+                </div>
+                <button class="icon-button" data-volume aria-label="Alternar volume" style="border:0;background:transparent;color:var(--muted);padding:4px">
+                  <svg class="icon icon-sm"><use href="#i-volume"/></svg>
+                </button>
+                <button class="icon-button" data-expand aria-label="Expandir prévia" style="border:0;background:transparent;color:var(--muted);padding:4px">
+                  <svg class="icon icon-sm"><use href="#i-maximize"/></svg>
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ÁREA INFERIOR -->
+      <div class="bottom-grid">
+
+        <!-- AGENTES -->
+        <section class="panel agents-panel" data-bloco="agentes">
+          <div class="panel-heading">
+            <h2 class="panel-title">
+              <svg class="icon"><use href="#i-users"/></svg>
+              Agentes trabalhando
+            </h2>
+            <button class="section-link" data-page="agentes">
+              Ver todos <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+
+          <div class="agents-list">
+
+            <div class="agent-row">
+              <div class="agent-avatar">GI</div>
+              <div class="agent-main">
+                <div class="agent-name-line">
+                  <span class="agent-name">@GeradorImagens</span>
+                  <span class="model-tag">sonnet</span>
+                </div>
+                <div class="agent-task">Gerando imagens · gen_cenas.py</div>
+                <div class="progress animated"><span style="width:57%"></span></div>
+              </div>
+              <div class="agent-time">há 6 min</div>
+              <button class="button button-primary button-compact" data-agent="GeradorImagens">ver ao vivo</button>
+            </div>
+
+            <div class="agent-row">
+              <div class="agent-avatar green">NA</div>
+              <div class="agent-main">
+                <div class="agent-name-line">
+                  <span class="agent-name">@Narração</span>
+                  <span class="model-tag">haiku</span>
+                </div>
+                <div class="agent-task">Processando áudio · voz.py</div>
+                <div class="progress green"><span style="width:71%"></span></div>
+              </div>
+              <div class="agent-time">há 7 min</div>
+              <button class="button button-primary button-compact" data-agent="Narração">ver ao vivo</button>
+            </div>
+
+            <div class="agent-row">
+              <div class="agent-avatar blue">LE</div>
+              <div class="agent-main">
+                <div class="agent-name-line">
+                  <span class="agent-name">@Legendas</span>
+                  <span class="model-tag">haiku</span>
+                </div>
+                <div class="agent-task">Sincronizando legendas</div>
+                <div class="progress blue"><span style="width:45%"></span></div>
+              </div>
+              <div class="agent-time">há 8 min</div>
+              <button class="button button-primary button-compact" data-agent="Legendas">ver ao vivo</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- PARA OUVIR -->
+        <section class="panel audio-panel" data-bloco="para-ouvir">
+          <div class="panel-heading">
+            <h2 class="panel-title">Para ouvir</h2>
+            <button class="section-link" data-page="audios">
+              Ver todas <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+            </button>
+          </div>
+
+          <div class="audio-list">
+
+            <div class="audio-row">
+              <button class="play-button" data-play aria-label="Reproduzir narração da cena 4">
+                <svg class="icon"><use href="#i-play"/></svg>
+              </button>
+              <div class="audio-row-content">
+                <div class="audio-file">narração_cena04.mp3</div>
+                <div class="waveform paused">
+                  <span style="--h:30%"></span><span style="--h:70%"></span><span style="--h:45%"></span><span style="--h:90%"></span><span style="--h:50%"></span><span style="--h:75%"></span><span style="--h:35%"></span><span style="--h:80%"></span><span style="--h:45%"></span><span style="--h:60%"></span><span style="--h:25%"></span><span style="--h:50%"></span>
+                </div>
+              </div>
+              <span class="audio-row-time">0:08</span>
+            </div>
+
+            <div class="audio-row">
+              <button class="play-button" data-play aria-label="Reproduzir narração da cena 3">
+                <svg class="icon"><use href="#i-play"/></svg>
+              </button>
+              <div class="audio-row-content">
+                <div class="audio-file">narração_cena03.mp3</div>
+                <div class="waveform paused">
+                  <span style="--h:55%"></span><span style="--h:85%"></span><span style="--h:30%"></span><span style="--h:65%"></span><span style="--h:95%"></span><span style="--h:40%"></span><span style="--h:75%"></span><span style="--h:35%"></span><span style="--h:60%"></span><span style="--h:90%"></span><span style="--h:30%"></span>
+                </div>
+              </div>
+              <span class="audio-row-time">0:07</span>
+            </div>
+
+            <div class="audio-row">
+              <button class="play-button" data-play aria-label="Reproduzir narração da cena 2">
+                <svg class="icon"><use href="#i-play"/></svg>
+              </button>
+              <div class="audio-row-content">
+                <div class="audio-file">narração_cena02.mp3</div>
+                <div class="waveform paused">
+                  <span style="--h:45%"></span><span style="--h:75%"></span><span style="--h:35%"></span><span style="--h:90%"></span><span style="--h:55%"></span><span style="--h:80%"></span><span style="--h:40%"></span><span style="--h:60%"></span><span style="--h:25%"></span><span style="--h:70%"></span><span style="--h:45%"></span>
+                </div>
+              </div>
+              <span class="audio-row-time">0:07</span>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- LINHA DO TEMPO -->
+        <section class="panel timeline-panel" data-bloco="linha-do-tempo">
+          <div class="panel-heading">
+            <h2 class="panel-title">Linha do tempo de hoje</h2>
+          </div>
+
+          <div class="timeline-list">
+
+            <div class="timeline-item">
+              <div class="timeline-icon">
+                <svg class="icon"><use href="#i-check"/></svg>
+              </div>
+              <div>
+                <div class="timeline-time">10:05</div>
+                <div class="timeline-copy">Imagem cena02 pronta</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-icon info">
+                <svg class="icon"><use href="#i-microphone"/></svg>
+              </div>
+              <div>
+                <div class="timeline-time">09:58</div>
+                <div class="timeline-copy">Narração parte 3 gerada</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-icon youtube">
+                <svg class="icon"><use href="#i-play"/></svg>
+              </div>
+              <div>
+                <div class="timeline-time">09:40</div>
+                <div class="timeline-copy">Vídeo publicado no YouTube</div>
+              </div>
+            </div>
+
+            <div class="timeline-item error">
+              <div class="timeline-icon error">
+                <svg class="icon"><use href="#i-alert"/></svg>
+              </div>
+              <div>
+                <div class="timeline-time">09:37</div>
+                <div class="timeline-copy">Erro: <span class="mono">build_p.py</span> saiu com código 1</div>
+                <div class="timeline-actions">
+                  <button class="button button-compact" data-log>ver log</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- AGENTES PARADOS -->
+      <section class="stopped-panel" data-bloco="parados">
+        <h2 class="stopped-title">Agentes parados</h2>
+        <span class="stopped-chip"><span class="status-dot"></span>@Publicador</span>
+        <span class="stopped-chip"><svg class="icon text-yellow"><use href="#i-moon"/></svg>@Organizador</span>
+        <span class="stopped-chip"><svg class="icon" style="color:var(--yellow)"><use href="#i-pause"/></svg>@Backup</span>
+      </section>
+
+    </section>
+
+    <!-- PÁGINA GALERIA -->
+    <section class="page-view hidden" id="page-galeria" data-page-view="galeria">
+
+      <div class="page-intro">
+        <div class="page-intro-copy">
+          <h2>Galeria</h2>
+          <p>Seus conteúdos em um só lugar</p>
+        </div>
+        <button class="button" id="gallery-refresh">
+          <svg class="icon icon-sm"><use href="#i-refresh"/></svg>
+          Atualizar
+        </button>
+      </div>
+
+      <div class="filters">
+        <select class="filter-select" aria-label="Filtrar por projeto" id="gallery-project">
+          <option value="todos">Todos os projetos</option>
+          <option value="jonas">Jonas · parte 3</option>
+          <option value="salmos">Salmos · parte 1</option>
+          <option value="deus">Deus é fiel</option>
+        </select>
+
+        <div class="filter-tabs" role="group" aria-label="Filtrar tipo de mídia" data-gallery-filter>
+          <button class="filter-tab active" data-type="todos">Todos</button>
+          <button class="filter-tab" data-type="imagem">Imagens</button>
+          <button class="filter-tab" data-type="video">Vídeos</button>
+          <button class="filter-tab" data-type="audio">Áudios</button>
+        </div>
+
+        <select class="filter-select" aria-label="Filtrar formato" id="gallery-format">
+          <option value="todos">Todos os formatos</option>
+          <option value="vertical">Vertical 9:16</option>
+          <option value="horizontal">Horizontal 16:9</option>
+        </select>
+
+        <select class="filter-select" aria-label="Filtrar data" id="gallery-date">
+          <option value="7">Últimos 7 dias</option>
+          <option value="30">Últimos 30 dias</option>
+          <option value="todos">Todo o período</option>
+        </select>
+      </div>
+
+      <div class="gallery-summary">
+        <span id="gallery-count">24 arquivos encontrados</span>
+        <button class="section-link" id="gallery-sort">
+          <svg class="icon icon-sm"><use href="#i-filter"/></svg>
+          Mais recentes
+          <svg class="icon icon-sm"><use href="#i-chevron-down"/></svg>
+        </button>
+      </div>
+
+      <div class="gallery-grid" data-bloco="galeria" id="gallery-grid">
+
+        <article class="gallery-card" data-media-type="imagem" data-project="jonas" data-format="vertical">
+          <div class="gallery-art" style="background:linear-gradient(155deg,#F8D79C 0%,#C18B55 32%,#654135 65%,#211727 100%)">
+            <div class="art-sky"></div><div class="art-land"></div><div class="art-cross"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">cena01_v10.png</div>
+            <div class="gallery-card-meta"><span>Jonas · parte 3</span><span>10/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="cena01_v10.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="cena01_v10.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="cena01_v10.png" aria-label="Baixar cena 1"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="imagem" data-project="jonas" data-format="vertical">
+          <div class="gallery-art" style="background:linear-gradient(155deg,#E9C9A3 0%,#AD795B 38%,#564052 70%,#17111F 100%)">
+            <div class="art-sky"></div><div class="art-person praying"></div><div class="art-land"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">cena02_v10.png</div>
+            <div class="gallery-card-meta"><span>Jonas · parte 3</span><span>10/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="cena02_v10.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="cena02_v10.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="cena02_v10.png" aria-label="Baixar cena 2"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="imagem" data-project="salmos" data-format="vertical">
+          <div class="gallery-art" style="background:linear-gradient(155deg,#F2D5A2 0%,#C49B68 34%,#604F4B 65%,#181522 100%)">
+            <div class="art-sky"></div><div class="art-bible"></div><div class="art-rays"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">salmo23_capa.png</div>
+            <div class="gallery-card-meta"><span>Salmos · parte 1</span><span>09/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="salmo23_capa.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="salmo23_capa.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="salmo23_capa.png" aria-label="Baixar capa do Salmo 23"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="video" data-project="deus" data-format="horizontal">
+          <div class="gallery-art wide" style="background:linear-gradient(155deg,#F8D6A1 0%,#A9805D 35%,#52405B 70%,#13111D 100%)">
+            <div class="art-sky"></div><div class="art-person"></div><div class="art-rays"></div>
+            <span style="position:absolute;right:9px;bottom:9px;padding:4px 7px;border-radius:5px;background:#090812c9;font-family:var(--font-mono);font-size:10px">02:14</span>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">deus_e_fiel_final.mp4</div>
+            <div class="gallery-card-meta"><span>Deus é fiel</span><span>08/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="deus_e_fiel_final.mp4"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="deus_e_fiel_final.mp4"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="deus_e_fiel_final.mp4" aria-label="Baixar vídeo"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="imagem" data-project="salmos" data-format="vertical">
+          <div class="gallery-art" style="background:linear-gradient(155deg,#F7D9AA,#D0A06A 32%,#765047 65%,#1B1324)">
+            <div class="art-sky"></div><div class="art-rays"></div><div class="art-person" style="left:35%;width:31%;height:38%"></div><div class="art-land"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">salmos_luz_v04.png</div>
+            <div class="gallery-card-meta"><span>Salmos · parte 1</span><span>09/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="salmos_luz_v04.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="salmos_luz_v04.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="salmos_luz_v04.png" aria-label="Baixar imagem"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="imagem" data-project="deus" data-format="horizontal">
+          <div class="gallery-art wide" style="background:linear-gradient(155deg,#EED2A2,#B18D71 32%,#5B5060 65%,#161321)">
+            <div class="art-sky"></div><div class="art-cathedral"></div><div class="art-land"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">cidade_esperanca.png</div>
+            <div class="gallery-card-meta"><span>Deus é fiel</span><span>08/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="cidade_esperanca.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="cidade_esperanca.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="cidade_esperanca.png" aria-label="Baixar imagem"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="audio" data-project="jonas" data-format="vertical">
+          <div class="gallery-art square" style="display:grid;place-items:center;background:linear-gradient(145deg,#25173B,#151220)">
+            <div style="display:flex;align-items:center;gap:3px;height:60px">
+              <span style="height:25%;width:3px;background:#A855F7;border-radius:3px"></span>
+              <span style="height:55%;width:3px;background:#C084FC;border-radius:3px"></span>
+              <span style="height:75%;width:3px;background:#A855F7;border-radius:3px"></span>
+              <span style="height:45%;width:3px;background:#D8B4FE;border-radius:3px"></span>
+              <span style="height:100%;width:3px;background:#A855F7;border-radius:3px"></span>
+              <span style="height:62%;width:3px;background:#C084FC;border-radius:3px"></span>
+              <span style="height:85%;width:3px;background:#A855F7;border-radius:3px"></span>
+              <span style="height:34%;width:3px;background:#D8B4FE;border-radius:3px"></span>
+              <span style="height:70%;width:3px;background:#A855F7;border-radius:3px"></span>
+              <span style="height:45%;width:3px;background:#C084FC;border-radius:3px"></span>
+              <span style="height:90%;width:3px;background:#A855F7;border-radius:3px"></span>
+            </div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">narração_cena04.mp3</div>
+            <div class="gallery-card-meta"><span>VoxCPM2</span><span>10/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="narração_cena04.mp3"><svg class="icon"><use href="#i-play"/></svg>Ouvir</button>
+              <button data-download="narração_cena04.mp3" aria-label="Baixar áudio"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-media-type="imagem" data-project="jonas" data-format="vertical">
+          <div class="gallery-art" style="background:linear-gradient(155deg,#F2D1A2,#C18B5D 35%,#61414B 67%,#15111F)">
+            <div class="art-sky"></div><div class="art-person praying"></div><div class="art-rays"></div><div class="art-land"></div>
+          </div>
+          <div class="gallery-card-info">
+            <div class="gallery-card-title">cena04_v10_v.png</div>
+            <div class="gallery-card-meta"><span>Jonas · parte 3</span><span>10/12/2026</span></div>
+            <div class="gallery-actions">
+              <button data-preview="cena04_v10_v.png"><svg class="icon"><use href="#i-eye"/></svg>Abrir</button>
+              <button data-compare="cena04_v10_v.png"><svg class="icon"><use href="#i-columns"/></svg>Comparar</button>
+              <button data-download="cena04_v10_v.png" aria-label="Baixar cena 4"><svg class="icon"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;margin-top:16px">
+        <span class="muted" id="gallery-pagination-label">Exibindo 8 arquivos de 24</span>
+        <button class="button" id="gallery-load-more">Carregar mais</button>
+      </div>
+
+    </section>
+
+    <!-- PÁGINA INTEGRAÇÕES -->
+    <section class="page-view hidden" id="page-integracoes" data-page-view="integracoes">
+
+      <div class="page-intro">
+        <div class="page-intro-copy">
+          <h2>Integrações</h2>
+          <p>Conecte e gerencie seus serviços</p>
+        </div>
+        <button class="button" id="integration-refresh">
+          <svg class="icon icon-sm"><use href="#i-refresh"/></svg>
+          Atualizar
+        </button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+        <div class="integrations-summary">
+          <span class="status-dot"></span>
+          <span><strong>5 serviços</strong> monitorados</span>
+          <span style="color:var(--muted)">·</span>
+          <span>4 prontos ou trabalhando</span>
+        </div>
+        <span class="muted">Última verificação: <span class="mono">10:12:05</span></span>
+      </div>
+
+      <div class="integrations-grid" data-bloco="integracoes">
+
+        <!-- SDXL -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon green">
+                <svg class="icon icon-lg"><use href="#i-image"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Gerador de imagens</div>
+                <div class="integration-subtitle">Stable Diffusion XL</div>
+              </div>
+            </div>
+            <span class="integration-status working"><span class="status-dot" style="width:6px;height:6px;background:var(--purple)"></span>Trabalhando agora</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>Modelo</span><span>SDXL + IP-Adapter</span></li>
+            <li><span>Placa de vídeo</span><span>RTX 5060 Ti</span></li>
+            <li><span>Uso da GPU</span><span class="text-green">72%</span></li>
+            <li><span>Memória de vídeo</span><span class="mono">6,9 / 8,0 GB</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span>Gerando cena 5 de 10</span><span class="mono">40%</span></div>
+            <div class="progress animated"><span style="width:40%"></span></div>
+          </div>
+        </article>
+
+        <!-- VOICE STUDIO -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon">
+                <svg class="icon icon-lg"><use href="#i-microphone"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Narração</div>
+                <div class="integration-subtitle">Voice Studio</div>
+              </div>
+            </div>
+            <span class="integration-status"><span class="status-dot" style="width:6px;height:6px"></span>Pronto</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>Serviço</span><span>Voice Studio</span></li>
+            <li><span>Modelo de voz</span><span>VoxCPM2</span></li>
+            <li><span>Último arquivo</span><span class="mono">cena04.mp3</span></li>
+            <li><span>Duração</span><span>00:08</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span class="text-green">Áudio disponível</span><span>Ligado</span></div>
+            <div class="progress green" style="margin-top:10px"><span style="width:100%"></span></div>
+          </div>
+        </article>
+
+        <!-- WHISPER -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon cyan">
+                <svg class="icon icon-lg"><use href="#i-file"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Legendas</div>
+                <div class="integration-subtitle">faster-whisper</div>
+              </div>
+            </div>
+            <span class="integration-status"><span class="status-dot" style="width:6px;height:6px"></span>Pronto</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>Motor</span><span>faster-whisper</span></li>
+            <li><span>Processamento</span><span>CPU + GPU</span></li>
+            <li><span>Formato</span><span>SRT / ASS</span></li>
+            <li><span>Última tarefa</span><span>Parte 2</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span class="text-green">Sincronização concluída</span><span>100%</span></div>
+            <div class="progress green" style="margin-top:10px"><span style="width:100%"></span></div>
+          </div>
+        </article>
+
+        <!-- FFMPEG -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon blue">
+                <svg class="icon icon-lg"><use href="#i-video"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Edição</div>
+                <div class="integration-subtitle">FFmpeg</div>
+              </div>
+            </div>
+            <span class="integration-status downloading"><span class="status-dot" style="width:6px;height:6px;background:var(--yellow)"></span>Processando</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>Ferramenta</span><span>ffmpeg</span></li>
+            <li><span>Resolução</span><span>1080 × 1920</span></li>
+            <li><span>Formato</span><span>MP4 · H.264</span></li>
+            <li><span>Arquivo atual</span><span class="mono">parte03.mp4</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span>Renderizando vídeo</span><span class="mono">72%</span></div>
+            <div class="progress blue animated"><span style="width:72%"></span></div>
+          </div>
+        </article>
+
+        <!-- PUBLICAÇÃO -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon red">
+                <svg class="icon icon-lg"><use href="#i-youtube"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Publicação</div>
+                <div class="integration-subtitle">YouTube + Facebook</div>
+              </div>
+            </div>
+            <span class="integration-status"><span class="status-dot" style="width:6px;height:6px"></span>Pronto</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>YouTube Shorts</span><span class="text-green">Conectado</span></li>
+            <li><span>Facebook Reels</span><span class="text-green">Conectado</span></li>
+            <li><span>Última publicação</span><span>09:40</span></li>
+            <li><span>Fila</span><span>1 vídeo aguardando</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span class="text-green">Contas autorizadas</span><span>2 de 2</span></div>
+            <div class="progress green" style="margin-top:10px"><span style="width:100%"></span></div>
+          </div>
+        </article>
+
+        <!-- ARMAZENAMENTO -->
+        <article class="integration-card">
+          <div class="integration-header">
+            <div class="integration-brand">
+              <div class="integration-icon green">
+                <svg class="icon icon-lg"><use href="#i-folder"/></svg>
+              </div>
+              <div>
+                <div class="integration-name">Armazenamento</div>
+                <div class="integration-subtitle">Arquivos locais</div>
+              </div>
+            </div>
+            <span class="integration-status"><span class="status-dot" style="width:6px;height:6px"></span>Online</span>
+          </div>
+
+          <ul class="integration-details">
+            <li><span>Local</span><span>Disco local</span></li>
+            <li><span>Diretório</span><span class="mono">/studio/output</span></li>
+            <li><span>Espaço livre</span><span>1,2 TB</span></li>
+            <li><span>Arquivos hoje</span><span>27 arquivos</span></li>
+          </ul>
+
+          <div class="integration-footer">
+            <div class="integration-footer-copy"><span>Espaço utilizado</span><span class="mono">38%</span></div>
+            <div class="progress green" style="margin-top:10px"><span style="width:38%"></span></div>
+          </div>
+        </article>
+
+      </div>
+
+      <section class="panel" style="padding:16px;margin-top:16px">
+        <div class="panel-heading">
+          <h2 class="panel-title">
+            <svg class="icon"><use href="#i-cpu"/></svg>
+            Estado do computador
+          </h2>
+          <span class="pill pill-green"><span class="status-dot" style="width:6px;height:6px"></span>Funcionando normalmente</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:16px">
+          <div>
+            <div class="muted">Uso da GPU</div>
+            <div style="font-size:22px;font-weight:700;margin:6px 0">72%</div>
+            <div class="progress green"><span style="width:72%"></span></div>
+          </div>
+          <div>
+            <div class="muted">Memória de vídeo</div>
+            <div style="font-size:22px;font-weight:700;margin:6px 0">6,9 GB</div>
+            <div class="progress"><span style="width:86.25%"></span></div>
+          </div>
+          <div>
+            <div class="muted">Temperatura</div>
+            <div style="font-size:22px;font-weight:700;margin:6px 0">64°C</div>
+            <div class="progress green"><span style="width:53%"></span></div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- PÁGINAS DE NAVEGAÇÃO COMPLEMENTARES -->
+    <section class="page-view hidden" id="page-producao" data-page-view="producao">
+      <div class="page-intro">
+        <div class="page-intro-copy">
+          <h2>Produção</h2>
+          <p>Acompanhe seus projetos e séries.</p>
+        </div>
+        <button class="button button-primary" id="new-project"><svg class="icon icon-sm"><use href="#i-plus"/></svg>Novo projeto</button>
+      </div>
+      <div class="gallery-grid">
+        <article class="panel" style="padding:14px;grid-column:span 2">
+          <div class="panel-heading"><h2 class="panel-title">Jonas · parte 3</h2><span class="pill pill-purple">Em produção</span></div>
+          <p class="muted">10 cenas · Vídeo vertical · 1080 × 1920</p>
+          <div class="progress animated" style="margin:15px 0"><span style="width:40%"></span></div>
+          <div class="panel-heading"><span>Etapa atual: imagens</span><span class="mono">40%</span></div>
+          <button class="button button-primary" style="margin-top:14px" data-page="ao-vivo">Acompanhar ao vivo</button>
+        </article>
+        <article class="panel" style="padding:14px">
+          <div class="panel-heading"><h2 class="panel-title">Salmos · parte 1</h2><span class="pill pill-green">Concluído</span></div>
+          <p class="muted">Vídeo pronto para publicação</p>
+          <div class="progress green" style="margin:15px 0"><span style="width:100%"></span></div>
+          <span class="muted">Última atualização: 09/12/2026</span>
+        </article>
+        <article class="panel" style="padding:14px">
+          <div class="panel-heading"><h2 class="panel-title">Deus é fiel</h2><span class="pill">Na fila</span></div>
+          <p class="muted">Roteiro e cenas aguardando processamento</p>
+          <div class="progress" style="margin:15px 0"><span style="width:12%"></span></div>
+          <span class="muted">Prioridade normal</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="page-view hidden" id="page-videos" data-page-view="videos">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Vídeos</h2><p>Vídeos renderizados e prontos para publicar.</p></div></div>
+      <div class="gallery-grid">
+        <article class="gallery-card"><div class="gallery-art wide" style="background:var(--gradient-image-2)"><div class="art-person"></div><div class="art-sky"></div></div><div class="gallery-card-info"><div class="gallery-card-title">jonas_parte02_final.mp4</div><div class="gallery-card-meta"><span>Jonas · parte 2</span><span>00:42</span></div></div></article>
+        <article class="gallery-card"><div class="gallery-art wide" style="background:var(--gradient-image-3)"><div class="art-cathedral"></div><div class="art-sky"></div></div><div class="gallery-card-info"><div class="gallery-card-title">deus_e_fiel_final.mp4</div><div class="gallery-card-meta"><span>Deus é fiel</span><span>02:14</span></div></div></article>
+        <article class="gallery-card"><div class="gallery-art wide" style="background:var(--gradient-image-4)"><div class="art-person praying"></div><div class="art-sky"></div></div><div class="gallery-card-info"><div class="gallery-card-title">salmos_parte01.mp4</div><div class="gallery-card-meta"><span>Salmos · parte 1</span><span>00:38</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="page-view hidden" id="page-audios" data-page-view="audios">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Áudios</h2><p>Narrações geradas e amostras de voz.</p></div></div>
+      <section class="panel audio-panel">
+        <div class="audio-list">
+          <div class="audio-row"><button class="play-button" data-play aria-label="Reproduzir áudio"><svg class="icon"><use href="#i-play"/></svg></button><div class="audio-row-content"><div class="audio-file">narração_cena04.mp3</div><div class="muted" style="margin-top:5px">VoxCPM2 · Jonas · parte 3</div></div><span class="audio-row-time">0:08</span></div>
+          <div class="audio-row"><button class="play-button" data-play aria-label="Reproduzir áudio"><svg class="icon"><use href="#i-play"/></svg></button><div class="audio-row-content"><div class="audio-file">narração_cena03.mp3</div><div class="muted" style="margin-top:5px">VoxCPM2 · Jonas · parte 3</div></div><span class="audio-row-time">0:07</span></div>
+          <div class="audio-row"><button class="play-button" data-play aria-label="Reproduzir áudio"><svg class="icon"><use href="#i-play"/></svg></button><div class="audio-row-content"><div class="audio-file">narração_cena02.mp3</div><div class="muted" style="margin-top:5px">VoxCPM2 · Jonas · parte 3</div></div><span class="audio-row-time">0:07</span></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page-view hidden" id="page-agentes" data-page-view="agentes">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Agentes</h2><p>Veja o estado e as tarefas de cada agente.</p></div></div>
+      <section class="panel agents-panel">
+        <div class="agents-list">
+          <div class="agent-row"><div class="agent-avatar">GI</div><div class="agent-main"><div class="agent-name-line"><span class="agent-name">@GeradorImagens</span><span class="model-tag">sonnet</span></div><div class="agent-task">Gerando imagens · gen_cenas.py</div><div class="progress animated"><span style="width:57%"></span></div></div><div class="agent-time">há 6 min</div><button class="button button-primary button-compact" data-agent="GeradorImagens">ver ao vivo</button></div>
+          <div class="agent-row"><div class="agent-avatar green">NA</div><div class="agent-main"><div class="agent-name-line"><span class="agent-name">@Narração</span><span class="model-tag">haiku</span></div><div class="agent-task">Processando áudio · voz.py</div><div class="progress green"><span style="width:71%"></span></div></div><div class="agent-time">há 7 min</div><button class="button button-primary button-compact" data-agent="Narração">ver ao vivo</button></div>
+          <div class="agent-row"><div class="agent-avatar blue">LE</div><div class="agent-main"><div class="agent-name-line"><span class="agent-name">@Legendas</span><span class="model-tag">haiku</span></div><div class="agent-task">Sincronizando legendas</div><div class="progress blue"><span style="width:45%"></span></div></div><div class="agent-time">há 8 min</div><button class="button button-primary button-compact" data-agent="Legendas">ver ao vivo</button></div>
+          <div class="agent-row"><div class="agent-avatar" style="border-color:#77708F">PU</div><div class="agent-main"><div class="agent-name-line"><span class="agent-name">@Publicador</span><span class="model-tag">haiku</span></div><div class="agent-task">Aguardando vídeo renderizado</div><div class="progress"><span style="width:0%"></span></div></div><div class="agent-time">aguardando</div><button class="button button-compact" disabled>parado</button></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page-view hidden" id="page-publicacoes" data-page-view="publicacoes">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Publicações</h2><p>Histórico de vídeos enviados às plataformas.</p></div></div>
+      <section class="panel" style="padding:15px">
+        <div class="agent-row"><div class="integration-icon red"><svg class="icon"><use href="#i-youtube"/></svg></div><div class="agent-main"><div class="agent-name">Vídeo publicado no YouTube</div><div class="agent-task">Deus é fiel · 09:40 · 08/12/2026</div></div><span class="pill pill-green">Publicado</span></div>
+        <div class="agent-row"><div class="integration-icon blue"><svg class="icon"><use href="#i-facebook"/></svg></div><div class="agent-main"><div class="agent-name">Reels publicado no Facebook</div><div class="agent-task">Salmos · parte 1 · 08:15 · 09/12/2026</div></div><span class="pill pill-green">Publicado</span></div>
+        <div class="agent-row"><div class="integration-icon"><svg class="icon"><use href="#i-video"/></svg></div><div class="agent-main"><div class="agent-name">Jonas · parte 3</div><div class="agent-task">Aguardando conclusão da renderização</div></div><span class="pill pill-yellow">Na fila</span></div>
+      </section>
+    </section>
+
+    <section class="page-view hidden" id="page-erros" data-page-view="erros">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Erros</h2><p>Problemas recentes que precisam de atenção.</p></div><span class="pill pill-red">1 erro</span></div>
+      <section class="panel" style="padding:16px;border-color:rgba(248,113,113,.25)">
+        <div class="panel-heading"><h2 class="panel-title text-red"><svg class="icon"><use href="#i-alert"/></svg>Falha na etapa de edição</h2><span class="mono muted">09:37:12</span></div>
+        <p>O processo <code class="mono">build_p.py</code> terminou com código de saída 1.</p>
+        <div style="padding:12px;border:1px solid var(--border);border-radius:8px;background:#0D0B15;color:#FDA4AF;font-family:var(--font-mono);font-size:11px;overflow:auto">[09:37:12] ERRO: build_p.py saiu com código 1<br>[09:37:12] Projeto: Jonas · parte 3<br>[09:37:12] Etapa: renderização de vídeo</div>
+        <button class="button" style="margin-top:12px" data-log>Ver log completo</button>
+      </section>
+    </section>
+
+    <section class="page-view hidden" id="page-configuracoes" data-page-view="configuracoes">
+      <div class="page-intro"><div class="page-intro-copy"><h2>Configurações</h2><p>Preferências do estúdio e monitoramento.</p></div></div>
+      <section class="panel" style="padding:16px">
+        <h2 class="panel-title">Computador local</h2>
+        <div class="integration-details" style="margin-top:12px">
+          <li><span>Placa de vídeo</span><span>RTX 5060 Ti · 8 GB</span></li>
+          <li><span>Temperatura atual</span><span>64°C</span></li>
+          <li><span>Voice Studio</span><span class="text-green">Ligado</span></li>
+          <li><span>Fuso horário</span><span>Brasília · UTC−3</span></li>
+        </div>
+        <button class="button button-primary" style="margin-top:15px" id="settings-save">Salvar preferências</button>
+      </section>
+    </section>
+
+  </main>
+</div>
+
+<!-- NAVEGAÇÃO MOBILE -->
+<nav class="mobile-nav" aria-label="Navegação principal para celular">
+  <button class="mobile-nav-item active" data-page="ao-vivo">
+    <svg class="icon"><use href="#i-home"/></svg>
+    <span>Ao vivo</span>
+  </button>
+  <button class="mobile-nav-item" data-page="galeria">
+    <svg class="icon"><use href="#i-image"/></svg>
+    <span>Galeria</span>
+  </button>
+  <button class="mobile-nav-item create" data-page="producao" aria-label="Produção">
+    <span class="mobile-create-icon"><svg class="icon"><use href="#i-plus"/></svg></span>
+    <span>Produção</span>
+  </button>
+  <button class="mobile-nav-item" data-page="integracoes">
+    <svg class="icon"><use href="#i-grid"/></svg>
+    <span>Integrações</span>
+  </button>
+  <button class="mobile-nav-item" id="mobile-more">
+    <svg class="icon"><use href="#i-menu"/></svg>
+    <span>Mais</span>
+  </button>
+</nav>
+
+<!-- MODAL -->
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">Prévia do conteúdo</h2>
+      <button class="modal-close" id="modal-close" aria-label="Fechar">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="modal-art" id="modal-art">
+      <div class="image-scene">
+        <div class="image-sun"></div>
+        <div class="image-hill"></div>
+        <div class="image-robe"></div>
+        <div class="image-person"></div>
+      </div>
+    </div>
+    <div class="modal-thumbnails" aria-label="Outras cenas">
+      <button class="modal-thumb active" data-modal-scene="1" aria-label="Cena 1"></button>
+      <button class="modal-thumb" data-modal-scene="2" aria-label="Cena 2"></button>
+      <button class="modal-thumb" data-modal-scene="3" aria-label="Cena 3"></button>
+      <button class="modal-thumb" data-modal-scene="4" aria-label="Cena 4"></button>
+      <button class="modal-thumb" data-modal-scene="5" aria-label="Cena 5"></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite">
+  <svg class="icon"><use href="#i-check"/></svg>
+  <span id="toast-message">Operação concluída.</span>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  const pageTitles = {
+    "ao-vivo": ["Ao vivo", "Acompanhe seus agentes em tempo real"],
+    "producao": ["Produção", "Projetos e séries do seu estúdio"],
+    "galeria": ["Galeria", "Seus conteúdos em um só lugar"],
+    "videos": ["Vídeos", "Vídeos prontos para assistir e publicar"],
+    "audios": ["Áudios", "Narrações e amostras de voz"],
+    "agentes": ["Agentes", "Acompanhe o trabalho de cada agente"],
+    "integracoes": ["Integrações", "Conecte e gerencie seus serviços"],
+    "publicacoes": ["Publicações", "Acompanhe seus vídeos publicados"],
+    "erros": ["Erros", "Problemas recentes que precisam de atenção"],
+    "configuracoes": ["Configurações", "Preferências do seu estúdio"]
+  };
+
+  let currentPage = "ao-vivo";
+  let toastTimer;
+  let audioTimer;
+  let audioElapsed = 0;
+  let audioPlaying = false;
+  let currentAudioButton = null;
+  let sceneIndex = 4;
+  let galleryExpanded = false;
+  let sortNewestFirst = true;
+
+  function showToast(message) {
+    const toast = $("#toast");
+    $("#toast-message").textContent = message;
+    toast.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+  }
+
+  function navigate(page) {
+    if (!pageTitles[page]) {
+      showToast("Esta seção estará disponível em breve.");
+      return;
+    }
+
+    currentPage = page;
+
+    $$("[data-page-view]").forEach(section => {
+      section.classList.toggle("hidden", section.dataset.pageView !== page);
+    });
+
+    $$(".nav-link[data-page]").forEach(button => {
+      const active = button.dataset.page === page;
+      button.classList.toggle("active", active);
+      if (active) {
+        button.setAttribute("aria-current", "page");
+      } else {
+        button.removeAttribute("aria-current");
+      }
+    });
+
+    $$(".mobile-nav-item[data-page]").forEach(button => {
+      button.classList.toggle("active", button.dataset.page === page);
+    });
+
+    $("#page-title").textContent = pageTitles[page][0];
+    $("#page-subtitle").textContent = pageTitles[page][1];
+
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth"
+    });
+  }
+
+  document.addEventListener("click", event => {
+    const navButton = event.target.closest("[data-page]");
+    if (navButton) {
+      navigate(navButton.dataset.page);
+    }
+  });
+
+  $("#collapse-sidebar").addEventListener("click", () => {
+    const app = $("#app");
+    const collapsed = app.classList.toggle("sidebar-collapsed");
+    $("#collapse-sidebar").setAttribute("aria-label", collapsed ? "Expandir menu" : "Recolher menu");
+    $("#collapse-sidebar").title = collapsed ? "Expandir menu" : "Recolher menu";
+  });
+
+  $("#mobile-more").addEventListener("click", () => {
+    const pages = [
+      ["agentes", "Agentes"],
+      ["videos", "Vídeos"],
+      ["audios", "Áudios"],
+      ["publicacoes", "Publicações"],
+      ["erros", "Erros"],
+      ["configuracoes", "Configurações"]
+    ];
+
+    const nextPage = pages.find(([page]) => page !== currentPage);
+    if (nextPage) {
+      navigate(nextPage[0]);
+    }
+  });
+
+  $("#mobile-search-toggle").addEventListener("click", () => {
+    const search = $("#global-search");
+    const input = $("#search-input");
+    search.classList.remove("hidden");
+    input.focus();
+    input.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+
+  $("#notifications-button").addEventListener("click", () => {
+    navigate("erros");
+  });
+
+  $("#profile-button").addEventListener("click", () => {
+    showToast("Sessão do administrador ativa.");
+  });
+
+  $("#search-input").addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      event.target.value = "";
+      event.target.blur();
+    }
+
+    if (event.key === "Enter") {
+      const query = event.target.value.trim().toLocaleLowerCase("pt-BR");
+
+      if (!query) return;
+
+      if (/integra|sdxl|whisper|ffmpeg|voice studio/.test(query)) {
+        navigate("integracoes");
+      } else if (/áudio|audio|narração|voz|mp3/.test(query)) {
+        navigate("audios");
+      } else if (/erro|log|falha/.test(query)) {
+        navigate("erros");
+      } else if (/agente|gerador|legenda/.test(query)) {
+        navigate("agentes");
+      } else if (/vídeo|video|mp4/.test(query)) {
+        navigate("videos");
+      } else {
+        navigate("galeria");
+        $("#gallery-project").value = query.includes("jonas") ? "jonas" :
+          query.includes("salmo") ? "salmos" :
+          query.includes("deus") ? "deus" : "todos";
+        filterGallery();
+      }
+
+      showToast("Busca aplicada: " + event.target.value.trim());
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      $("#search-input").focus();
+    }
+
+    if (event.key === "Escape") {
+      closeModal();
+    }
+
+    if ($("#modal").classList.contains("hidden")) return;
+
+    if (event.key === "ArrowRight") changeScene(sceneIndex + 1);
+    if (event.key === "ArrowLeft") changeScene(sceneIndex - 1);
+  });
+
+  /* Prévia de áudio simulada: não depende de arquivos externos. */
+  function stopAudio() {
+    audioPlaying = false;
+    clearInterval(audioTimer);
+
+    if (currentAudioButton) {
+      const use = $("use", currentAudioButton);
+      if (use) use.setAttribute("href", "#i-play");
+      currentAudioButton.setAttribute("aria-label", "Reproduzir áudio");
+    }
+
+    currentAudioButton = null;
+    $$(".waveform").forEach(wave => wave.classList.add("paused"));
+  }
+
+  function toggleAudio(button) {
+    if (audioPlaying && currentAudioButton === button) {
+      stopAudio();
+      showToast("Reprodução pausada.");
+      return;
+    }
+
+    stopAudio();
+    audioElapsed = 0;
+    audioPlaying = true;
+    currentAudioButton = button;
+
+    const use = $("use", button);
+    if (use) use.setAttribute("href", "#i-pause");
+
+    button.setAttribute("aria-label", "Pausar áudio");
+
+    const player = button.closest("[data-audio-player]");
+    const waveforms = player ? $$(".waveform", player) : $$(".waveform", button.closest(".audio-row") || document);
+    waveforms.forEach(wave => wave.classList.remove("paused"));
+
+    const timeDisplay = player ? $("[data-current-time]", player) : null;
+
+    audioTimer = setInterval(() => {
+      audioElapsed++;
+
+      if (timeDisplay) {
+        timeDisplay.textContent = "0:" + String(Math.min(audioElapsed, 8)).padStart(2, "0");
+      }
+
+      if (audioElapsed >= 8) {
+        stopAudio();
+        if (timeDisplay) timeDisplay.textContent = "0:00";
+        showToast("Prévia de áudio finalizada.");
+      }
+    }, 1000);
+
+    showToast("Prévia ilustrativa de áudio iniciada.");
+  }
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-play]");
+    if (button) toggleAudio(button);
+  });
+
+  $$("[data-volume]").forEach(button => {
+    button.addEventListener("click", () => {
+      const muted = button.dataset.muted !== "true";
+      button.dataset.muted = String(muted);
+      button.style.color = muted ? "var(--red)" : "var(--muted)";
+      showToast(muted ? "Volume silenciado." : "Volume ativado.");
+    });
+  });
+
+  $$("[data-expand]").forEach(button => {
+    button.addEventListener("click", () => openModal("cena04_v10_v.png", true));
+  });
+
+  /* Galeria */
+  function filterGallery() {
+    const type = $(".filter-tab.active", $("[data-gallery-filter]"))?.dataset.type || "todos";
+    const project = $("#gallery-project").value;
+    const format = $("#gallery-format").value;
+    const cards = $$(".gallery-card", $("#gallery-grid"));
+    let visible = 0;
+
+    cards.forEach(card => {
+      const typeMatch = type === "todos" || card.dataset.mediaType === type;
+      const projectMatch = project === "todos" || card.dataset.project === project;
+      const formatMatch = format === "todos" || card.dataset.format === format;
+      const shouldShow = typeMatch && projectMatch && formatMatch;
+
+      card.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) visible++;
+    });
+
+    $("#gallery-count").textContent = visible + (visible === 1 ? " arquivo encontrado" : " arquivos encontrados");
+    $("#gallery-pagination-label").textContent = "Exibindo " + visible + " arquivos nesta visualização";
+  }
+
+  $$("[data-gallery-filter] .filter-tab").forEach(button => {
+    button.addEventListener("click", () => {
+      $$("[data-gallery-filter] .filter-tab").forEach(tab => {
+        tab.classList.toggle("active", tab === button);
+      });
+      filterGallery();
+    });
+  });
+
+  $("#gallery-project").addEventListener("change", filterGallery);
+  $("#gallery-format").addEventListener("change", filterGallery);
+  $("#gallery-date").addEventListener("change", filterGallery);
+
+  $("#gallery-refresh").addEventListener("click", () => {
+    filterGallery();
+    showToast("Galeria atualizada.");
+  });
+
+  $("#gallery-sort").addEventListener("click", () => {
+    sortNewestFirst = !sortNewestFirst;
+    const grid = $("#gallery-grid");
+    const cards = $$(".gallery-card", grid);
+    cards.reverse().forEach(card => grid.appendChild(card));
+    $("#gallery-sort").innerHTML = sortNewestFirst
+      ? '<svg class="icon icon-sm"><use href="#i-filter"/></svg> Mais recentes <svg class="icon icon-sm"><use href="#i-chevron-down"/></svg>'
+      : '<svg class="icon icon-sm"><use href="#i-filter"/></svg> Mais antigos <svg class="icon icon-sm"><use href="#i-chevron-down"/></svg>';
+    showToast(sortNewestFirst ? "Mais recentes primeiro." : "Mais antigos primeiro.");
+  });
+
+  $("#gallery-load-more").addEventListener("click", () => {
+    if (!galleryExpanded) {
+      galleryExpanded = true;
+
+      const grid = $("#gallery-grid");
+      const templates = $$(".gallery-card", grid).slice(0, 4);
+
+      templates.forEach((template, index) => {
+        const clone = template.cloneNode(true);
+        clone.dataset.extra = "true";
+        clone.querySelector(".gallery-card-title").textContent =
+          ["cena05_v10.png", "cena06_v10.png", "jonas_parte03.mp4", "narração_cena05.mp3"][index];
+        grid.appendChild(clone);
+      });
+
+      $("#gallery-load-more").textContent = "Mostrar menos";
+      filterGallery();
+      showToast("Mais itens adicionados à visualização.");
+    } else {
+      $$('[data-extra="true"]', $("#gallery-grid")).forEach(card => card.remove());
+      galleryExpanded = false;
+      $("#gallery-load-more").textContent = "Carregar mais";
+      filterGallery();
+    }
+  });
+
+  /* Visualizador */
+  function openModal(filename, wide = false) {
+    $("#modal-title").textContent = filename;
+    $("#modal-art").classList.toggle("wide", wide);
+    $("#modal").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    sceneIndex = 4;
+    $("#modal-close").focus();
+  }
+
+  function closeModal() {
+    $("#modal").classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  function changeScene(index) {
+    sceneIndex = Math.max(1, Math.min(10, index));
+    $("#modal-title").textContent = "cena" + String(sceneIndex).padStart(2, "0") + "_v10.png";
+
+    $$(".modal-thumb").forEach((button, i) => {
+      button.classList.toggle("active", i + 1 === sceneIndex);
+    });
+
+    const art = $("#modal-art");
+    art.style.background = [
+      "linear-gradient(155deg,#F8D79C,#C18B55 32%,#654135 65%,#211727)",
+      "linear-gradient(155deg,#E9C9A3,#AD795B 38%,#564052 70%,#17111F)",
+      "linear-gradient(155deg,#B6D8F2,#6A9BC6 45%,#423248 78%,#15111F)",
+      "linear-gradient(155deg,#F2D1A2,#C18B5D 35%,#61414B 67%,#15111F)",
+      "linear-gradient(155deg,#F9B95B,#7A4938 34%,#352238 63%,#10101B)"
+    ][(sceneIndex - 1) % 5];
+  }
+
+  $("#modal-close").addEventListener("click", closeModal);
+
+  $("#modal").addEventListener("click", event => {
+    if (event.target === $("#modal")) closeModal();
+  });
+
+  $$("[data-modal-scene]").forEach(button => {
+    button.addEventListener("click", () => {
+      changeScene(Number(button.dataset.modalScene));
+    });
+  });
+
+  document.addEventListener("click", event => {
+    const preview = event.target.closest("[data-preview]");
+    if (preview) {
+      openModal(preview.dataset.preview, /\.(mp4|webm)$/i.test(preview.dataset.preview));
+      return;
+    }
+
+    const compare = event.target.closest("[data-compare]");
+    if (compare) {
+      openModal("Comparação · " + compare.dataset.compare);
+      showToast("Modo de comparação ilustrativo.");
+      return;
+    }
+
+    const download = event.target.closest("[data-download]");
+    if (download) {
+      showToast("Arquivo de demonstração: " + download.dataset.download);
+    }
+  });
+
+  /* Cenas ao vivo */
+  $$("[data-open-scene]").forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.openScene);
+      openModal("Cena " + String(index).padStart(2, "0") + " · Jonas, parte 3");
+      changeScene(index);
+    });
+  });
+
+  $("#project-select").addEventListener("click", () => {
+    showToast("Projeto atual: Jonas · parte 3.");
+  });
+
+  /* Agentes */
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-agent]");
+    if (button) {
+      navigate("ao-vivo");
+      showToast("Acompanhando agente @" + button.dataset.agent + ".");
+    }
+  });
+
+  /* Logs */
+  $$("[data-log]").forEach(button => {
+    button.addEventListener("click", () => {
+      openModal("Log · build_p.py");
+      $("#modal-art").classList.add("wide");
+      $("#modal-art").innerHTML = `
+        <div style="height:100%;padding:16px;background:#0D0B15;color:#FDA4AF;font:11px/1.9 var(--font-mono);overflow:auto;overflow-wrap:anywhere">
+          [09:37:10] Iniciando renderização<br>
+          [09:37:11] Carregando cenas do projeto<br>
+          [09:37:12] ERRO: build_p.py saiu com código 1<br>
+          [09:37:12] Projeto: Jonas · parte 3<br>
+          [09:37:12] Etapa: renderização de vídeo<br>
+          [09:37:12] Estado: aguardando análise
+        </div>`;
+    });
+  });
+
+  /* Integrações e configurações */
+  $("#integration-refresh").addEventListener("click", () => {
+    showToast("Status das integrações atualizado.");
+  });
+
+  $("#settings-save").addEventListener("click", () => {
+    showToast("Preferências de demonstração salvas nesta sessão.");
+  });
+
+  $("#new-project").addEventListener("click", () => {
+    showToast("Criação de projeto disponível na integração com seus dados.");
+  });
+
+  /* Atualização do horário visual */
+  function updateClock() {
+    const now = new Date();
+    const time = new Intl.DateTimeFormat("pt-BR", {
+      timeZone: "America/Sao_Paulo",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    }).format(now);
+
+    $("#reading-time").textContent = time;
+  }
+
+  /* Início */
+  updateClock();
+  navigate("ao-vivo");
+  filterGallery();
+})();
+</script>
+</body>
+</html>

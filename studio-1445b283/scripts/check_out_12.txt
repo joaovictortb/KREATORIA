@@ -1,0 +1,25 @@
+== parte 1
+{"parte": 1, "cena": 1, "ratio": 0.857, "roteiro": "Deus mandou o profeta Jonas para N�nive. E Jonas fugiu.", "lido": "Deus mandou o profeta Jonas para a Nineve e Jonas fugiu."}
+{"parte": 1, "cena": 2, "ratio": 0.938, "roteiro": "Deus disse para ele ir a N�nive, aquela grande cidade, e anunciar a mensagem contra ela.", "lido": "Deus disse para ele ir a Nineve, aquela grande cidade, e anunciar a mensagem contra ela."}
+{"parte": 1, "cena": 3, "ratio": 0.833, "roteiro": "N�nive era uma grande cidade da Ass�ria, um povo estrangeiro para Jonas.", "lido": "Neneve era uma grande cidade da As�ria, um povo estrangeiro para Jonas."}
+{"parte": 1, "cena": 4, "ratio": 0.815, "roteiro": "Mas Jonas n�o quis ir. Ele se levantou para fugir da presen�a do SENHOR.", "lido": "Mais jonas n�o quisir. Ele se levantou para fugir da presen�a do Senhor."}
+{"parte": 1, "cena": 5, "ratio": 0.8, "roteiro": "Em Jope, ele achou um navio que ia para T�rsis.", "lido": "Em Jop, ele achou um navio que ia para Tarsis."}
+{"parte": 1, "cena": 6, "ratio": 1.0, "roteiro": "Pagou a passagem e embarcou, para fugir de Deus.", "lido": "pagou a passagem e embarcou para fugir de Deus."}
+{"parte": 1, "cena": 7, "ratio": 1.0, "roteiro": "Ele achava que podia se esconder de Deus, mas n�o podia.", "lido": "Ele achava que podia se esconder de Deus, mas n�o podia."}
+{"parte": 1, "cena": 8, "ratio": 1.0, "roteiro": "L� dentro, ele se deitou e dormiu tranquilo, como se nada estivesse errado.", "lido": "L� dentro, ele se deitou e dormiu tranquilo, como se nada estivesse errado."}
+{"parte": 1, "cena": 9, "ratio": 0.9, "roteiro": "Mas Deus fez soprar um vento forte sobre o mar.", "lido": "mas Deus fez sobrar um vento forte sobre o mar."}
+{"parte": 1, "cena": 10, "ratio": 1.0, "roteiro": "A tempestade ficou t�o forte que o navio parecia que ia se partir.", "lido": "A tempestade ficou t�o forte que o navio parecia que ia se partir."}
+{"parte": 1, "cena": 11, "ratio": 1.0, "roteiro": "E o que aconteceu com Jonas no meio daquele mar? Veja na parte 2.", "lido": "e o que aconteceu com Jonas no meio daquele mar. Veja na parte 2."}
+== parte 2
+{"parte": 2, "cena": 1, "ratio": 1.0, "roteiro": "Enquanto Jonas dormia, a tempestade s� aumentava.", "lido": "Enquanto Jonas dormia, a tempestade s� aumentava."}
+{"parte": 2, "cena": 2, "ratio": 1.0, "roteiro": "Os marinheiros, com medo, clamavam cada um ao seu deus.", "lido": "Os marinheiros, com medo, clamavam cada um ao seu Deus."}
+{"parte": 2, "cena": 3, "ratio": 0.842, "roteiro": "O capit�o desceu at� o por�o e acordou Jonas.", "lido": "o capit�o desceu at� o por�o e acordou o jones."}
+{"parte": 2, "cena": 4, "ratio": 0.889, "roteiro": "Ele pediu que Jonas orasse ao seu Deus, para ver se Deus os salvava.", "lido": "Ele pediu que Jonas orasse ao seu Deus para ver se Deus usalvava."}
+{"parte": 2, "cena": 5, "ratio": 0.917, "roteiro": "Ent�o jogaram sortes para descobrir quem trazia aquela desgra�a sobre o navio.", "lido": "Ent�o, julgaram sortes para descobrir quem trazia aquela desgra�a sobre o navio."}
+{"parte": 2, "cena": 6, "ratio": 1.0, "roteiro": "A sorte caiu sobre Jonas.", "lido": "A sorte caiu sobre Jonas."}
+{"parte": 2, "cena": 7, "ratio": 0.941, "roteiro": "Jonas confessou que fugia da presen�a de Deus.", "lido": "Jonas confessou o que fugia da presen�a de Deus."}
+{"parte": 2, "cena": 8, "ratio": 1.0, "roteiro": "Ele disse: me joguem ao mar, e o mar vai se acalmar.", "lido": "Ele disse, me joguem ao mar, e o mar vai se acalmar."}
+{"parte": 2, "cena": 9, "ratio": 0.933, "roteiro": "Os homens tentaram remar para a terra, mas o mar ficava cada vez mais revolto.", "lido": "Os homens tentaram remar para a Terra, mas o mar ficava cada vez mais revoto."}
+{"parte": 2, "cena": 10, "ratio": 1.0, "roteiro": "Por fim, eles oraram a Deus, pedindo que n�o os culpasse pela morte de Jonas.", "lido": "Por fim, eles oraram a Deus, pedindo que n�o os culpasse pela morte de Jonas."}
+{"parte": 2, "cena": 11, "ratio": 0.929, "roteiro": "Ent�o, com coragem, eles lan�aram Jonas ao mar, e a f�ria das �guas parou.", "lido": "Ent�o, com coragem, eles lan�aram jonas ao mar e a furia das �guas parou."}
+{"parte": 2, "cena": 12, "ratio": 0.9, "roteiro": "Veja o que acontece com Jonas agora, na parte 3.", "lido": "Veja o que acontece com Jonas agora, na parte tr�s."}

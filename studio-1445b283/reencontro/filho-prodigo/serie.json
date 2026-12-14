@@ -1,0 +1,21 @@
+{
+ "slug": "filho-prodigo",
+ "titulo": "O Filho Pródigo",
+ "livro": "Lucas",
+ "abrev": "Lc",
+ "total": 2,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "juggernaut_xl_v9",
+ "candidatos": 3,
+ "formato": "jose",
+ "ritmo": {
+  "velocidade": 0.9,
+  "pausa_frase": 0.7,
+  "pausa_virgula": 0.25,
+  "gap": 1.3
+ },
+ "nitidez": true,
+ "voz_antes_11_12": "voz_G_charon.json"
+}

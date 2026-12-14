@@ -1,0 +1,100 @@
+{
+ "_nota": "Rute p2 (10/12). Mesmas roupas fixas: Noemi = idosa, cabelo grisalho, véu azul escuro; Rute = jovem, cabelo escuro, véu vermelho-terra. Boaz = homem maduro, barba escura com fios grisalhos, manto marrom com faixa dourada, pano branco na cabeça. anima só em caminhar, vento, gesto simples.",
+ "cenas": {
+  "1": {
+   "ip": 0,
+   "prompt": "vast golden barley fields at harvest near ancient stone town of Bethlehem on a hill, reapers with sickles in simple robes cutting barley, sheaves standing, soft morning light, ancient Israel",
+   "neg": "modern machines, tractor, modern clothes"
+  },
+  "2": {
+   "ip": 0,
+   "prompt": "young woman with dark hair in red-earth veil standing at the doorway of a humble stone house speaking to an older woman with grey hair in dark blue veil seated inside, morning light through door",
+   "neg": "men, modern clothes, furniture"
+  },
+  "3": {
+   "ip": 0,
+   "prompt": "young woman in red-earth veil bending down gathering leftover barley stalks in a golden field, behind reapers with sickles, holding a small bundle of grain, warm sunlight, ancient Israel",
+   "neg": "modern clothes, tractor, wheat combine",
+   "anima": "a young woman in a red veil bends and gathers barley stalks in a golden field, the barley sways in the wind, reapers working behind her, camera still, cinematic"
+  },
+  "4": {
+   "ip": 0,
+   "prompt": "mature Hebrew landowner with dark beard streaked with grey, brown robe with golden sash and white head cloth, walking through a golden barley field raising his hand in greeting, reapers bowing, morning light",
+   "neg": "crown, armor, modern clothes",
+   "anima": "a bearded man in a brown robe walks through a golden barley field raising his hand in greeting, reapers look up, barley swaying in the wind, camera still, cinematic"
+  },
+  "5": {
+   "ip": 0,
+   "prompt": "mature bearded landowner in brown robe with golden sash and white head cloth talking with his servant in a barley field, both looking toward a young woman in red-earth veil gathering grain in the distance",
+   "neg": "modern clothes, crown"
+  },
+  "6": {
+   "ip": 0,
+   "prompt": "mature bearded man in brown robe with golden sash and white head cloth speaking kindly to a young woman in red-earth veil holding barley in a golden field, gentle gesture, young women reapers nearby, warm light",
+   "neg": "kiss, romance, modern clothes"
+  },
+  "7": {
+   "ip": 0,
+   "prompt": "young woman in red-earth veil kneeling and bowing with her face to the ground before a mature bearded man in brown robe with golden sash in a barley field, humble gesture, golden afternoon light",
+   "neg": "modern clothes, crown, throne"
+  },
+  "8": {
+   "ip": 0,
+   "prompt": "close-up portrait of a mature Hebrew man with dark beard streaked with grey, white head cloth, kind gentle eyes, warm smile, golden afternoon light, barley field blurred behind",
+   "neg": "crown, young man, modern clothes"
+  },
+  "9": {
+   "ip": 0,
+   "prompt": "reapers sharing a simple meal in the shade of a tree at the edge of a barley field, bearded landowner in brown robe handing bread and roasted grain to a young woman in red-earth veil, clay bowls, warm light",
+   "neg": "modern food, table cloth, modern clothes"
+  },
+  "10": {
+   "ip": 0,
+   "prompt": "young woman in red-earth veil walking home along a dirt road at sunset carrying a large bundle of barley grain, small stone town of Bethlehem ahead, long shadows, golden light",
+   "neg": "men, modern clothes, car",
+   "anima": "a young woman in a red veil walks along a dirt road at sunset carrying a bundle of barley, her veil moving in the wind, long shadows, camera still, cinematic"
+  },
+  "11": {
+   "ip": 0,
+   "prompt": "older woman with grey hair in dark blue veil joyfully raising her hands in praise inside a humble stone house lit by an oil lamp at night, young woman in red-earth veil beside her with a basket of barley",
+   "neg": "men, modern furniture, candles"
+  }
+ },
+ "blocos": [
+  {
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "titulo": "As espigas que sobravam"
+  },
+  {
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "titulo": "O campo de Boaz"
+  },
+  {
+   "cenas": [
+    7,
+    8
+   ],
+   "titulo": "Por que eu, estrangeira?"
+  },
+  {
+   "cenas": [
+    9,
+    10,
+    11
+   ],
+   "titulo": "O resgatador"
+  }
+ ],
+ "final": [
+  "Boaz é o resgatador. O que Rute vai fazer agora?",
+  "Continua na Parte 3"
+ ]
+}

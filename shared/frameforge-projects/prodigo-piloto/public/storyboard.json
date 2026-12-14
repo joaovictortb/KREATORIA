@@ -1,0 +1,685 @@
+{
+ "meta": {
+  "title": "O Filho Pródigo",
+  "look": "parchment",
+  "fps": 24,
+  "quality": "standard",
+  "captions": {}
+ },
+ "cast": {
+  "pai": {
+   "preset": "elder",
+   "height": 1.8,
+   "color": "#8a6a45",
+   "extra": [
+    "beard"
+   ]
+  },
+  "filho": {
+   "preset": "worker",
+   "height": 1.75,
+   "color": "#a0452e"
+  },
+  "irmao": {
+   "preset": "worker",
+   "height": 1.78,
+   "color": "#3d5a6b"
+  }
+ },
+ "shots": [
+  {
+   "id": "espera",
+   "at": {
+    "line": 0
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "golden-hour",
+   "focus": "pai",
+   "cast": [
+    {
+     "ref": "pai",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "rot": -60,
+     "pose": "stand",
+     "mood": "sad",
+     "anim": {
+      "sway": 0.02
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      -3.5,
+      0,
+      -4
+     ],
+     "scale": 1.4
+    },
+    {
+     "type": "tree",
+     "pos": [
+      2.5,
+      0,
+      -3
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "count": 30
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "text": "O FILHO *PRÓDIGO*",
+     "y": 14,
+     "size": 64,
+     "from": 0.6,
+     "until": 5.5
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "pai.chest",
+    "dist": 9,
+    "distTo": 5.5,
+    "offset": [
+     1.5,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "id": "dois-filhos",
+   "at": {
+    "line": 1
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "focus": "pai",
+   "cast": [
+    {
+     "ref": "pai",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "pose": "talk",
+     "mood": "neutral"
+    },
+    {
+     "ref": "filho",
+     "pos": [
+      -1.6,
+      0,
+      0.6
+     ],
+     "rot": 25,
+     "pose": "stand"
+    },
+    {
+     "ref": "irmao",
+     "pos": [
+      1.6,
+      0,
+      0.6
+     ],
+     "rot": -25,
+     "pose": "stand"
+    }
+   ],
+   "props": [
+    {
+     "type": "column",
+     "pos": [
+      -3.5,
+      0,
+      -2
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      3.5,
+      0,
+      -2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "count": 25
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Lucas 15:11",
+     "sub": "Parábola do Filho Pródigo",
+     "from": 0.8,
+     "until": 6
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 8,
+    "distTo": 6
+   }
+  },
+  {
+   "id": "partida",
+   "at": {
+    "line": 2
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "focus": "filho",
+   "cast": [
+    {
+     "ref": "filho",
+     "pos": [
+      -3,
+      0,
+      0
+     ],
+     "rot": 90,
+     "pose": "walk",
+     "mood": "determined",
+     "anim": {
+      "keys": [
+       {
+        "t": 7,
+        "pos": [
+         3.5,
+         0,
+         -3
+        ],
+        "rot": 70,
+        "ease": "linear"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "moneyBag",
+     "pos": [
+      0,
+      0,
+      -3
+     ],
+     "from": 99
+    },
+    {
+     "type": "tree",
+     "pos": [
+      -3,
+      0,
+      -4
+     ]
+    },
+    {
+     "type": "rock",
+     "pos": [
+      3,
+      0,
+      -5
+     ]
+    }
+   ],
+   "camera": {
+    "rig": "pan",
+    "target": "filho.chest",
+    "dist": 8
+   }
+  },
+  {
+   "id": "ruina",
+   "at": {
+    "line": 3
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "noir",
+   "focus": "filho",
+   "cast": [
+    {
+     "ref": "filho",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "pose": "slump",
+     "mood": "sad"
+    }
+   ],
+   "props": [
+    {
+     "type": "coin",
+     "pos": [
+      1.2,
+      1.8,
+      0
+     ],
+     "anim": {
+      "keys": [
+       {
+        "t": 3,
+        "pos": [
+         1.2,
+         0,
+         0.5
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "coin",
+     "pos": [
+      -1,
+      2.4,
+      0
+     ],
+     "anim": {
+      "keys": [
+       {
+        "t": 4,
+        "pos": [
+         -1,
+         0,
+         0.6
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "rock",
+     "pos": [
+      2.5,
+      0,
+      -2
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fog",
+     "n": 10
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "filho.chest",
+    "dist": 7,
+    "distTo": 4
+   }
+  },
+  {
+   "id": "decisao",
+   "at": {
+    "line": 4
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "warm-night",
+   "focus": "filho",
+   "cast": [
+    {
+     "ref": "filho",
+     "pos": [
+      0,
+      0,
+      0
+     ],
+     "pose": "think",
+     "mood": "think",
+     "anim": {
+      "keys": [
+       {
+        "t": 1.5,
+        "pose": "stand",
+        "mood": "determined"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "star",
+     "pos": [
+      -2,
+      3.5,
+      -4
+     ],
+     "scale": 0.5
+    },
+    {
+     "type": "house",
+     "pos": [
+      4,
+      0,
+      -9
+     ]
+    }
+   ],
+   "camera": {
+    "rig": "crane",
+    "target": "filho.chest",
+    "dist": 6
+   }
+  },
+  {
+   "id": "abraco",
+   "at": {
+    "line": 5
+   },
+   "env": {
+    "type": "landscape"
+   },
+   "look": "golden-hour",
+   "focus": "pai",
+   "cast": [
+    {
+     "ref": "pai",
+     "pos": [
+      -6,
+      0,
+      0
+     ],
+     "rot": 90,
+     "pose": "run",
+     "mood": "happy",
+     "anim": {
+      "keys": [
+       {
+        "t": 4,
+        "pos": [
+         -0.4,
+         0,
+         0
+        ],
+        "ease": "inout"
+       }
+      ]
+     }
+    },
+    {
+     "ref": "filho",
+     "pos": [
+      1.2,
+      0,
+      0
+     ],
+     "rot": -90,
+     "pose": "stand",
+     "mood": "worried",
+     "anim": {
+      "keys": [
+       {
+        "t": 4.5,
+        "mood": "happy",
+        "pose": "cheer"
+       }
+      ]
+     }
+    }
+   ],
+   "props": [
+    {
+     "type": "house",
+     "pos": [
+      -6,
+      0,
+      -6
+     ],
+     "scale": 1.4
+    }
+   ],
+   "fx": [
+    {
+     "type": "godrays"
+    },
+    {
+     "type": "sparkles",
+     "count": 30,
+     "from": 4
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": [
+     -1,
+     1.2,
+     0
+    ],
+    "dist": 9
+   }
+  },
+  {
+   "id": "festa",
+   "at": {
+    "line": 6
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "golden-hour",
+   "focus": "filho",
+   "cast": [
+    {
+     "ref": "pai",
+     "pos": [
+      -1.2,
+      0,
+      0
+     ],
+     "rot": 20,
+     "pose": "talk",
+     "mood": "happy",
+     "anim": {
+      "bob": 0.02
+     }
+    },
+    {
+     "ref": "filho",
+     "pos": [
+      1.1,
+      0,
+      0
+     ],
+     "rot": -25,
+     "pose": "stand",
+     "mood": "happy",
+     "extra": [
+      "cape"
+     ],
+     "extraColor": "#c9a24a"
+    }
+   ],
+   "props": [
+    {
+     "type": "gem",
+     "pos": [
+      0,
+      2.3,
+      0
+     ],
+     "scale": 0.5,
+     "anim": {
+      "float": 0.1,
+      "spin": [
+       0,
+       1,
+       0
+      ]
+     }
+    },
+    {
+     "type": "column",
+     "pos": [
+      -3.5,
+      0,
+      -2
+     ]
+    },
+    {
+     "type": "column",
+     "pos": [
+      3.5,
+      0,
+      -2
+     ]
+    },
+    {
+     "type": "lamp",
+     "kind": "floor",
+     "pos": [
+      3,
+      0,
+      -1
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "sparkles",
+     "count": 40
+    },
+    {
+     "type": "embers",
+     "count": 20
+    }
+   ],
+   "ui": [
+    {
+     "type": "lowerthird",
+     "text": "Lucas 15:24",
+     "sub": "Este meu filho estava perdido, e foi achado",
+     "from": 1.2,
+     "until": 10
+    }
+   ],
+   "camera": {
+    "rig": "orbit",
+    "target": [
+     0,
+     1.3,
+     0
+    ],
+    "radius": 6.5,
+    "from": -15,
+    "angle": 15,
+    "height": 0.6
+   }
+  },
+  {
+   "id": "pergunta",
+   "at": {
+    "line": 7
+   },
+   "env": {
+    "type": "ancient"
+   },
+   "look": "parchment",
+   "focus": "pai",
+   "cast": [
+    {
+     "ref": "filho",
+     "pos": [
+      -1.8,
+      0,
+      0
+     ],
+     "pose": "stand",
+     "mood": "think"
+    },
+    {
+     "ref": "pai",
+     "pos": [
+      0,
+      0,
+      -0.3
+     ],
+     "pose": "stand",
+     "mood": "happy"
+    },
+    {
+     "ref": "irmao",
+     "pos": [
+      1.8,
+      0,
+      0
+     ],
+     "pose": "arms-crossed",
+     "mood": "worried"
+    }
+   ],
+   "props": [
+    {
+     "type": "heart",
+     "pos": [
+      0,
+      2.6,
+      -0.3
+     ],
+     "scale": 0.5,
+     "color": "#b5392b",
+     "anim": {
+      "pulse": 0.08
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust",
+     "count": 25
+    }
+   ],
+   "ui": [
+    {
+     "type": "callout",
+     "text": "Com quem você se parece hoje?",
+     "y": 14,
+     "from": 3
+    }
+   ],
+   "camera": {
+    "rig": "pull",
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 5,
+    "distTo": 8
+   }
+  }
+ ]
+}

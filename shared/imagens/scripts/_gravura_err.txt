@@ -1,0 +1,2 @@
+C:\Users\João\agentes\os-xilas\shared\imagens\scripts\gerar_semana1_gravura.py:101: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  return Image.fromarray(out.astype(np.uint8), 'RGB')

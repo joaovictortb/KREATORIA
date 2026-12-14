@@ -1,0 +1,41 @@
+===== top
+LANG=userprofile
+-----LINES-----
+Usage
+All dates and times are GMT-3, and data may be delayed up to 5 minutes.@
+Topped-up balance @ Balance alert disabled Settings
+$7.69
+USD
+Top up
+Total cost
+USD
+
+===== metrics
+LANG=userprofile
+-----LINES-----
+Time
+Cost
+Last 30 days v
+API Key
+Ali
+API requests
+1,258
+requests
+Export
+Tokens
+$2.30
+USD
+
+===== chart
+LANG=userprofile
+-----LINES-----
+Cost(USD) $2.30
+2.8
+1.4
+11/4
+Usage Typ
+11/14
+11/23
+API Key
+12/3
+

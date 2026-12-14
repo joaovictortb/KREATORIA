@@ -1,0 +1,48 @@
+8
+@hf-progress {"code":"encode","done":908,"total":1068,"pct":88}
+  ██████████████████████░░░  88%  Encoding frame 916/1068
+@hf-progress {"code":"encode","done":916,"total":1068,"pct":88}
+  ██████████████████████░░░  88%  Encoding frame 927/1068
+@hf-progress {"code":"encode","done":927,"total":1068,"pct":88}
+  ██████████████████████░░░  88%  Encoding frame 938/1068
+@hf-progress {"code":"encode","done":938,"total":1068,"pct":88}
+  ██████████████████████░░░  88%  Encoding frame 949/1068
+@hf-progress {"code":"encode","done":949,"total":1068,"pct":88}
+  ██████████████████████░░░  88%  Encoding frame 958/1068
+@hf-progress {"code":"encode","done":958,"total":1068,"pct":88}
+  ██████████████████████░░░  89%  Encoding frame 964/1068
+@hf-progress {"code":"encode","done":964,"total":1068,"pct":89}
+  ██████████████████████░░░  89%  Encoding frame 976/1068
+@hf-progress {"code":"encode","done":976,"total":1068,"pct":89}
+  ██████████████████████░░░  89%  Encoding frame 990/1068
+@hf-progress {"code":"encode","done":990,"total":1068,"pct":89}
+  ██████████████████████░░░  89%  Encoding frame 1004/1068
+@hf-progress {"code":"encode","done":1004,"total":1068,"pct":89}
+  ██████████████████████░░░  89%  Encoding frame 1018/1068
+@hf-progress {"code":"encode","done":1018,"total":1068,"pct":89}
+  ██████████████████████░░░  89%  Encoding frame 1031/1068
+@hf-progress {"code":"encode","done":1031,"total":1068,"pct":89}
+  ██████████████████████░░░  90%  Encoding frame 1045/1068
+@hf-progress {"code":"encode","done":1045,"total":1068,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1059/1068
+@hf-progress {"code":"encode","done":1059,"total":1068,"pct":90}
+  ██████████████████████░░░  90%  Encoding frame 1068/1068
+@hf-progress {"code":"encode","done":1068,"total":1068,"pct":90}
+  ██████████████████████░░░  90%  Assembling final video
+@hf-progress {"code":"assemble","done":0,"total":35.585,"pct":90}
+  ████████████████████████░  99%  Assembling final video
+@hf-progress {"code":"assemble","done":35.585,"total":35.585,"pct":99}
+  █████████████████████████  100%  Render complete
+
+◇  C:\Users\João\agentes\os-xilas\shared\video\reel-rute-v3g\renders\reel-rute-v3g_2026-12-03_17-38-36.mp4
+   73.5 MB · 35.6s video · rendered in 1m 25.7s
+   screenshot capture · hardware gpu · compile 0.6s · extract 0.1s · audio 3.4s · probe 0.1s · setup 10.3s · capture 1m 0.1s · encode 9.1s · assemble 0.6s
+@hf-result {"version":1,"operation":"render","reference_background":{"kind":"solid","rgb":[13,9,6]}}
+
+--ERR--
+chunkedEncode":false,"workerCount":3,"forceScreenshot":false,"totalFrames":1068,"framesCompleted":1068,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render] Encoded frames while capturing {"renderJobId":"9e9f9faf-b9c1-4346-9d7a-cf21ec229cf4","framesFed":756,"totalFrames":1068}
+[INFO] [Render:trace] {"renderJobId":"9e9f9faf-b9c1-4346-9d7a-cf21ec229cf4","phase":"encode","status":"end","elapsedMs":80187,"durationMs":9148,"stagePhase":"capturing","hasAudio":true,"isPngSequence":false,"isGif":false,"chunkedEncode":false,"workerCount":3,"forceScreenshot":false,"totalFrames":1068,"framesCompleted":1068,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"9e9f9faf-b9c1-4346-9d7a-cf21ec229cf4","phase":"assemble","status":"start","elapsedMs":80189,"stagePhase":"capturing","hasAudio":true,"workerCount":3,"forceScreenshot":false,"totalFrames":1068,"framesCompleted":1068,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"9e9f9faf-b9c1-4346-9d7a-cf21ec229cf4","phase":"assemble","status":"end","elapsedMs":80792,"durationMs":603,"stagePhase":"capturing","hasAudio":true,"workerCount":3,"forceScreenshot":false,"totalFrames":1068,"framesCompleted":1068,"captureMode":"screenshot","captureOperation":"encode"}
+[INFO] [Render:trace] {"renderJobId":"9e9f9faf-b9c1-4346-9d7a-cf21ec229cf4","phase":"pipeline","status":"checkpoint","elapsedMs":84512,"message":"artifact validated","totalElapsedMs":80841}

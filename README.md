@@ -1,24 +1,24 @@
-# Estúdio Reencontro
+﻿# KREATORIA
 
-Painel de produção de vídeos do Reencontro em Família. Ver `CLAUDE.md` e `docs/`.
+Monorepo do pipeline Reencontro em Família.
 
-## Requisitos
-- Python 3.14 (ou 3.12+) e Node 22+.
-- NVIDIA com `nvidia-smi` no PATH (opcional; sem ele a GPU aparece como "Não medido").
+## Pastas
+- `estudio-reencontro/` — painel (backend FastAPI + frontend Vite). Comece aqui.
+- `studio-1445b283/` — estúdio / pipeline de produção (scripts).
+- `shared/` — libs e utilitários compartilhados (sem pesos/vendor).
+- `maestro-7b25decf/` — orquestração, docs e scripts de postagem.
 
-## Backend
+Mídia (mp4, wav, png, modelos) **não** vai pro Git — gera local.
+
+## Rodar o painel
 ```bash
-cd backend
+cd estudio-reencontro/backend
 python -m pip install -r requirements.txt
-PYTHONPATH=. python -m pytest -q          # testes
-PYTHONPATH=. python -m uvicorn app.main:app --host 127.0.0.1 --port 8769
-```
-Dados em `dados/estudio.json` (ou `ESTUDIO_DADOS=<caminho>`).
+set PYTHONPATH=.
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8769
 
-## Frontend
-```bash
-cd frontend
+cd ../frontend
 npm install
-npm run build        # gera dist/, que o backend serve em http://127.0.0.1:8769
-npm run dev          # desenvolvimento em http://127.0.0.1:5173 (proxy para 8769)
+npm run build
 ```
+Abrir http://127.0.0.1:8769

@@ -1,0 +1,141 @@
+{
+ "_nota": "Piloto novela: falas de personagem com voz própria (literal ARC, conferido em bibliaonline 10/12).",
+ "gancho": "E se o amor fosse mais forte que a PERDA?",
+ "blocos": [
+  {
+   "cenas": [
+    12
+   ],
+   "titulo": ""
+  },
+  {
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "titulo": ""
+  },
+  {
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "titulo": ""
+  },
+  {
+   "cenas": [
+    7
+   ],
+   "voz": "voz_elenco_mulher_madura.json",
+   "quem": "Noemi"
+  },
+  {
+   "cenas": [
+    8,
+    9
+   ],
+   "titulo": ""
+  },
+  {
+   "cenas": [
+    10
+   ],
+   "voz": "voz_elenco_mulher_jovem.json",
+   "quem": "Rute"
+  },
+  {
+   "cenas": [
+    11
+   ],
+   "voz": "voz_elenco_mulher_madura.json",
+   "quem": "Noemi"
+  },
+  {
+   "cenas": [
+    13
+   ],
+   "titulo": ""
+  }
+ ],
+ "final": [
+  "O amor fiel abre caminhos que a dor fechou.",
+  "Continua na Parte 2"
+ ],
+ "cenas": {
+  "1": {
+   "ip": 0,
+   "prompt": "ancient Bethlehem stone village on a hill during famine, cracked dry wheat fields, withered crops, dust in the air, thin hungry family of shepherds sitting by a dry well, harsh sun",
+   "neg": "green grass, rain, modern buildings"
+  },
+  "2": {
+   "ip": 0,
+   "prompt": "ancient Hebrew family of four walking on a desert road, bearded father leading a donkey with bundles, mother in dark blue veil, two teenage sons, seen from behind, hills of Moab far away, warm afternoon light",
+   "neg": "car, modern clothes, camel",
+   "anima": "a family walks slowly along a desert road away from the camera, leading a donkey, robes and veils moving in the wind, dust drifting, camera still, cinematic"
+  },
+  "3": {
+   "ip": 0,
+   "prompt": "grieving middle-aged Hebrew woman in dark blue veil kneeling and weeping beside a simple grave of piled stones, two young sons standing behind her with heads bowed, cloudy desert hills, ancient times",
+   "neg": "cross, tombstone with text, modern cemetery, flowers"
+  },
+  "4": {
+   "ip": 0,
+   "prompt": "simple ancient wedding feast in a Moabite village courtyard, two young brides, one in red-earth veil and one in olive green veil, smiling beside two young Hebrew men, oil lamps, musicians with tambourines, evening",
+   "neg": "white wedding dress, church, modern clothes"
+  },
+  "5": {
+   "ip": 0,
+   "prompt": "three grieving widows sitting together on the floor of a stone house at night, older woman in dark blue veil and two young women in red-earth and olive green veils, faces in sorrow, single oil lamp light",
+   "neg": "smile, modern furniture, candles"
+  },
+  "6": {
+   "ip": 0,
+   "prompt": "older Hebrew woman with grey hair in dark blue veil standing at the wooden door of a stone house, two young daughters-in-law standing behind her, looking hopefully at a long road toward distant hills at sunrise, ancient times",
+   "neg": "modern clothes, car, young woman"
+  },
+  "7": {
+   "ip": 0,
+   "prompt": "three women on a dusty ancient road, older woman in dark blue veil turned back speaking tenderly to two young women in red-earth and olive green veils, hand raised, desert hills, morning light",
+   "neg": "men, modern clothes, car"
+  },
+  "8": {
+   "ip": 0,
+   "prompt": "young woman in olive green veil walking alone away down a dusty road, seen from behind, looking back over her shoulder with tears, two women standing far behind her, desert hills, soft morning light",
+   "neg": "men, modern clothes, car",
+   "anima": "a young woman in a green veil slowly walks away down a dusty road, her veil and robe moving in the wind, dust drifting, camera still, cinematic"
+  },
+  "9": {
+   "ip": 0,
+   "prompt": "young woman in red-earth veil tightly embracing an older woman with grey hair in dark blue veil on a desert road, both weeping, hands hidden inside the veils, emotional close shot, warm morning light, ancient times",
+   "neg": "men, modern clothes, smile"
+  },
+  "10": {
+   "ip": 0,
+   "prompt": "close-up portrait of a young Moabite woman with dark hair and red-earth veil, tears on her cheeks, determined loving gaze, wind in her veil, golden sunset light, desert behind her",
+   "neg": "smile, makeup, jewelry, modern clothes",
+   "anima": "close-up of a young woman with tears in her eyes, her red veil gently moving in the wind, she blinks slowly, warm sunset light, camera slowly pushes in, cinematic",
+   "som": "vento"
+  },
+  "11": {
+   "ip": 0,
+   "prompt": "two women walking side by side on a long road at sunset, seen from behind, arms linked, hands hidden inside the veils, older woman in dark blue veil and young woman in red-earth veil, small stone town of Bethlehem on a distant hill",
+   "neg": "men, modern clothes, car",
+   "anima": "two women walk slowly side by side along a road toward a distant town at sunset, veils moving in the wind, long shadows, camera still, cinematic"
+  },
+  "12": {
+   "ip": 0,
+   "prompt": "close-up portrait of a young Moabite woman with dark hair and red-earth veil, tears on her cheeks, determined loving gaze, wind in her veil, golden sunset light, desert behind her",
+   "neg": "smile, makeup, jewelry, modern clothes",
+   "anima": "close-up of a young woman with tears in her eyes, her red veil gently moving in the wind, she blinks slowly, warm sunset light, camera slowly pushes in, cinematic",
+   "som": "vento"
+  },
+  "13": {
+   "ip": 0,
+   "prompt": "two women walking together hand in hand on a long road at sunset, seen from behind, older woman in dark blue veil and young woman in red-earth veil, small stone town of Bethlehem on a distant hill",
+   "neg": "men, modern clothes, car",
+   "anima": "two women walk slowly together hand in hand along a road toward a distant town at sunset, veils moving in the wind, long shadows, camera still, cinematic"
+  }
+ }
+}

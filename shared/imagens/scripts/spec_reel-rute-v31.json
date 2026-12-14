@@ -1,0 +1,64 @@
+{
+  "slug": "reel-rute-v31",
+  "ref": "Rute 1:16 · ARC",
+  "audio_source": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-rute-v2\\media\\narracao.m4a",
+  "blocks": [
+    {
+      "narr": "Ela podia ter voltado pra casa. Escolheu ficar.",
+      "kick": "História bíblica · Rute 1",
+      "big": [
+        "Podia ter voltado.",
+        "Escolheu ficar."
+      ],
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\dore\\naomi_noras.jpg",
+      "credit": "Gustave Doré · Noemi e as noras · domínio público"
+    },
+    {
+      "narr": "Noemi voltava pra sua terra, sem marido e sem os filhos. A nora, Rute, não aceitou se despedir.",
+      "kick": "A escolha de Rute",
+      "big": [
+        "Rute não aceitou",
+        "se despedir."
+      ],
+      "small": "Viúva, sem marido e sem os dois filhos.",
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\comuns\\PhilipHermogenesCalderon-RuthandNaomi-B2010.27.8-YaleCenterforBritishArt.jpg",
+      "img_title": "File:Tissot Drawing 240 The Women at the well Ruth 1 20 for Brunoff 228 Les femmes à la fontaine.jpg",
+      "credit": "Philip Hermogenes Calderon · Rute e Noemi · CC0"
+    },
+    {
+      "narr": "Aonde quer que tu fores, irei eu, e onde quer que pousares, ali pousarei eu; o teu povo é o meu povo, o teu Deus é o meu Deus.",
+      "kick": "Rute 1:16 · ARC",
+      "quote": true,
+      "big": [
+        "Aonde quer que tu fores,",
+        "irei eu, e onde quer que",
+        "pousares, ali pousarei eu;"
+      ],
+      "small": "o teu povo é o meu povo, o teu Deus é o meu Deus.",
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\comuns\\ruth_naomi.jpg",
+      "credit": "Jan Victors · Rute e Noemi (1653) · domínio público",
+      "hide_topbar": true
+    },
+    {
+      "narr": "Rute não ficou pelo que tinha. Ficou por amor. E Deus honrou essa fidelidade.",
+      "kick": "O que Rute deixou",
+      "big": [
+        "Ficou por amor."
+      ],
+      "small": "E Deus honrou essa fidelidade.",
+      "img": "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\dore\\respigadeiras.jpg",
+      "credit": "Gustave Doré · Rute nas respigadeiras · domínio público"
+    },
+    {
+      "kind": "outro",
+      "narr": "Marque alguém que é família pra você. De sangue ou de coração."
+    }
+  ],
+  "chunks": [
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\ter_b0_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\ter_b1_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\ter_b2_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\ter_b3_Charon_grave.mp3",
+    "C:\\Users\\João\\agentes\\os-xilas\\shared\\imagens\\_voz_gemini\\grave\\ter_b4_Charon_grave.mp3"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+ "_nota": "Refação v11 da parte 3: fundo escuro + rosto forte virava foto de estúdio. Ambiente descrito primeiro, ip baixo.",
+ "cenas": {
+  "2": {"ip": 0.12, "prompt": "huge dark ribbed flesh cavern inside a whale belly, curved red ribs arching overhead, water puddles, tiny figure of Jonah huddled hugging knees, wide shot", "neg": "fish head, fish tail, plain background"},
+  "3": {"ip": 0.12, "prompt": "inside a whale belly, glistening ribbed flesh walls, Jonah kneeling in shallow water praying with clasped hands, faint light from above, full body, wide shot", "neg": "fish head, fish tail, plain background"},
+  "4": {"ip": 0.3, "prompt": "close-up of Jonah praying with eyes closed, tears, wet hair, dark glistening ribbed flesh walls of a whale belly behind him, green glow", "neg": "fish head, fish tail, plain background"},
+  "5": {"ip": 0.12, "prompt": "inside a whale belly, Jonah standing knee deep in dark water crying out with both arms raised, ribbed flesh walls, dramatic shadows, full body, wide shot", "neg": "fish head, fish tail, plain background"},
+  "6": {"ip": 0.12, "prompt": "Jonah sitting on a rock inside a dark whale belly cavern, looking up at a thin beam of light falling from above, ribbed flesh walls, full body, wide shot", "neg": "fish head, fish tail, plain background"},
+  "7": {"ip": 0.12, "prompt": "Jonah standing with arms open wide inside a whale belly, warm golden light breaking through the dark ribbed flesh cavern, hopeful, full body, wide shot", "neg": "fish head, fish tail, plain background"}
+ }
+}

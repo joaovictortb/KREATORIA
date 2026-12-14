@@ -1,0 +1,9 @@
+{
+ "_nota": "Narrador do painel: Irmã Lúcia. Voz sintética desenhada por descrição, sem pessoa real.",
+ "engine": "voxcpm2",
+ "seed": 19,
+ "speed": 0.92,
+ "instruct": "Brazilian woman about 35 years old, clear warm gentle voice, hopeful and encouraging, smooth natural pace, sincere emotion, like a kind teacher sharing a Bible story with families",
+ "ref_audio": "narradores/irma-lucia_ref.wav",
+ "ref_text_arquivo": "narradores/irma-lucia_ref.txt"
+}

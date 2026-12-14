@@ -1,0 +1,58 @@
+ e Esaú (NOVO) | Reel ~37s (reserva: carrossel C3) | Gênesis 33:4 | 19h00 | @designer (mp4 novo ou 6 PNG) |
+| Sex 11/12 | R1 · Efésios 4:32 v6 | Reel (já agendado) | Efésios 4:32 | 19h30 | Pronto e agendado. Ninguém mexe |
+
+**Regra de qualidade (pedido do Maestro):** se um mp4 não estiver aprovado até as 17h do dia, ele não sai. No lugar entra um story com o cartão do versículo do dia (fundo da marca + texto ARC + referência), e o Reel vai para a vaga de qua 09/12 às 19h. Atenção: **o Filho pródigo (04/12) é o de prazo mais apertado, amanhã às 17h**.
+
+## Final padrão de todos os Reels (cartão final, 4-5 s)
+Cartão aprovado (emblema 620 px centralizado, fundo escuro), com narração **até o fim**:
+- **Linha 1 (grande):** o CTA de envio do dia
+- **Linha 2 (média):** "Comente amém 🙏"
+- **Linha 3 (pequena):** @reencontroemfamilia · referência (livro cap:vers · ARC)
+- **Narração:** lê a linha 1 + "E comenta amém."
+- Em todo o vídeo: barra fixa com a referência e o @, e legenda contínua, como no Reel de Rute.
+
+---
+
+## R2 · Sex 04/12 · Reel ~40s · História bíblica · Filho pródigo
+**Passagem:** Lucas 15:20 (ARC): "E, levantando-se, foi para seu pai; e, quando ainda estava longe, viu-o seu pai, e se moveu de íntima compaixão, e, correndo, lançou-se-lhe ao pescoço, e o beijou." Contexto: Lucas 15:11-32 (parábola contada por Jesus).
+**Ganchos:** A (principal) "Ele voltou sem nada. E o pai correu." · B "Ele ensaiou o pedido de perdão. O pai nem deixou terminar." · C "Gastou tudo e voltou pra casa. Olha o que o pai fez."
+
+| Cena | Tempo | Fala | Texto na tela | Visual |
+|---|---|---|---|---|
+| 1 | 0-2s | "Ele voltou sem nada. E o pai correu." | **Voltou sem nada. O pai correu.** | Rembrandt, "O Retorno do Filho Pródigo" (recorte fechado do abraço), push rápido |
+| 2 | 2-5s | "Jesus contou essa história em Lucas 15." | História bíblica · Lucas 15 | Tissot, "A Partida do Filho Pródigo" |
+| 3 | 5-11s | "O filho pegou a herança, foi embora e gastou tudo. Passou fome." | Gastou tudo. Passou fome. | Gravura de domínio público do filho entre os porcos (Lc 15:16) |
+| 4 | 11-15s | "Caiu em si e decidiu voltar. No caminho, ensaiou o pedido de perdão." | Decidiu voltar. | Estrada, figura ao longe |
+| 5 | 15-28s | Versículo inteiro (texto acima) | 2 blocos: "…quando ainda estava longe, viu-o seu pai," / "…e, correndo, lançou-se-lhe ao pescoço, e o beijou." + Lucas 15:20 · ARC | Tissot, "O Retorno do Filho Pródigo" → Guercino, "O Retorno do Filho Pródigo" |
+| 6 | 28-35s | "O pai não esperou ele chegar. Viu de longe. E correu." | Viu de longe. E correu. | Rembrandt, abraço aberto |
+| 7 | 35-40s | "Manda pra quem precisa saber que ainda dá pra voltar. E comenta amém." | Cartão final · L1 "Manda pra quem precisa saber que ainda dá pra voltar" | Cartão final |
+
+Na tela o versículo vai em trechos com reticências; na narração, inteiro e sem trocar nenhuma palavra. Não prometer reconciliação: o foco é a atitude do pai.
+
+**Legenda:**
+> Ele voltou sem nada. E o pai correu. 🤍
+> A história bíblica do filho pródigo, Lucas 15:20 (ARC).
+> 📩 Manda pra quem precisa saber que ainda dá pra voltar. Comente "amém" se essa história já tocou a sua casa.
+
+**Hashtags:** #históriabíblica #filhopródigo #féefamília #reencontro #famíliacristã #lucas15 #reencontroemfamilia
+
+---
+
+## R4 · Sáb 05/12 · Reel ~33s · Versículo do dia · Salmos 133:1
+**Passagem:** Salmos 133:1 (ARC): "Oh! Quão bom e quão suave é que os irmãos vivam em união!"
+**Ganchos:** A (principal) "Versículo do dia pra quem ama o irmão, mas às vezes não aguenta ele." · B "Tem um irmão que você não fala faz tempo?" · C "Briga de irmão tem versículo. Olha esse."
+
+| Cena | Tempo | Fala | Texto na tela | Visual |
+|---|---|---|---|---|
+| 1 | 0-3s | Gancho A | **Versículo do dia: pra quem tem irmão** | Doré, "Davi e Jônatas" |
+| 2 | 3-8s | "Irmão discute, implica, some. E mesmo assim faz falta." | Discute. Implica. Faz falta. | Gravura de família reunida (domínio público) |
+| 3 | 8-14s | Versículo inteiro | "Oh! Quão bom e quão suave é que os irmãos vivam em união!" + Salmos 133:1 · ARC | Jan Steen, "Oração antes da Refeição" |
+| 4 | 14-28s | "União não é nunca discordar. É voltar pra mesa depois da briga. É ligar primeiro. É mandar mensagem mesmo quando o orgulho diz não." | Voltar pra mesa. / Ligar primeiro. / Mandar mensagem. | Cortes rápidos, 1 por frase |
+| 5 | 28-33s | "Manda pra aquele irmão ou irmã. De sangue ou de coração. E comenta amém." | Cartão final · L1 "Manda pra aquele irmão ou irmã" | Cartão final |
+
+**Legenda:**
+> Quão bom é viver em união 🤍
+> Versículo do dia: Salmos 133:1 (ARC), pra quem acredita em fé e família.
+> 📩 Manda pra aquele irmão ou irmã, de sangue ou de coração. Comente "amém".
+
+**

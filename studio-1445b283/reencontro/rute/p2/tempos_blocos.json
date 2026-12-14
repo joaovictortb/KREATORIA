@@ -1,0 +1,846 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "As espigas que sobravam",
+  "texto": "Noemi e Rute chegaram a Belém no começo da colheita da cevada. E Rute disse: deixa-me ir ao campo, colher as espigas que ficarem para trás. Ela foi, e colhia atrás dos ceifeiros, no campo de Boaz.",
+  "frases": [
+   "Noemi e Rute chegaram a Belém no começo da colheita da cevada.",
+   "E Rute disse: deixa-me ir ao campo, colher as espigas que ficarem para trás.",
+   "Ela foi, e colhia atrás dos ceifeiros, no campo de Boaz."
+  ],
+  "ref": "Rute 1:22–2:3",
+  "wav": "d:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p2\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "Noemi",
+    "t": 0.0,
+    "d": 0.82
+   },
+   {
+    "w": "e",
+    "t": 0.82,
+    "d": 0.44
+   },
+   {
+    "w": "Rute",
+    "t": 1.26,
+    "d": 0.32
+   },
+   {
+    "w": "chegaram",
+    "t": 1.58,
+    "d": 0.68
+   },
+   {
+    "w": "a",
+    "t": 2.26,
+    "d": 0.08
+   },
+   {
+    "w": "Belém",
+    "t": 2.34,
+    "d": 0.3
+   },
+   {
+    "w": "no",
+    "t": 2.64,
+    "d": 0.12
+   },
+   {
+    "w": "começo",
+    "t": 2.76,
+    "d": 0.36
+   },
+   {
+    "w": "da",
+    "t": 3.12,
+    "d": 0.24
+   },
+   {
+    "w": "colheita",
+    "t": 3.36,
+    "d": 0.4
+   },
+   {
+    "w": "da",
+    "t": 3.76,
+    "d": 0.12
+   },
+   {
+    "w": "cevada.",
+    "t": 3.88,
+    "d": 0.76
+   },
+   {
+    "w": "E",
+    "t": 4.64,
+    "d": 0.28
+   },
+   {
+    "w": "Rute",
+    "t": 4.92,
+    "d": 0.24
+   },
+   {
+    "w": "disse:",
+    "t": 5.16,
+    "d": 0.34
+   },
+   {
+    "w": "deixa-me",
+    "t": 5.5,
+    "d": 0.82
+   },
+   {
+    "w": "ir",
+    "t": 6.32,
+    "d": 0.18
+   },
+   {
+    "w": "ao",
+    "t": 6.5,
+    "d": 0.12
+   },
+   {
+    "w": "campo,",
+    "t": 6.62,
+    "d": 0.66
+   },
+   {
+    "w": "colher",
+    "t": 7.28,
+    "d": 0.28
+   },
+   {
+    "w": "as",
+    "t": 7.56,
+    "d": 0.14
+   },
+   {
+    "w": "espigas",
+    "t": 7.7,
+    "d": 0.46
+   },
+   {
+    "w": "que",
+    "t": 8.16,
+    "d": 0.08
+   },
+   {
+    "w": "ficarem",
+    "t": 8.24,
+    "d": 0.34
+   },
+   {
+    "w": "para",
+    "t": 8.58,
+    "d": 0.18
+   },
+   {
+    "w": "trás.",
+    "t": 8.76,
+    "d": 0.66
+   },
+   {
+    "w": "Ela",
+    "t": 9.42,
+    "d": 0.18
+   },
+   {
+    "w": "foi,",
+    "t": 9.6,
+    "d": 0.32
+   },
+   {
+    "w": "e",
+    "t": 9.92,
+    "d": 0.36
+   },
+   {
+    "w": "colhia",
+    "t": 10.28,
+    "d": 0.32
+   },
+   {
+    "w": "atrás",
+    "t": 10.6,
+    "d": 0.18
+   },
+   {
+    "w": "dos",
+    "t": 10.78,
+    "d": 0.18
+   },
+   {
+    "w": "ceifeiros,",
+    "t": 10.96,
+    "d": 0.56
+   },
+   {
+    "w": "no",
+    "t": 11.52,
+    "d": 0.38
+   },
+   {
+    "w": "campo",
+    "t": 11.9,
+    "d": 0.28
+   },
+   {
+    "w": "de",
+    "t": 12.18,
+    "d": 0.14
+   },
+   {
+    "w": "Boaz.",
+    "t": 12.32,
+    "d": 0.536
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "O campo de Boaz",
+  "texto": "Então Boaz chegou de Belém e saudou os trabalhadores: o Senhor seja convosco. E perguntou ao seu servo: de quem é esta moça? Boaz disse a Rute: não vás colher em outro campo. Fica aqui, com as minhas servas.",
+  "frases": [
+   "Então Boaz chegou de Belém e saudou os trabalhadores: o Senhor seja convosco.",
+   "E perguntou ao seu servo: de quem é esta moça?",
+   "Boaz disse a Rute: não vás colher em outro campo. Fica aqui, com as minhas servas."
+  ],
+  "ref": "Rute 2:4-8",
+  "wav": "d:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p2\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Então",
+    "t": 0.0,
+    "d": 0.84
+   },
+   {
+    "w": "Boaz",
+    "t": 0.84,
+    "d": 0.14
+   },
+   {
+    "w": "chegou",
+    "t": 0.98,
+    "d": 0.2
+   },
+   {
+    "w": "de",
+    "t": 1.18,
+    "d": 0.18
+   },
+   {
+    "w": "Belém",
+    "t": 1.36,
+    "d": 0.36
+   },
+   {
+    "w": "e",
+    "t": 1.72,
+    "d": 0.36
+   },
+   {
+    "w": "saudou",
+    "t": 2.08,
+    "d": 0.38
+   },
+   {
+    "w": "os",
+    "t": 2.46,
+    "d": 0.1
+   },
+   {
+    "w": "trabalhadores:",
+    "t": 2.56,
+    "d": 1.12
+   },
+   {
+    "w": "o",
+    "t": 3.68,
+    "d": 0.08
+   },
+   {
+    "w": "Senhor",
+    "t": 3.76,
+    "d": 0.28
+   },
+   {
+    "w": "seja",
+    "t": 4.04,
+    "d": 0.3
+   },
+   {
+    "w": "convosco.",
+    "t": 4.34,
+    "d": 0.62
+   },
+   {
+    "w": "E",
+    "t": 4.96,
+    "d": 0.54
+   },
+   {
+    "w": "perguntou",
+    "t": 5.5,
+    "d": 0.44
+   },
+   {
+    "w": "ao",
+    "t": 5.94,
+    "d": 0.12
+   },
+   {
+    "w": "seu",
+    "t": 6.06,
+    "d": 0.12
+   },
+   {
+    "w": "servo:",
+    "t": 6.18,
+    "d": 1.0
+   },
+   {
+    "w": "de",
+    "t": 7.18,
+    "d": 0.08
+   },
+   {
+    "w": "quem",
+    "t": 7.26,
+    "d": 0.2
+   },
+   {
+    "w": "é",
+    "t": 7.46,
+    "d": 0.05
+   },
+   {
+    "w": "esta",
+    "t": 7.46,
+    "d": 0.28
+   },
+   {
+    "w": "moça?",
+    "t": 7.74,
+    "d": 0.94
+   },
+   {
+    "w": "Boaz",
+    "t": 8.68,
+    "d": 0.4
+   },
+   {
+    "w": "disse",
+    "t": 9.08,
+    "d": 0.2
+   },
+   {
+    "w": "a",
+    "t": 9.28,
+    "d": 0.14
+   },
+   {
+    "w": "Rute:",
+    "t": 9.42,
+    "d": 0.84
+   },
+   {
+    "w": "não",
+    "t": 10.26,
+    "d": 0.08
+   },
+   {
+    "w": "vás",
+    "t": 10.34,
+    "d": 0.25
+   },
+   {
+    "w": "colher",
+    "t": 10.59,
+    "d": 0.25
+   },
+   {
+    "w": "em",
+    "t": 10.84,
+    "d": 0.1
+   },
+   {
+    "w": "outro",
+    "t": 10.94,
+    "d": 0.18
+   },
+   {
+    "w": "campo.",
+    "t": 11.12,
+    "d": 0.8
+   },
+   {
+    "w": "Fica",
+    "t": 11.92,
+    "d": 0.22
+   },
+   {
+    "w": "aqui,",
+    "t": 12.14,
+    "d": 0.24
+   },
+   {
+    "w": "com",
+    "t": 12.38,
+    "d": 0.44
+   },
+   {
+    "w": "as",
+    "t": 12.82,
+    "d": 0.12
+   },
+   {
+    "w": "minhas",
+    "t": 12.94,
+    "d": 0.22
+   },
+   {
+    "w": "servas.",
+    "t": 13.16,
+    "d": 0.38
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8
+  ],
+  "titulo": "Por que eu, estrangeira?",
+  "texto": "Ela se inclinou até o chão e perguntou: por que achei graça aos teus olhos, sendo eu estrangeira? Ele respondeu: contaram-me tudo o que fizeste pela tua sogra. O Senhor te recompense.",
+  "frases": [
+   "Ela se inclinou até o chão e perguntou: por que achei graça aos teus olhos, sendo eu estrangeira?",
+   "Ele respondeu: contaram-me tudo o que fizeste pela tua sogra. O Senhor te recompense."
+  ],
+  "ref": "Rute 2:10-12",
+  "wav": "d:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p2\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Ela",
+    "t": 0.0,
+    "d": 0.68
+   },
+   {
+    "w": "se",
+    "t": 0.68,
+    "d": 0.16
+   },
+   {
+    "w": "inclinou",
+    "t": 0.84,
+    "d": 0.38
+   },
+   {
+    "w": "até",
+    "t": 1.22,
+    "d": 0.16
+   },
+   {
+    "w": "o",
+    "t": 1.38,
+    "d": 0.12
+   },
+   {
+    "w": "chão",
+    "t": 1.5,
+    "d": 0.26
+   },
+   {
+    "w": "e",
+    "t": 1.76,
+    "d": 0.08
+   },
+   {
+    "w": "perguntou:",
+    "t": 1.84,
+    "d": 0.94
+   },
+   {
+    "w": "por",
+    "t": 2.78,
+    "d": 0.18
+   },
+   {
+    "w": "que",
+    "t": 2.96,
+    "d": 0.16
+   },
+   {
+    "w": "achei",
+    "t": 3.12,
+    "d": 0.2
+   },
+   {
+    "w": "graça",
+    "t": 3.32,
+    "d": 0.46
+   },
+   {
+    "w": "aos",
+    "t": 3.78,
+    "d": 0.12
+   },
+   {
+    "w": "teus",
+    "t": 3.9,
+    "d": 0.2
+   },
+   {
+    "w": "olhos,",
+    "t": 4.1,
+    "d": 0.64
+   },
+   {
+    "w": "sendo",
+    "t": 4.74,
+    "d": 0.28
+   },
+   {
+    "w": "eu",
+    "t": 5.02,
+    "d": 0.22
+   },
+   {
+    "w": "estrangeira?",
+    "t": 5.24,
+    "d": 1.16
+   },
+   {
+    "w": "Ele",
+    "t": 6.4,
+    "d": 0.16
+   },
+   {
+    "w": "respondeu:",
+    "t": 6.56,
+    "d": 0.5
+   },
+   {
+    "w": "contaram-me",
+    "t": 7.06,
+    "d": 0.98
+   },
+   {
+    "w": "tudo",
+    "t": 8.04,
+    "d": 0.34
+   },
+   {
+    "w": "o",
+    "t": 8.38,
+    "d": 0.28
+   },
+   {
+    "w": "que",
+    "t": 8.66,
+    "d": 0.08
+   },
+   {
+    "w": "fizeste",
+    "t": 8.74,
+    "d": 0.56
+   },
+   {
+    "w": "pela",
+    "t": 9.3,
+    "d": 0.22
+   },
+   {
+    "w": "tua",
+    "t": 9.52,
+    "d": 0.24
+   },
+   {
+    "w": "sogra.",
+    "t": 9.76,
+    "d": 1.02
+   },
+   {
+    "w": "O",
+    "t": 10.78,
+    "d": 0.08
+   },
+   {
+    "w": "Senhor",
+    "t": 10.86,
+    "d": 0.3
+   },
+   {
+    "w": "te",
+    "t": 11.16,
+    "d": 0.28
+   },
+   {
+    "w": "recompense.",
+    "t": 11.44,
+    "d": 0.58
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   9,
+   10,
+   11
+  ],
+  "titulo": "O resgatador",
+  "texto": "Na hora da refeição, ele lhe deu pão e grão tostado, e ela comeu até se fartar. À tarde, Rute voltou para casa carregando tudo o que tinha colhido. E Noemi disse: bendito seja ele do Senhor! Esse homem é nosso parente, um dos nossos resgatadores.",
+  "frases": [
+   "Na hora da refeição, ele lhe deu pão e grão tostado, e ela comeu até se fartar.",
+   "À tarde, Rute voltou para casa carregando tudo o que tinha colhido.",
+   "E Noemi disse: bendito seja ele do Senhor! Esse homem é nosso parente, um dos nossos resgatadores."
+  ],
+  "ref": "Rute 2:14-20",
+  "wav": "d:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute\\p2\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "Na",
+    "t": 0.0,
+    "d": 0.34
+   },
+   {
+    "w": "hora",
+    "t": 0.34,
+    "d": 0.16
+   },
+   {
+    "w": "da",
+    "t": 0.5,
+    "d": 0.12
+   },
+   {
+    "w": "refeição,",
+    "t": 0.62,
+    "d": 0.86
+   },
+   {
+    "w": "ele",
+    "t": 1.48,
+    "d": 0.18
+   },
+   {
+    "w": "lhe",
+    "t": 1.66,
+    "d": 0.18
+   },
+   {
+    "w": "deu",
+    "t": 1.84,
+    "d": 0.14
+   },
+   {
+    "w": "pão",
+    "t": 1.98,
+    "d": 0.4
+   },
+   {
+    "w": "e",
+    "t": 2.38,
+    "d": 0.18
+   },
+   {
+    "w": "grão",
+    "t": 2.56,
+    "d": 0.28
+   },
+   {
+    "w": "tostado,",
+    "t": 2.84,
+    "d": 1.04
+   },
+   {
+    "w": "e",
+    "t": 3.88,
+    "d": 0.05
+   },
+   {
+    "w": "ela",
+    "t": 3.9,
+    "d": 0.12
+   },
+   {
+    "w": "comeu",
+    "t": 4.02,
+    "d": 0.34
+   },
+   {
+    "w": "até",
+    "t": 4.36,
+    "d": 0.24
+   },
+   {
+    "w": "se",
+    "t": 4.6,
+    "d": 0.16
+   },
+   {
+    "w": "fartar.",
+    "t": 4.76,
+    "d": 0.82
+   },
+   {
+    "w": "À",
+    "t": 5.58,
+    "d": 0.1
+   },
+   {
+    "w": "tarde,",
+    "t": 5.68,
+    "d": 0.24
+   },
+   {
+    "w": "Rute",
+    "t": 5.92,
+    "d": 0.4
+   },
+   {
+    "w": "voltou",
+    "t": 6.32,
+    "d": 0.42
+   },
+   {
+    "w": "para",
+    "t": 6.74,
+    "d": 0.14
+   },
+   {
+    "w": "casa",
+    "t": 6.88,
+    "d": 0.26
+   },
+   {
+    "w": "carregando",
+    "t": 7.14,
+    "d": 0.52
+   },
+   {
+    "w": "tudo",
+    "t": 7.66,
+    "d": 0.42
+   },
+   {
+    "w": "o",
+    "t": 8.08,
+    "d": 0.26
+   },
+   {
+    "w": "que",
+    "t": 8.34,
+    "d": 0.05
+   },
+   {
+    "w": "tinha",
+    "t": 8.38,
+    "d": 0.26
+   },
+   {
+    "w": "colhido.",
+    "t": 8.64,
+    "d": 0.82
+   },
+   {
+    "w": "E",
+    "t": 9.46,
+    "d": 0.08
+   },
+   {
+    "w": "Noemi",
+    "t": 9.54,
+    "d": 0.24
+   },
+   {
+    "w": "disse:",
+    "t": 9.78,
+    "d": 0.78
+   },
+   {
+    "w": "bendito",
+    "t": 10.56,
+    "d": 0.42
+   },
+   {
+    "w": "seja",
+    "t": 10.98,
+    "d": 0.26
+   },
+   {
+    "w": "ele",
+    "t": 11.24,
+    "d": 0.32
+   },
+   {
+    "w": "do",
+    "t": 11.56,
+    "d": 0.16
+   },
+   {
+    "w": "Senhor!",
+    "t": 11.72,
+    "d": 0.76
+   },
+   {
+    "w": "Esse",
+    "t": 12.48,
+    "d": 0.18
+   },
+   {
+    "w": "homem",
+    "t": 12.66,
+    "d": 0.26
+   },
+   {
+    "w": "é",
+    "t": 12.92,
+    "d": 0.14
+   },
+   {
+    "w": "nosso",
+    "t": 13.06,
+    "d": 0.14
+   },
+   {
+    "w": "parente,",
+    "t": 13.2,
+    "d": 0.76
+   },
+   {
+    "w": "um",
+    "t": 13.96,
+    "d": 0.16
+   },
+   {
+    "w": "dos",
+    "t": 14.12,
+    "d": 0.14
+   },
+   {
+    "w": "nossos",
+    "t": 14.26,
+    "d": 0.28
+   },
+   {
+    "w": "resgatadores.",
+    "t": 14.54,
+    "d": 0.72
+   }
+  ]
+ }
+]

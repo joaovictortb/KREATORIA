@@ -1,0 +1,11 @@
+{
+ "model_type": "ti2v_2_2_fastwan",
+ "prompt": "Close-up of Jonah praying with his eyes closed. Tears roll slowly down his cheeks, his lips tremble, he breathes softly. Wet hair. Faint green light flickers in the dark background. Static camera. Cinematic, epic biblical painting style.",
+ "negative_prompt": "blurry, distorted face, deformed hands, extra fingers, morphing, flicker, modern clothing, text, watermark, subtitles",
+ "image_prompt_type": "S",
+ "image_start": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\jonas\\p3\\img\\cena04_v10_v.png",
+ "resolution": "704x1280",
+ "video_length": 121,
+ "seed": 42,
+ "output_filename": "ti2v_2_2_fastwan_cena04"
+}

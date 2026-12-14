@@ -1,0 +1,157 @@
+{
+ "parte": "moises/p0",
+ "resumo": {
+  "falas": 5,
+  "com_grave": 5,
+  "com_aviso": 0,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 95.2,
+  "var": 3.04
+ },
+ "falas": [
+  {
+   "arquivo": "voz/cena01.wav",
+   "rotulo": "cena 1",
+   "texto": "Moisés estendeu a mão sobre o mar.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 2.6,
+    "cauda": 0.039,
+    "entrada": 0.0,
+    "saida_rel_db": -9.9,
+    "entrada_rel_db": -2.9,
+    "saturado": 0,
+    "voz_db": -21.2,
+    "dinamica_db": 6.5,
+    "segundos_fala": 2.56
+   },
+   "entonacao": {
+    "f0_mediano": 92.5,
+    "variacao_st": 1.97,
+    "final_st": -3.53
+   },
+   "ritmo": 2.73,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -9.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena02.wav",
+   "rotulo": "cena 2",
+   "texto": "E o Senhor fez soprar um vento forte, toda aquela noite.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.51,
+    "cauda": 0.048,
+    "entrada": 0.0,
+    "saida_rel_db": -9.4,
+    "entrada_rel_db": -4.4,
+    "saturado": 0,
+    "voz_db": -20.0,
+    "dinamica_db": 8.3,
+    "segundos_fala": 4.46
+   },
+   "entonacao": {
+    "f0_mediano": 108.1,
+    "variacao_st": 3.04,
+    "final_st": -5.07
+   },
+   "ritmo": 2.47,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -9.4 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena03.wav",
+   "rotulo": "cena 3",
+   "texto": "E as águas se abriram, formando um caminho seco no meio do mar.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.6,
+    "cauda": 0.041,
+    "entrada": 0.0,
+    "saida_rel_db": -14.6,
+    "entrada_rel_db": -6.8,
+    "saturado": 0,
+    "voz_db": -22.0,
+    "dinamica_db": 6.7,
+    "segundos_fala": 4.56
+   },
+   "entonacao": {
+    "f0_mediano": 95.2,
+    "variacao_st": 3.14,
+    "final_st": -4.59
+   },
+   "ritmo": 2.85,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -14.6 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena04.wav",
+   "rotulo": "cena 4",
+   "texto": "E o povo passou pelo meio do mar, em seco.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 2.94,
+    "cauda": 0.037,
+    "entrada": 0.0,
+    "saida_rel_db": -6.3,
+    "entrada_rel_db": -6.3,
+    "saturado": 0,
+    "voz_db": -20.0,
+    "dinamica_db": 7.5,
+    "segundos_fala": 2.9
+   },
+   "entonacao": {
+    "f0_mediano": 97.6,
+    "variacao_st": 2.94,
+    "final_st": -3.2
+   },
+   "ritmo": 3.45,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -6.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "corrido demais (3.45 palavras/s)"
+   ]
+  },
+  {
+   "arquivo": "voz/cartao.wav",
+   "rotulo": "cartão final",
+   "texto": "",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.73,
+    "cauda": 0.05,
+    "entrada": 0.0,
+    "saida_rel_db": -12.9,
+    "entrada_rel_db": -5.4,
+    "saturado": 0,
+    "voz_db": -21.3,
+    "dinamica_db": 6.9,
+    "segundos_fala": 3.68
+   },
+   "entonacao": {
+    "f0_mediano": 93.0,
+    "variacao_st": 3.31,
+    "final_st": -2.86
+   },
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  }
+ ]
+}

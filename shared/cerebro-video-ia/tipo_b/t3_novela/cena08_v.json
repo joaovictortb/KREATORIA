@@ -1,0 +1,11 @@
+{
+ "model_type": "ti2v_2_2_fastwan",
+ "prompt": "a young woman in a green veil slowly walks away down a dusty road, her veil and robe moving in the wind, dust drifting, camera still, cinematic Cinematic, epic biblical painting style, ancient Israel.",
+ "negative_prompt": "blurry, distorted face, deformed hands, extra fingers, morphing, flicker, modern clothing, text, watermark, subtitles, cartoon, fast motion, camera shake",
+ "image_prompt_type": "S",
+ "image_start": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\rute-novela\\p1\\img\\cena08_v.png",
+ "resolution": "704x1280",
+ "video_length": 121,
+ "seed": 42,
+ "output_filename": "cena08_v"
+}

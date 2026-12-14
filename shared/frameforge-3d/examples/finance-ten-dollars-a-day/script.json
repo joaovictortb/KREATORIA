@@ -1,0 +1,46 @@
+{
+ "title": "What If You Invested $10 a Day for 40 Years?",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.4,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "bed",
+ "sources": [
+  "Arithmetic: $10 x 365 = $3,650 per year; 40 years of deposits = $146,000.",
+  "Future value of an annuity, 7% annual return, $3,650 deposited each year for 40 years = $728,668 (FV = P x ((1+r)^n - 1) / r).",
+  "7% is an assumption in the range of long-run nominal stock-market averages, not a guarantee. Past returns do not predict future returns. Educational, not financial advice."
+ ],
+ "lines": [
+  {
+   "text": "What if you invested just ten dollars a day for forty years?"
+  },
+  {
+   "text": "That's about thirty-six hundred and fifty dollars a year."
+  },
+  {
+   "text": "Over forty years, you'd put in one hundred forty-six thousand dollars."
+  },
+  {
+   "text": "Now let that money earn an average of seven percent a year."
+  },
+  {
+   "text": "In the first ten years, it looks slow, almost boring."
+  },
+  {
+   "text": "But growth earns growth, and the curve starts to bend."
+  },
+  {
+   "text": "By year forty, the pile is worth about seven hundred and twenty-nine thousand dollars."
+  },
+  {
+   "text": "Most of that is not what you put in. It's what time added."
+  },
+  {
+   "text": "Seven percent is an assumption, not a promise. Markets go up and down."
+  },
+  {
+   "text": "But the lesson is simple: start early, stay steady, and let time work."
+  }
+ ]
+}

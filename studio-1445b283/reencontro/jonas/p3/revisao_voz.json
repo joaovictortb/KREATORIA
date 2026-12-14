@@ -1,0 +1,317 @@
+{
+ "parte": "jonas/p3",
+ "resumo": {
+  "falas": 11,
+  "com_grave": 11,
+  "com_aviso": 0,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 97.9,
+  "var": 2.83
+ },
+ "falas": [
+  {
+   "arquivo": "voz/cena01.wav",
+   "rotulo": "cena 1",
+   "texto": "Deus preparou um grande peixe para engolir Jonas.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.63,
+    "cauda": 0.045,
+    "entrada": 0.0,
+    "saida_rel_db": -11.5,
+    "entrada_rel_db": -12.7,
+    "saturado": 0,
+    "voz_db": -18.3,
+    "dinamica_db": 6.5,
+    "segundos_fala": 3.58
+   },
+   "entonacao": {
+    "f0_mediano": 92.8,
+    "variacao_st": 3.21,
+    "final_st": -4.68
+   },
+   "ritmo": 2.23,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.5 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena02.wav",
+   "rotulo": "cena 2",
+   "texto": "Jonas ficou dentro dele três dias e três noites.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.75,
+    "cauda": 0.047,
+    "entrada": 0.0,
+    "saida_rel_db": -8.3,
+    "entrada_rel_db": -8.5,
+    "saturado": 0,
+    "voz_db": -18.6,
+    "dinamica_db": 6.8,
+    "segundos_fala": 3.7
+   },
+   "entonacao": {
+    "f0_mediano": 101.9,
+    "variacao_st": 3.09,
+    "final_st": -4.72
+   },
+   "ritmo": 2.43,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena03.wav",
+   "rotulo": "cena 3",
+   "texto": "\"E orou Jonas ao SENHOR, seu Deus, das entranhas do peixe.\"",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.43,
+    "cauda": 0.052,
+    "entrada": 0.0,
+    "saida_rel_db": -11.7,
+    "entrada_rel_db": -7.5,
+    "saturado": 0,
+    "voz_db": -21.2,
+    "dinamica_db": 7.0,
+    "segundos_fala": 4.38
+   },
+   "entonacao": {
+    "f0_mediano": 97.9,
+    "variacao_st": 2.25,
+    "final_st": -3.25
+   },
+   "ritmo": 2.51,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.7 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena04.wav",
+   "rotulo": "cena 4",
+   "texto": "Na angústia, ele clamou ao Senhor, e Deus o ouviu.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 4.32,
+    "cauda": 0.044,
+    "entrada": 0.0,
+    "saida_rel_db": -13.2,
+    "entrada_rel_db": -8.8,
+    "saturado": 0,
+    "voz_db": -19.3,
+    "dinamica_db": 7.1,
+    "segundos_fala": 4.28
+   },
+   "entonacao": {
+    "f0_mediano": 96.4,
+    "variacao_st": 2.58,
+    "final_st": -3.84
+   },
+   "ritmo": 2.34,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -13.2 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena05.wav",
+   "rotulo": "cena 5",
+   "texto": "Do ventre do inferno, ele gritou, e Deus ouviu a sua voz.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.87,
+    "cauda": 0.054,
+    "entrada": 0.0,
+    "saida_rel_db": -12.3,
+    "entrada_rel_db": -8.2,
+    "saturado": 0,
+    "voz_db": -20.5,
+    "dinamica_db": 8.2,
+    "segundos_fala": 4.82
+   },
+   "entonacao": {
+    "f0_mediano": 103.9,
+    "variacao_st": 3.1,
+    "final_st": -5.75
+   },
+   "ritmo": 2.49,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena06.wav",
+   "rotulo": "cena 6",
+   "texto": "Jonas lembrou que Deus nunca deixa de ouvir quem o procura.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.13,
+    "cauda": 0.051,
+    "entrada": 0.46,
+    "saida_rel_db": -14.0,
+    "entrada_rel_db": -27.9,
+    "saturado": 0,
+    "voz_db": -19.1,
+    "dinamica_db": 6.9,
+    "segundos_fala": 3.62
+   },
+   "entonacao": {
+    "f0_mediano": 97.0,
+    "variacao_st": 2.83,
+    "final_st": -4.16
+   },
+   "ritmo": 3.04,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -14.0 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena07.wav",
+   "rotulo": "cena 7",
+   "texto": "Então ele prometeu voltar a agradecer, com louvor.",
+   "emocao": "alegre",
+   "pontas": {
+    "duracao": 3.89,
+    "cauda": 0.052,
+    "entrada": 0.04,
+    "saida_rel_db": -20.0,
+    "entrada_rel_db": -26.5,
+    "saturado": 0,
+    "voz_db": -16.8,
+    "dinamica_db": 8.4,
+    "segundos_fala": 3.8
+   },
+   "entonacao": {
+    "f0_mediano": 100.0,
+    "variacao_st": 2.18,
+    "final_st": -3.18
+   },
+   "ritmo": 2.11,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -20.0 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "texto alegre/forte com voz mais apagada que o resto (falta vida)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena08.wav",
+   "rotulo": "cena 8",
+   "texto": "E Deus falou com o peixe, e ele vomitou Jonas na praia.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.23,
+    "cauda": 0.053,
+    "entrada": 0.0,
+    "saida_rel_db": -10.9,
+    "entrada_rel_db": -2.8,
+    "saturado": 0,
+    "voz_db": -19.7,
+    "dinamica_db": 7.6,
+    "segundos_fala": 4.18
+   },
+   "entonacao": {
+    "f0_mediano": 105.3,
+    "variacao_st": 2.64,
+    "final_st": -4.51
+   },
+   "ritmo": 2.87,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -10.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena09.wav",
+   "rotulo": "cena 9",
+   "texto": "Jonas estava vivo, na terra firme, de novo.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.86,
+    "cauda": 0.059,
+    "entrada": 0.0,
+    "saida_rel_db": -12.1,
+    "entrada_rel_db": -8.0,
+    "saturado": 0,
+    "voz_db": -21.1,
+    "dinamica_db": 7.9,
+    "segundos_fala": 3.8
+   },
+   "entonacao": {
+    "f0_mediano": 97.6,
+    "variacao_st": 3.1,
+    "final_st": -3.99
+   },
+   "ritmo": 2.11,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.1 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena10.wav",
+   "rotulo": "cena 10",
+   "texto": "Mas o chamado de Deus ainda estava de pé. Veja na parte 4.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.94,
+    "cauda": 0.038,
+    "entrada": 0.0,
+    "saida_rel_db": -8.9,
+    "entrada_rel_db": -5.9,
+    "saturado": 0,
+    "voz_db": -21.2,
+    "dinamica_db": 7.0,
+    "segundos_fala": 5.9
+   },
+   "entonacao": {
+    "f0_mediano": 95.8,
+    "variacao_st": 2.82,
+    "final_st": -3.54
+   },
+   "ritmo": 2.2,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.9 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cartao.wav",
+   "rotulo": "cartão final",
+   "texto": "",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.62,
+    "cauda": 0.044,
+    "entrada": 0.0,
+    "saida_rel_db": -12.3,
+    "entrada_rel_db": -13.2,
+    "saturado": 0,
+    "voz_db": -22.3,
+    "dinamica_db": 6.9,
+    "segundos_fala": 6.58
+   },
+   "entonacao": {
+    "f0_mediano": 107.4,
+    "variacao_st": 3.13,
+    "final_st": -4.4
+   },
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -12.3 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  }
+ ]
+}

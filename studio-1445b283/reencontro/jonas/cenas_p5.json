@@ -1,0 +1,53 @@
+{
+ "_nota": "Prompts em inglês (SDXL entende mal português). Cena primeiro. ip = força do rosto do Jonas (0 = cena sem Jonas).",
+ "cenas": {
+  "1": {
+   "ip": 0.25,
+   "prompt": "Jonah sitting on a hill outside a city with arms crossed, angry, the ancient city of Nineveh far in the background, wide shot"
+  },
+  "2": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah's face, furrowed brows, angry, harsh midday sunlight"
+  },
+  "3": {
+   "ip": 0.25,
+   "prompt": "a large plant with broad leaves growing beside Jonah sitting on a hill, its shade falling on his face, medium shot"
+  },
+  "4": {
+   "ip": 0.25,
+   "prompt": "Jonah smiling under the shade of a large leafy plant, warm sunlight filtering through the leaves, medium shot"
+  },
+  "5": {
+   "ip": 0,
+   "prompt": "close-up of large green leaves withering and drying, a small worm on the plant stem, morning light, no people"
+  },
+  "6": {
+   "ip": 0.25,
+   "prompt": "Jonah standing in the desert holding his head, hot strong wind blowing sand, scorching sun, medium shot"
+  },
+  "7": {
+   "ip": 0.25,
+   "prompt": "Jonah kneeling on the sand with his face turned up to the sky, despair, desert, medium shot"
+  },
+  "8": {
+   "ip": 0.25,
+   "prompt": "Jonah looking down at a dried dead plant beside him, late afternoon light, desert hill, medium shot"
+  },
+  "9": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah's face, mouth slightly open, tears in his eyes, sad"
+  },
+  "10": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah's hand touching a dry withered leaf, his sad face behind, soft light"
+  },
+  "11": {
+   "ip": 0,
+   "prompt": "wide view of the ancient city of Nineveh at dawn, many houses and tiny people, golden light, no close faces"
+  },
+  "12": {
+   "ip": 0.25,
+   "prompt": "Jonah facing the city from a hill, open hand lowered, light from the sky on his face, peaceful, medium shot"
+  }
+ }
+}

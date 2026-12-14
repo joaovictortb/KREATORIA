@@ -1,0 +1,12 @@
+{
+ "imagens": {
+  "situacao": "feito",
+  "quando": "2026-12-12 11:24:00",
+  "detalhe": ""
+ },
+ "revisao": {
+  "situacao": "esperando",
+  "quando": "2026-12-12 11:24:02",
+  "detalhe": "ver D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\filho-prodigo\\p2\\revisao_imagens_v.jpg e rodar: python -m estudio aprovar filho-prodigo 2"
+ }
+}

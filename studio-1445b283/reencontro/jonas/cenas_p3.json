@@ -1,0 +1,51 @@
+{
+ "_nota": "Prompts em inglês (o SDXL entende mal português). Cena primeiro, personagem curto depois. ip = força do rosto do Jonas (0 = sem Jonas).",
+ "cenas": {
+  "1": {
+   "ip": 0,
+   "prompt": "dark stormy ocean at night, a gigantic shadow of a great fish rising beneath the water surface, moonlight on waves, wide shot, no people"
+  },
+  "2": {
+   "ip": 0.25,
+   "prompt": "inside the dark wet ribbed fleshy organic cave with ribbed wet walls, eerie green glow, Jonah huddled on the floor hugging his knees, wet hair, medium shot",
+   "neg": "fish, fish head, fish tail"
+  },
+  "3": {
+   "ip": 0.25,
+   "prompt": "inside the dark fleshy belly of a giant fish like a cave, Jonah kneeling with hands clasped raised in prayer, soft light from above, medium shot",
+   "neg": "fish, fish head, fish tail"
+  },
+  "4": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah's face praying, eyes closed, tears on his cheeks, wet hair, faint green light in the dark background",
+   "neg": "fish, fish head, fish tail"
+  },
+  "5": {
+   "ip": 0.25,
+   "prompt": "Jonah crying out with open hands raised high, deep shadows around him inside the fleshy organic cave with ribbed wet walls, medium shot",
+   "neg": "fish, fish head, fish tail"
+  },
+  "6": {
+   "ip": 0.25,
+   "prompt": "Jonah sitting in silence in the dark fleshy organic cave with ribbed wet walls, head lifted up, a small light shining from above, medium shot",
+   "neg": "fish, fish head, fish tail"
+  },
+  "7": {
+   "ip": 0.25,
+   "prompt": "Jonah standing with arms open wide, tired smile, warm brighter light breaking the darkness, medium shot",
+   "neg": "fish, fish head, fish tail"
+  },
+  "8": {
+   "ip": 0.25,
+   "prompt": "empty beach at dawn, Jonah lying exhausted face down on wet sand at the water's edge, gentle waves washing over his feet, wide shot"
+  },
+  "9": {
+   "ip": 0.25,
+   "prompt": "Jonah slowly getting up from the sand of a beach, sunrise behind him, wet clothes, medium shot"
+  },
+  "10": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah looking toward the horizon, wind blowing his cloak and hair, golden sunrise light"
+  }
+ }
+}

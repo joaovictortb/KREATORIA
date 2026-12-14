@@ -1,0 +1,13 @@
+{
+ "slug": "moises",
+ "titulo": "Moisés e o Mar Vermelho",
+ "livro": "Êxodo",
+ "abrev": "Êx",
+ "total": 2,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "juggernaut_xl_v9",
+ "candidatos": 3,
+ "voz_antes_11_12": "voz_F_senhor.json"
+}

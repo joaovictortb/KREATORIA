@@ -1,0 +1,5 @@
+blocos (arquivos): [('ter_b0_Charon_grave.mp3', 4.93), ('ter_b1_Charon_grave.mp3', 8.83), ('ter_b2_Charon_grave.mp3', 8.31), ('ter_b3_Charon_grave.mp3', 6.49), ('ter_b4_Charon_grave.mp3', 5.42)]
+duracao total: 35.585 fala: 33.99 (96%)
+index.html escrito: 12353 bytes
+
+--ERR--

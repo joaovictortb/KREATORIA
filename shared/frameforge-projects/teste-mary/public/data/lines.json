@@ -1,0 +1,66 @@
+{
+ "duration": 47.806,
+ "estimated": true,
+ "lines": [
+  {
+   "i": 0,
+   "text": "What if you invested just ten dollars a day for forty years?",
+   "start": 0.4,
+   "end": 4.686
+  },
+  {
+   "i": 1,
+   "text": "That's about thirty-six hundred and fifty dollars a year.",
+   "start": 4.986,
+   "end": 8.2
+  },
+  {
+   "i": 2,
+   "text": "Over forty years, you'd put in one hundred forty-six thousand dollars.",
+   "start": 8.5,
+   "end": 12.589
+  },
+  {
+   "i": 3,
+   "text": "Now let that money earn an average of seven percent a year.",
+   "start": 12.889,
+   "end": 17.174
+  },
+  {
+   "i": 4,
+   "text": "In the first ten years, it looks slow, almost boring.",
+   "start": 17.474,
+   "end": 21.366
+  },
+  {
+   "i": 5,
+   "text": "But growth earns growth, and the curve starts to bend.",
+   "start": 21.666,
+   "end": 25.397
+  },
+  {
+   "i": 6,
+   "text": "By year forty, the pile is worth about seven hundred and twenty-nine thousand dollars.",
+   "start": 25.697,
+   "end": 30.857
+  },
+  {
+   "i": 7,
+   "text": "Most of that is not what you put in. It's what time added.",
+   "start": 31.157,
+   "end": 36.12
+  },
+  {
+   "i": 8,
+   "text": "Seven percent is an assumption, not a promise. Markets go up and down.",
+   "start": 36.42,
+   "end": 41.543
+  },
+  {
+   "i": 9,
+   "text": "But the lesson is simple: start early, stay steady, and let time work.",
+   "start": 41.843,
+   "end": 46.806
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "cenas": {
+  "1": {
+   "prompt": "Ancient Persian city of Susa with mudbrick walls, a tall arched gate covered in glazed blue tiles, and flat-roofed houses lining a dusty stone street. Mardoqueu, a Jewish man of the tribe of Benjamin, stands at the center foreground walking slowly along the street, one hand resting on a plain wooden staff, the other relaxed at his side. Calm, dignified, thoughtful expression, upright posture. Background: market stalls with clay jars, date palms and the royal citadel rising on a hill. Early morning, soft golden sunlight from the left casting long warm shadows. Wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c1"
+  },
+  "2": {
+   "prompt": "Simple interior of a modest mudbrick house with a low wooden table, woven reed mat and a small clay oil lamp burning. Mardoqueu, Ester's older cousin, sits on the left on a cushion, gently holding an unrolled parchment scroll and pointing to it as he teaches. Ester, his young orphaned cousin, sits on the right close beside him, leaning in attentively, hands resting on her knees. Her face shows quiet trust with a hint of sadness; his face shows tender, protective care. Background: plastered wall with a narrow window and hanging clay jars. Evening, warm amber lamplight from the center, deep shadows around. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c2"
+  },
+  "3": {
+   "prompt": "Small sunlit courtyard of a Persian house with a stone well, a fig tree and clay water jars along the wall. Ester, a young woman, stands at the center right holding a clay water jar against her hip with one hand, the other hand relaxed at her side, turning her head with a serene, graceful smile. Mardoqueu, her cousin who raised her as a daughter, stands at the left in a doorway, hands folded calmly in front, looking at her with fatherly pride and tenderness. Background: rooftops of Susa and blue sky. Late afternoon, warm golden light from the right falling across her face. Medium wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c3"
+  },
+  "4": {
+   "prompt": "Vast courtyard of the royal fortress of Susa with towering stone columns topped by carved bull capitals, glazed tile walls and a wide staircase. A line of young maidens in pale linen dresses and soft veils of cream, rose and sky blue walks across the courtyard, escorted by palace guards in tunics holding spears. Ester, a young woman, walks at the center front of the group, head slightly lowered, hands relaxed at her sides, with an apprehensive but composed expression. Hegai, the king's keeper of the women, stands at the right at the foot of the stairs, one hand extended in welcome. Midday, bright white sunlight from above. Wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c4"
+  },
+  "5": {
+   "prompt": "Ornate wrought-iron gate set in a tall tiled archway at the edge of the women's palace garden, with potted cypress trees beside it. Mardoqueu, Ester's cousin, stands outside the gate on the left, leaning close, one hand raised with a finger near his lips in a gesture of secrecy, the other hand resting on an iron bar. Ester, a young woman, stands inside the gate on the right, one hand pressed gently over her heart, nodding with a serious, obedient, slightly anxious expression. Background: palace garden with fountains and distant handmaidens. Dusk, soft violet and orange light from the left. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c5"
+  },
+  "6": {
+   "prompt": "Grand Persian throne hall with a raised golden throne under a purple canopy, tall cedar columns and walls of glazed tiles with winged motifs. Assuero, the king of Persia, stands at the center left in front of the throne, carefully lowering a jeweled golden crown with both hands onto the head of Ester. Ester, a young woman, kneels at the center right before him, head slightly bowed, hands resting open on her lap, with a moved, humble and radiant expression. The king looks at her with clear affection. Background: courtiers and noblewomen watching in awe beside the columns. Afternoon, warm golden light streaming from high windows on the right. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c6"
+  },
+  "7": {
+   "prompt": "Royal throne hall of Susa with a golden throne on a raised dais of marble steps, a purple and gold canopy and rows of stone columns. Assuero, the king of Persia, sits on the throne at the center, extending one open hand toward Haman to honor him. Haman, the king's chief official, stands on the step at the right just below the throne, chest raised, chin lifted, with a proud, satisfied smile. On both sides, princes in embroidered robes of crimson, ochre and dark green bow their heads. Background: tall banners and bronze braziers. Midday, bright golden light falling from above onto Haman. Wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c7"
+  },
+  "8": {
+   "prompt": "Massive palace gate of Susa with a tall stone archway decorated with glazed lion reliefs. Haman, the king's chief official, walks through the gate at the left, looking sideways with a cold, offended glare. Royal servants in plain beige and brown tunics kneel and press their foreheads to the ground on both sides of the path. Mardoqueu, a Jewish man, stands alone at the right, fully upright, arms relaxed at his sides, refusing to bow, with a calm, firm and steady expression. Background: city wall and towers under a clear sky. Morning, strong sunlight from the right casting sharp shadows across the kneeling servants. Wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c8"
+  },
+  "9": {
+   "prompt": "Dim private chamber with a heavy carved wooden table covered by a large parchment map of the Persian provinces, bronze oil lamps and a few clay tablets. Haman, the king's chief official, stands at the center behind the table, leaning forward with both palms pressed flat on the map, jaw clenched, eyes narrowed, face twisted with fury and hatred. Behind him, two advisers in dark grey robes watch nervously from the shadows. Background: heavy red curtains and a stone wall with a narrow window showing the night sky. Night, harsh orange lamplight from below the table lighting his face. Medium close-up. Hands visible, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c9"
+  },
+  "10": {
+   "prompt": "Great city gate of Susa opening onto a long dusty road stretching toward distant hills. Royal couriers, young men in short brown leather tunics, red sashes and cloth head wraps, gallop out of the gate on swift dark horses, each holding a rolled parchment scroll sealed with a large red wax seal bearing the royal signet. In the foreground, one rider leans forward urgently, scroll gripped firmly, face tense and determined. Dust clouds rise behind the hooves. Background: city walls, watchtowers and frightened onlookers in simple robes. Early dawn, cold blue light with a pale orange glow on the horizon to the right. Wide dynamic shot. Hands visible, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c10"
+  },
+  "11": {
+   "prompt": "Open stone plaza in the middle of Susa with a dry fountain and scattered ashes on the ground. Mardoqueu, a Jewish man, stands at the center wearing rough dark sackcloth, ashes covering his head and shoulders, tearing the torn edge of his garment apart with both hands, face lifted to the sky, mouth open in a loud bitter cry, eyes full of anguish. Around him, a few townspeople in simple tunics stop and stare in shock. Background: shuttered houses and the distant palace walls. Overcast afternoon, grey diffused light from above with a pale gleam on the left. Medium wide shot. Hands visible, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c11"
+  },
+  "12": {
+   "prompt": "Side entrance of the royal palace with a tall bronze-studded wooden door and stone steps. Mardoqueu, a Jewish man, stands at the left still wearing dark sackcloth with ash on his shoulders, holding out a rolled parchment scroll with both hands, leaning forward with a pleading, urgent expression. A middle-aged palace eunuch messenger in a plain sand-colored linen robe and white turban stands at the right on the step, receiving the scroll with both hands, face serious and worried. Background: palace walls with glazed tiles and a guard in the distance. Late afternoon, warm low light from the left. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c12"
+  },
+  "13": {
+   "prompt": "Queen's private chamber with silk curtains of deep blue and gold, a carved cedar couch and a tall arched doorway leading toward the distant throne hall. Ester, the queen, stands at the center left, one hand pressed to her chest, the other gesturing toward the arched doorway, with a fearful, troubled expression and tense shoulders. The middle-aged palace eunuch messenger in a plain sand-colored linen robe and white turban stands at the right, holding the unrolled scroll, listening gravely. Through the doorway, far in the background, a golden throne and a gleaming golden scepter are faintly visible. Evening, warm lamplight from the left and cool shadows on the right. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c13"
+  },
+  "14": {
+   "prompt": "Palace gate courtyard with a high stone wall and an arched upper window of the queen's quarters framed by blue tiles. Mardoqueu, a Jewish man in dark sackcloth with ash on his shoulders, stands at the left foreground, one hand on his chest, the other open toward the palace, speaking with solemn, urgent conviction. The middle-aged palace eunuch messenger in a plain sand-colored linen robe and white turban stands before him, listening intently. Ester, the queen, appears at the upper right in the arched window in the background, hands resting on the sill, gazing down with a reflective, awakening expression. Sunset, deep golden light from the right. Medium wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c14"
+  },
+  "15": {
+   "prompt": "Narrow street and small square of the Jewish quarter of Susa with mudbrick houses and empty wooden tables with overturned bowls and no food. Many Jewish men, women and elders in simple undyed wool and linen robes and head coverings kneel on the ground in prayer, heads bowed, some with hands folded. Mardoqueu, a Jewish man in dark sackcloth, stands at the center background leading them, both hands raised gently toward heaven, face earnest and hopeful. Expressions are solemn, humble and united. Background: flat rooftops and the palace walls far away. Early morning, pale soft light from the left with long gentle shadows. Wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c15"
+  },
+  "16": {
+   "prompt": "Queen's chamber with a low marble table holding only empty silver plates and an unlit lamp, silk curtains of deep blue and gold, and a tall closed arched door leading to the king's hall at the back. Ester, the queen, kneels at the center front on a woven rug, hands folded gently before her, eyes closed in prayer, face pale but resolute. Around her, five young handmaidens in simple off-white linen dresses and light grey veils kneel in a semicircle, heads bowed in fasting and prayer. Background: the closed golden door glowing faintly. Night, cool silver moonlight from a window on the left and one small candle on the right. Medium wide shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c16"
+  },
+  "17": {
+   "prompt": "Monumental golden double door of the throne hall, carved with winged figures and framed by tall dark stone columns in a long corridor. Ester, the queen, stands at the center front facing the door, body upright and shoulders squared, one hand resting calmly over her heart and the other relaxed at her side, chin lifted, eyes raised upward with a firm, courageous and peaceful expression of trust in God. The corridor behind her is in shadow, with two handmaidens in off-white linen watching from far back with worried faces. Dawn, a soft warm beam of golden light falls from a high window above onto her face. Medium shot. Hands visible, relaxed, five fingers each. No text, no letters, no marks. Epic biblical oil painting, cinematic composition.",
+   "painel_item": "c17"
+  }
+ },
+ "blocos": [
+  {
+   "cenas": [
+    1,
+    2,
+    3
+   ],
+   "titulo": "Uma órfã em Susã"
+  },
+  {
+   "cenas": [
+    4,
+    5,
+    6
+   ],
+   "titulo": "Escolhida para ser rainha"
+  },
+  {
+   "cenas": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "titulo": "O decreto de Hamã"
+  },
+  {
+   "cenas": [
+    11,
+    12,
+    13
+   ],
+   "titulo": "O clamor de Mardoqueu"
+  },
+  {
+   "cenas": [
+    14,
+    15,
+    16,
+    17
+   ],
+   "titulo": "Para um tempo como este"
+  }
+ ],
+ "comenta": "AMÉM"
+}

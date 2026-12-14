@@ -1,0 +1,345 @@
+{
+ "parte": "jonas/p4",
+ "resumo": {
+  "falas": 12,
+  "com_grave": 10,
+  "com_aviso": 2,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 101.1,
+  "var": 3.055
+ },
+ "falas": [
+  {
+   "arquivo": "voz/cena01.wav",
+   "rotulo": "cena 1",
+   "texto": "Deus falou com Jonas pela segunda vez.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 2.82,
+    "cauda": 0.06,
+    "entrada": 0.0,
+    "saida_rel_db": -18.3,
+    "entrada_rel_db": -11.7,
+    "saturado": 0,
+    "voz_db": -19.1,
+    "dinamica_db": 6.8,
+    "segundos_fala": 2.76
+   },
+   "entonacao": {
+    "f0_mediano": 94.1,
+    "variacao_st": 2.18,
+    "final_st": -3.55
+   },
+   "ritmo": 2.54,
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -18.3 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena02.wav",
+   "rotulo": "cena 2",
+   "texto": "Desta vez, Jonas foi a Nínive, a grande cidade.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.56,
+    "cauda": 0.036,
+    "entrada": 0.0,
+    "saida_rel_db": -9.5,
+    "entrada_rel_db": -9.8,
+    "saturado": 0,
+    "voz_db": -21.6,
+    "dinamica_db": 8.2,
+    "segundos_fala": 4.52
+   },
+   "entonacao": {
+    "f0_mediano": 90.9,
+    "variacao_st": 2.5,
+    "final_st": -1.55
+   },
+   "ritmo": 1.99,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -9.5 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena03.wav",
+   "rotulo": "cena 3",
+   "texto": "Ele andou um dia inteiro pela cidade, anunciando a mensagem de Deus.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.7,
+    "cauda": 0.038,
+    "entrada": 0.0,
+    "saida_rel_db": -7.1,
+    "entrada_rel_db": -19.9,
+    "saturado": 0,
+    "voz_db": -21.8,
+    "dinamica_db": 7.2,
+    "segundos_fala": 5.66
+   },
+   "entonacao": {
+    "f0_mediano": 95.2,
+    "variacao_st": 2.99,
+    "final_st": -4.25
+   },
+   "ritmo": 2.12,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -7.1 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena04.wav",
+   "rotulo": "cena 4",
+   "texto": "\"Ainda quarenta dias, e Nínive será subvertida.\"",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.17,
+    "cauda": 0.053,
+    "entrada": 0.0,
+    "saida_rel_db": -11.4,
+    "entrada_rel_db": -13.4,
+    "saturado": 0,
+    "voz_db": -20.5,
+    "dinamica_db": 8.5,
+    "segundos_fala": 4.12
+   },
+   "entonacao": {
+    "f0_mediano": 111.9,
+    "variacao_st": 3.12,
+    "final_st": -6.73
+   },
+   "ritmo": 1.7,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -11.4 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena05.wav",
+   "rotulo": "cena 5",
+   "texto": "Os homens de Nínive creram em Deus.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 2.16,
+    "cauda": 0.045,
+    "entrada": 0.0,
+    "saida_rel_db": -10.9,
+    "entrada_rel_db": -5.7,
+    "saturado": 0,
+    "voz_db": -18.0,
+    "dinamica_db": 6.0,
+    "segundos_fala": 2.12
+   },
+   "entonacao": {
+    "f0_mediano": 104.6,
+    "variacao_st": 2.57,
+    "final_st": -4.52
+   },
+   "ritmo": 3.3,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -10.9 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)",
+    "corrido demais (3.3 palavras/s)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena06.wav",
+   "rotulo": "cena 6",
+   "texto": "E proclamaram um jejum, vestindo-se de pano grosso, do maior ao menor.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.8,
+    "cauda": 0.041,
+    "entrada": 0.34,
+    "saida_rel_db": -18.7,
+    "entrada_rel_db": -29.2,
+    "saturado": 0,
+    "voz_db": -20.9,
+    "dinamica_db": 7.1,
+    "segundos_fala": 5.42
+   },
+   "entonacao": {
+    "f0_mediano": 95.8,
+    "variacao_st": 3.4,
+    "final_st": -0.87
+   },
+   "ritmo": 2.21,
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -18.7 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena07.wav",
+   "rotulo": "cena 7",
+   "texto": "Até o rei ouviu a notícia, e tirou o seu manto.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 3.92,
+    "cauda": 0.036,
+    "entrada": 0.18,
+    "saida_rel_db": -4.5,
+    "entrada_rel_db": -26.4,
+    "saturado": 0,
+    "voz_db": -18.3,
+    "dinamica_db": 7.2,
+    "segundos_fala": 3.7
+   },
+   "entonacao": {
+    "f0_mediano": 106.0,
+    "variacao_st": 3.14,
+    "final_st": -4.58
+   },
+   "ritmo": 2.97,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -4.5 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena08.wav",
+   "rotulo": "cena 8",
+   "texto": "Ele se sentou sobre a cinza e pediu que todos se arrependessem.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.32,
+    "cauda": 0.044,
+    "entrada": 0.0,
+    "saida_rel_db": -6.7,
+    "entrada_rel_db": -12.3,
+    "saturado": 0,
+    "voz_db": -19.1,
+    "dinamica_db": 7.1,
+    "segundos_fala": 4.28
+   },
+   "entonacao": {
+    "f0_mediano": 111.1,
+    "variacao_st": 3.39,
+    "final_st": -4.53
+   },
+   "ritmo": 2.8,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -6.7 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena09.wav",
+   "rotulo": "cena 9",
+   "texto": "\"E Deus viu as obras deles, como se converteram do seu mau caminho.\"",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 4.17,
+    "cauda": 0.046,
+    "entrada": 0.22,
+    "saida_rel_db": -7.4,
+    "entrada_rel_db": -25.6,
+    "saturado": 0,
+    "voz_db": -18.3,
+    "dinamica_db": 6.1,
+    "segundos_fala": 3.9
+   },
+   "entonacao": {
+    "f0_mediano": 97.6,
+    "variacao_st": 2.38,
+    "final_st": -2.16
+   },
+   "ritmo": 3.33,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -7.4 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "corrido demais (3.33 palavras/s)"
+   ]
+  },
+  {
+   "arquivo": "voz/cena10.wav",
+   "rotulo": "cena 10",
+   "texto": "E Deus se arrependeu do mal que tinha dito que faria, e não o fez.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.63,
+    "cauda": 0.052,
+    "entrada": 0.0,
+    "saida_rel_db": -14.9,
+    "entrada_rel_db": -13.1,
+    "saturado": 0,
+    "voz_db": -20.5,
+    "dinamica_db": 8.2,
+    "segundos_fala": 5.58
+   },
+   "entonacao": {
+    "f0_mediano": 104.6,
+    "variacao_st": 3.46,
+    "final_st": -3.46
+   },
+   "ritmo": 2.69,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -14.9 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  },
+  {
+   "arquivo": "voz/cena11.wav",
+   "rotulo": "cena 11",
+   "texto": "Mas isso deixou Jonas muito desgostoso. Veja na parte 5.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 5.11,
+    "cauda": 0.052,
+    "entrada": 0.0,
+    "saida_rel_db": -9.7,
+    "entrada_rel_db": -3.5,
+    "saturado": 0,
+    "voz_db": -22.5,
+    "dinamica_db": 7.2,
+    "segundos_fala": 5.06
+   },
+   "entonacao": {
+    "f0_mediano": 92.5,
+    "variacao_st": 3.16,
+    "final_st": -3.7
+   },
+   "ritmo": 1.98,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -9.7 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/cartao.wav",
+   "rotulo": "cartão final",
+   "texto": "",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 6.54,
+    "cauda": 0.044,
+    "entrada": 0.0,
+    "saida_rel_db": -8.7,
+    "entrada_rel_db": -12.8,
+    "saturado": 0,
+    "voz_db": -22.1,
+    "dinamica_db": 6.4,
+    "segundos_fala": 6.5
+   },
+   "entonacao": {
+    "f0_mediano": 107.4,
+    "variacao_st": 2.94,
+    "final_st": -3.02
+   },
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.7 dB do normal (devia decair até < -15.0 dB antes do silêncio)"
+   ],
+   "avisos": []
+  }
+ ]
+}

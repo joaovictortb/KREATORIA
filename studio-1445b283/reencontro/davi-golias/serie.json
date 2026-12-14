@@ -1,0 +1,25 @@
+{
+ "title": "Davi e Golias",
+ "serie_kick": "A HISTÓRIA DE DAVI · PARTE {p} DE {n}",
+ "default_ref": "1 Samuel 17",
+ "parts": {
+  "1": {
+   "sel": [
+    1,
+    2,
+    3
+   ],
+   "end_quote": "“Tu vens a mim com espada, e com lança, e com escudo; eu, porém, vou a ti em nome do Senhor dos Exércitos.”",
+   "end_ref": "1 SAMUEL 17:45 · CONTINUA NA PARTE 2"
+  },
+  "2": {
+   "sel": [
+    4,
+    5,
+    6
+   ],
+   "end_quote": "“Porque do Senhor é a guerra.”",
+   "end_ref": "1 Samuel 17:47"
+  }
+ }
+}

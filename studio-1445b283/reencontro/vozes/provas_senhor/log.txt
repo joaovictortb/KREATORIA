@@ -1,0 +1,6 @@
+[gpu] trava com provas voz senhor (maestro): placa 6995 MB livres, RAM 15.2 GB livres
+[voz] Voice Studio ligado (pid 7312)
+ok prova_A_atual_emocao
+ok prova_B_senhor_emocao
+ok prova_C_avo_desenhada
+[voz] Voice Studio desligado: placa e RAM devolvidas

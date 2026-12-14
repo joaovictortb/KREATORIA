@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>Natal - acompanhamento</title>
+<body style="background:#111;color:#eee;font-family:sans-serif"><h2>Imagens e vozes geradas (atualiza a cada 10s)</h2><div id=g></div>
+<script>
+async function ls(d){const t=await (await fetch(d+'/')).text();return [...t.matchAll(/href="([^"?]+)"/g)].map(m=>m[1])}
+async function draw(){const g=document.createElement('div');
+for(const d of ['assets','audio']){for(const f of await ls(d)){const u=f.startsWith('/')?f:d+'/'+f;
+ if(/\.(png|jpe?g|webp)$/i.test(u))g.innerHTML+=`<div style="display:inline-block;margin:6px"><img src="${u}" height=360><br>${u}</div>`;
+ else if(/\.(mp3|wav)$/i.test(u))g.innerHTML+=`<div>${u}<br><audio controls src="${u}"></audio></div>`}}
+document.getElementById('g').replaceChildren(...g.childNodes)}
+draw();setInterval(draw,10000);
+</script>

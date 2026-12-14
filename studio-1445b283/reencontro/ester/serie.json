@@ -1,0 +1,21 @@
+{
+ "slug": "ester",
+ "titulo": "Ester",
+ "livro": "Ester",
+ "abrev": "Et",
+ "total": 2,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "flux_schnell",
+ "formato": "jose",
+ "ritmo": {
+  "velocidade": 0.9,
+  "pausa_frase": 0.45,
+  "pausa_virgula": 0.15,
+  "gap": 1.0
+ },
+ "ambiente": false,
+ "_nota": "Exportada do painel (parte ester-a-rainha-que-arriscou-tudo-1797102166). NÃO publicar sem aprovação.",
+ "camera": "pan"
+}

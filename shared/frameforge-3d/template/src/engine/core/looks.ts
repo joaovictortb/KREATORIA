@@ -1,0 +1,90 @@
+// Looks: one switch that re-dresses the whole film (sky, fog, lights, shading, outline, colour grade, palette).
+// Pick per film in storyboard.meta.look, override per shot with shot.look. Add your own at the bottom.
+import type { Look, Grade, V3 } from './types';
+
+const G = (o: Partial<Grade> = {}): Grade => ({ saturate: 1.05, contrast: 1.05, brightness: 1, hue: 0, vignette: 0.35, grain: 0.04, tint: null, tintAlpha: 0.1, desat: 0, ...o });
+const L = (o: Omit<Look, 'grade' | 'palette' | 'outline' | 'fill'> & Partial<Pick<Look, 'grade' | 'palette' | 'outline' | 'fill'>>): Look => ({
+  outline: null, fill: { color: '#ffffff', intensity: 0.15, dir: [-4, 3, 5] as V3 }, palette: {}, grade: G(), ...o,
+});
+
+export const LOOKS: Record<string, Look> = {
+  'warm-night': L({ name: 'warm-night', description: 'cinematic lamp-lit night: amber light against deep blue. Stories, what-if, psychology, everyday scenes',
+    sky: ['#0f1330', '#5b3a63'], fog: { color: '#1c1838', near: 14, far: 55 },
+    ambient: { color: '#7d86c9', intensity: 0.5 }, hemi: { sky: '#5f6fc0', ground: '#3a2430', intensity: 0.55 },
+    key: { color: '#ffb36b', intensity: 2.6, dir: [5, 7, 6] }, rim: { color: '#7fb4ff', intensity: 2.2, dir: [-6, 4, -6] },
+    ground: '#2b2438', accent: '#f2b33d', accent2: '#7fd6e8', ink: '#0b0b12', paper: '#f4e9d8', shading: 'toon', outline: { color: '#0b0b12', width: 0.025 }, exposure: 1.05,
+    grade: G({ vignette: 0.5, tint: '#ffb36b', tintAlpha: 0.07 }), palette: { red: '#d9342b', blue: '#2e4f9e', mustard: '#e0a526', teal: '#2fa4a0', cream: '#f4e9d8', wood: '#8a5a3a', brick: '#6b3a32' } }),
+  'clean-day': L({ name: 'clean-day', description: 'bright friendly daylight, soft shading. Explainers, finance basics, kids, tech, how-it-works',
+    sky: ['#6fb7ff', '#e8f4ff'], fog: { color: '#dff0ff', near: 25, far: 90 },
+    ambient: { color: '#ffffff', intensity: 0.7 }, hemi: { sky: '#cfe8ff', ground: '#e8d9c0', intensity: 0.8 },
+    key: { color: '#fff3e0', intensity: 2.8, dir: [6, 10, 7] }, rim: { color: '#ffffff', intensity: 1.0, dir: [-6, 5, -6] },
+    ground: '#d8e6c8', accent: '#ff7a3d', accent2: '#2a8cff', ink: '#1b2238', paper: '#ffffff', shading: 'toon', outline: { color: '#1b2238', width: 0.022 }, exposure: 1.0,
+    grade: G({ vignette: 0.12, saturate: 1.1 }), palette: { red: '#ef4b4b', blue: '#2a8cff', green: '#3fbf7f', yellow: '#ffc93c', purple: '#8b5cf6', pink: '#ff7eb6' } }),
+  'golden-hour': L({ name: 'golden-hour', description: 'low warm sun, long shadows, haze. History, travel, nature, documentary, memoir',
+    sky: ['#4a79b8', '#ffc58a'], fog: { color: '#ffd7a8', near: 18, far: 70 },
+    ambient: { color: '#ffd9b0', intensity: 0.45 }, hemi: { sky: '#9ec3ff', ground: '#c98f5a', intensity: 0.6 },
+    key: { color: '#ffb067', intensity: 3.4, dir: [-7, 3.5, 6] }, rim: { color: '#ffe0b8', intensity: 1.4, dir: [6, 4, -7] },
+    ground: '#c9a46a', accent: '#e8623a', accent2: '#2f7f9e', ink: '#2a1a14', paper: '#f6e8cf', shading: 'toon', outline: { color: '#2a1a14', width: 0.02 }, exposure: 1.05,
+    grade: G({ vignette: 0.35, tint: '#ff9a4d', tintAlpha: 0.08, saturate: 1.12 }), palette: { sand: '#d9b777', stone: '#b7a58c', olive: '#7d8f4e', terracotta: '#c8643c' } }),
+  noir: L({ name: 'noir', description: 'dark, desaturated, one hard light, red accent. Mystery, true crime, conspiracy, horror-lite',
+    sky: ['#05060a', '#1a1c26'], fog: { color: '#0b0c12', near: 8, far: 36 },
+    ambient: { color: '#566080', intensity: 0.22 }, hemi: { sky: '#3a4260', ground: '#0e0f14', intensity: 0.3 },
+    key: { color: '#ffe2b8', intensity: 3.6, dir: [3, 9, 4] }, rim: { color: '#ff4d4d', intensity: 2.4, dir: [-6, 3, -5] },
+    ground: '#15161c', accent: '#e4322b', accent2: '#f1d9a6', ink: '#050507', paper: '#e9dfcb', shading: 'toon', outline: { color: '#000000', width: 0.02 }, exposure: 0.95,
+    grade: G({ vignette: 0.7, desat: 0.35, contrast: 1.15, grain: 0.07 }), palette: { red: '#e4322b', tape: '#e9c46a', file: '#c9a56a' } }),
+  'neon-city': L({ name: 'neon-city', description: 'magenta and cyan neon on dark glass. Tech, AI, future, cyber, gaming, crypto',
+    sky: ['#0a0620', '#3b1066'], fog: { color: '#150a33', near: 10, far: 50 },
+    ambient: { color: '#6b4cff', intensity: 0.4 }, hemi: { sky: '#6b4cff', ground: '#10051f', intensity: 0.5 },
+    key: { color: '#ff4fd8', intensity: 2.6, dir: [6, 6, 5] }, rim: { color: '#37e6ff', intensity: 3.0, dir: [-6, 4, -5] },
+    ground: '#120a26', accent: '#37e6ff', accent2: '#ff4fd8', ink: '#07030f', paper: '#e8e4ff', shading: 'toon', outline: { color: '#07030f', width: 0.02 }, exposure: 1.1,
+    grade: G({ vignette: 0.5, saturate: 1.25, contrast: 1.1 }), palette: { cyan: '#37e6ff', magenta: '#ff4fd8', lime: '#b6ff3c', violet: '#8b5cf6' } }),
+  'deep-space': L({ name: 'deep-space', description: 'black space, blue-violet nebula, hard sun. Space, physics, cosmology, time, future',
+    sky: ['#02030a', '#0b1030'], fog: null,
+    ambient: { color: '#4a5aa8', intensity: 0.28 }, hemi: { sky: '#3a4a9a', ground: '#0a0a18', intensity: 0.3 },
+    key: { color: '#fff1d6', intensity: 4.0, dir: [8, 4, 6] }, rim: { color: '#6a7bff', intensity: 2.0, dir: [-7, 2, -6] },
+    ground: '#0a0b18', accent: '#ffd36b', accent2: '#6a7bff', ink: '#03040c', paper: '#e8ecff', shading: 'soft', outline: null, exposure: 1.05,
+    grade: G({ vignette: 0.45, saturate: 1.15, grain: 0.05 }), palette: { sun: '#ffd36b', mars: '#d9663a', ice: '#bfe7ff', gas: '#c99ae8' } }),
+  'bio-glow': L({ name: 'bio-glow', description: 'warm organic reds and pinks with cyan glow, soft and wet. Human body, cells, medicine, evolution, microbes',
+    sky: ['#2a0710', '#7a1f33'], fog: { color: '#4a0c1c', near: 6, far: 30 },
+    ambient: { color: '#ff9aa8', intensity: 0.5 }, hemi: { sky: '#ff8fa0', ground: '#5a0f20', intensity: 0.7 },
+    key: { color: '#ffd0c0', intensity: 2.8, dir: [4, 6, 6] }, rim: { color: '#4fd1e8', intensity: 2.6, dir: [-6, 3, -5] },
+    ground: '#6a1426', accent: '#4fd1e8', accent2: '#ffd36b', ink: '#1a0509', paper: '#ffe9e4', shading: 'soft', outline: null, exposure: 1.05,
+    grade: G({ vignette: 0.45, saturate: 1.15, tint: '#ff6a85', tintAlpha: 0.08 }), palette: { organ: '#e87a8c', blood: '#b8283a', bone: '#e8dccb', nerve: '#ffd36b', cyan: '#4fd1e8', fat: '#f3d27a' } }),
+  parchment: L({ name: 'parchment', description: 'sepia paper and ink, warm candle light. History, ancient worlds, biography, mythology, philosophy',
+    sky: ['#8c6a46', '#f0d9ad'], fog: { color: '#e6cf9f', near: 14, far: 60 },
+    ambient: { color: '#ffe3b0', intensity: 0.55 }, hemi: { sky: '#ffe9c4', ground: '#8a6a44', intensity: 0.6 },
+    key: { color: '#ffd596', intensity: 2.8, dir: [5, 8, 6] }, rim: { color: '#fff1d6', intensity: 1.0, dir: [-6, 4, -6] },
+    ground: '#b69463', accent: '#9e2b25', accent2: '#2d5a6e', ink: '#2a1b10', paper: '#f1dfb8', shading: 'toon', outline: { color: '#2a1b10', width: 0.024 }, exposure: 1.0,
+    grade: G({ vignette: 0.5, saturate: 0.9, tint: '#c98a3a', tintAlpha: 0.1, grain: 0.06 }), palette: { crimson: '#9e2b25', gold: '#c99a2e', lapis: '#2d5a6e', stone: '#b7a58c', sand: '#d9b777' } }),
+  clinical: L({ name: 'clinical', description: 'clean white and teal lab light, crisp and calm. Science, health, psychology, medicine, research',
+    sky: ['#cfe9f2', '#f6fbfd'], fog: { color: '#eaf6fa', near: 20, far: 80 },
+    ambient: { color: '#ffffff', intensity: 0.8 }, hemi: { sky: '#e6f7ff', ground: '#cfdde3', intensity: 0.8 },
+    key: { color: '#ffffff', intensity: 2.6, dir: [5, 9, 7] }, rim: { color: '#7fe3f0', intensity: 1.4, dir: [-6, 4, -6] },
+    ground: '#e4eef2', accent: '#18b5c4', accent2: '#ff6b6b', ink: '#18323b', paper: '#ffffff', shading: 'toon', outline: { color: '#18323b', width: 0.02 }, exposure: 1.0,
+    grade: G({ vignette: 0.1, saturate: 1.05, brightness: 1.02 }), palette: { teal: '#18b5c4', coral: '#ff6b6b', mint: '#6fe3b5', navy: '#1c3d5a' } }),
+  'pastel-play': L({ name: 'pastel-play', description: 'soft toy-like pastels, round shapes, bouncy. Kids, psychology, feelings, relationships, self-improvement',
+    sky: ['#cdb8ff', '#ffe3f1'], fog: { color: '#ffe9f4', near: 24, far: 80 },
+    ambient: { color: '#ffffff', intensity: 0.75 }, hemi: { sky: '#e7dcff', ground: '#ffe0d0', intensity: 0.8 },
+    key: { color: '#fff1e6', intensity: 2.4, dir: [5, 9, 7] }, rim: { color: '#c9b8ff', intensity: 1.2, dir: [-6, 4, -6] },
+    ground: '#ffe9d6', accent: '#ff8fb8', accent2: '#8fa8ff', ink: '#3a2f5a', paper: '#fffaf5', shading: 'toon', outline: { color: '#3a2f5a', width: 0.02 }, exposure: 1.0,
+    grade: G({ vignette: 0.12, saturate: 1.1 }), palette: { pink: '#ff8fb8', lilac: '#b79cff', mint: '#8fe8c8', butter: '#ffe38f', sky: '#8fc8ff' } }),
+  'gold-finance': L({ name: 'gold-finance', description: 'deep navy, polished gold, glass towers. Wealth, money, business, investing, economics, luxury',
+    sky: ['#070d24', '#1d3363'], fog: { color: '#0d1a3d', near: 14, far: 60 },
+    ambient: { color: '#8aa4e8', intensity: 0.4 }, hemi: { sky: '#4a6ac0', ground: '#14203f', intensity: 0.5 },
+    key: { color: '#ffe2a0', intensity: 3.2, dir: [5, 8, 6] }, rim: { color: '#6ea8ff', intensity: 2.0, dir: [-6, 4, -6] },
+    ground: '#101c3c', accent: '#f5c04a', accent2: '#3ddc97', ink: '#060a1a', paper: '#f3efe3', shading: 'toon', outline: { color: '#060a1a', width: 0.02 }, exposure: 1.05,
+    grade: G({ vignette: 0.45, contrast: 1.1, saturate: 1.1 }), palette: { gold: '#f5c04a', green: '#3ddc97', red: '#ff5a67', navy: '#14203f', silver: '#cfd6e8' } }),
+  'ocean-deep': L({ name: 'ocean-deep', description: 'teal and blue water light, caustic haze. Ocean, nature, animals, climate, survival',
+    sky: ['#04334a', '#1a7f9a'], fog: { color: '#0d5f7a', near: 6, far: 34 },
+    ambient: { color: '#7fd0e8', intensity: 0.5 }, hemi: { sky: '#7fe0ff', ground: '#073548', intensity: 0.7 },
+    key: { color: '#d6fbff', intensity: 2.6, dir: [3, 10, 4] }, rim: { color: '#8affd8', intensity: 1.6, dir: [-6, 3, -5] },
+    ground: '#0b4b61', accent: '#ffcf4a', accent2: '#ff7a6b', ink: '#02202c', paper: '#e8fbff', shading: 'soft', outline: null, exposure: 1.0,
+    grade: G({ vignette: 0.4, saturate: 1.15, tint: '#2fd0e8', tintAlpha: 0.08 }), palette: { coral: '#ff7a6b', kelp: '#3fbf7f', sand: '#e8d6a0', pearl: '#f4f0ff' } }),
+};
+
+export const lookNames = () => Object.keys(LOOKS);
+export function getLook(name?: string): Look {
+  const l = LOOKS[name || 'warm-night'];
+  if (!l) throw new Error(`unknown look "${name}". Available: ${lookNames().join(', ')}`);
+  return l;
+}

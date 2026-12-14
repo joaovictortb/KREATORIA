@@ -1,0 +1,7 @@
+variante      F0     dur
+atual           99    8.7
+grave15         91    8.7
+grave25         88    8.7
+grave25sala     88    8.7
+
+--ERR--

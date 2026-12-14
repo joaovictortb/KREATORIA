@@ -1,0 +1,11 @@
+Aviso do Maestro (07/12, ~19:55)
+
+Os 13 arquivos voz/v01.mp3 a v13.mp3 começam LENDO EM VOZ ALTA a instrução de estilo
+("Narre em português do Brasil, como um senhor contador de histórias bíblicas, voz masculina, grave...").
+Confirmado na transcrição asr.json (todas as 13 partes).
+
+Antes de montar o vídeo: cortar o trecho da instrução de cada parte (ou regravar sem a instrução no texto),
+mantendo a MESMA voz (o João Victor ouviu a parte 13 e gostou muito). Transcrever de novo e conferir
+antes de gerar legendas e postar.
+
+[OK 20:07] Instrucao cortada dos 13 audios (originais em voz_raw) e conferida por transcricao.

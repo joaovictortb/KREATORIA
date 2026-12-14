@@ -1,0 +1,19 @@
+# Ester: para um tempo como este (Parte 2)
+
+| nº | frase | ref | desc | pers |
+|---|---|---|---|---|
+| 1 | No terceiro dia, Ester vestiu os trajes reais e se pôs no pátio interior do palácio. | Et 5:1 | Ester, sozinha e de pé no pátio interior do palácio de Susã, com colunas altas e a porta da sala do trono ao fundo. Ela está com medo, mas firme. | Ester |
+| 2 | Quando o rei a viu, ela encontrou favor diante dele, e ele lhe estendeu o cetro de ouro. | Et 5:2 | Ester, de pé ao pé dos degraus do trono, e o rei estendendo para ela o cetro de ouro. Salão vazio, só os dois. | Ester, Assuero |
+| 3 | Ela então tocou a ponta do cetro, e o soberano lhe ofereceu até a metade do reino. | Et 5:2-3 | Close da ponta do cetro: Ester toca a ponta com os dedos, e o rei, segurando o cetro, abre a outra mão num gesto generoso, oferecendo metade do reino. | Ester, Assuero |
+| 4 | Ester, porém, não fez logo o seu pedido e convidou o rei e Hamã para um banquete. | Et 5:4 | Ester, diante do trono, convida com um gesto o rei e Hamã para um banquete. O rei escuta curioso, e Hamã, de pé ao lado, sorri orgulhoso. | Ester, Assuero, Haman |
+| 5 | Enquanto bebiam vinho, o monarca repetiu a pergunta, e ela os chamou para outra festa no dia seguinte. | Et 5:6-8 | Ester em primeiro plano, à mesa do banquete, faz o convite com a mão aberta; o rei e Hamã aparecem desfocados ao fundo. | Ester |
+| 6 | Hamã saiu alegre, mas se encheu de ira ao ver que Mardoqueu não se levantava diante dele. | Et 5:9 | Hamã em primeiro plano, furioso; ao fundo, Mardoqueu sentado e calmo junto a um portão de pedra lisa. | Haman, Mardoqueu |
+| 7 | Naquela noite, o rei não conseguiu dormir e mandou que lessem para ele o livro das crônicas. | Et 6:1 | No quarto, à noite, o rei está sentado na cama, sem sono, enquanto um escriba lê para ele um grande rolo das crônicas à luz de uma lamparina. | Assuero |
+| 8 | Ali estava escrito que Mardoqueu denunciara uma conspiração contra o soberano, mas nada recebera em recompensa. | Et 6:2-3 | Lembrança do que estava escrito: Mardoqueu, na porta do palácio, escuta escondido dois guardas tramando contra o rei e fica alarmado. | Mardoqueu |
+| 9 | Então o rei ordenou que o próprio Hamã conduzisse aquele homem pela praça da cidade, proclamando a sua honra. | Et 6:10-11 | Hamã caminha à frente puxando as rédeas e gritando a proclamação; atrás dele, o cavalo branco com Mardoqueu montado, em manto real. | Haman, Mardoqueu |
+| 10 | No segundo banquete, Ester suplicou ao rei que poupasse a sua vida e a do seu povo, destinado à destruição. | Et 7:3-4 | Ester ajoelhada aos pés do rei, mãos abertas para cima, suplicando; o rei se inclina para ela, chocado, estendendo a mão. | Ester, Assuero |
+| 11 | Quando ele quis saber quem ousara tramar aquilo, ela respondeu que o inimigo era o perverso Hamã. | Et 7:5-6 | Ester, de pé, aponta para Hamã; Hamã recua, apavorado. | Ester, Haman |
+| 12 | Assim, o perseguidor foi pendurado na mesma forca que ele preparara para Mardoqueu. | Et 7:9-10 | A forca de madeira, alta e vazia, sobre uma colina ao entardecer. |  |
+| 13 | Como o primeiro decreto não podia ser revogado, o rei permitiu que os judeus defendessem a própria vida. | Et 8:8-11 | Close da mão do rei pressionando o anel de sinete na cera vermelha sobre um pergaminho em branco. |  |
+| 14 | Depois do livramento, Mardoqueu ordenou que celebrassem o Purim, lembrando o tempo em que o luto se transformou em festa. | Et 9:20-22 | Festa do Purim nas ruas: Mardoqueu, no alto dos degraus, abre os braços chamando o povo para celebrar. Famílias judias dançam, comem juntas e trocam cestas de comida. | Mardoqueu |
+| 15 | Deus não é nomeado nesse livro, mas a sua mão guiou cada passo na hora certa. | Et 9:20-22 | Vista do palácio e da cidade de Susã ao amanhecer, sem pessoas. Raios de luz atravessam as nuvens e iluminam o palácio, sugerindo a mão de Deus agindo em silêncio. |  |

@@ -1,0 +1,10 @@
+Playlists a criar (adicionar os vídeos já no ar de cada série; ordem Parte 1, 2, 3...):
+1. José do Egito - Histórias bíblicas
+2. Moisés e o Mar Vermelho
+3. Noé e a Arca
+4. Jonas e o Grande Peixe
+5. Daniel na cova dos leões
+6. Davi e Golias
+7. Salmos e Versículo do Dia
+Descrição padrão: Série bíblica do canal Reencontro em Família. Assista em ordem.
+Visibilidade: Pública. Marcar 'Adicionar novos vídeos ao topo' desligado.

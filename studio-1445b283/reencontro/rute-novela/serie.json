@@ -1,0 +1,29 @@
+{
+ "slug": "rute-novela",
+ "titulo": "Rute e Noemi",
+ "livro": "Rute",
+ "abrev": "Rt",
+ "total": 3,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "juggernaut_xl_v9",
+ "candidatos": 3,
+ "formato": "jose",
+ "ritmo": {
+  "velocidade": 0.9,
+  "pausa_frase": 0.45,
+  "pausa_virgula": 0.15,
+  "gap": 1.0
+ },
+ "ambiente": true,
+ "personagens": {
+  "rute": {
+   "gatilho": "rtxrute",
+   "classe": "young woman",
+   "ficha": "young Moabite woman, about 25 years old, long dark brown hair, olive skin, brown eyes, gentle face, red-earth linen veil, simple beige tunic, ancient Israel"
+  }
+ },
+ "_nota": "PILOTO NOVELA v1 (TIPO B), pedido do maestro os-xilas-29 em 10/12. Imagens = Rute p1 aprovadas (cena 12 = cópia do close da cena 10, abertura). NÃO publicar.",
+ "voz_antes_11_12": "voz_G_charon.json"
+}

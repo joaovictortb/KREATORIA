@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "f61295cc-e24f-41bb-ab13-b552311cb98d",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "CLAUDE.md": {
+      "hash": "89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\89\\89da2e4c359b2122512956245134c2f98e61ed9fd5d0fc302d71c6eadc74598c"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "bc7ff2e743d8c95e30ff5c0cc87ad41e44151942473924011cdad94a9a5e35fe",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\bc\\bc7ff2e743d8c95e30ff5c0cc87ad41e44151942473924011cdad94a9a5e35fe"
+    },
+    "meta.json": {
+      "hash": "1c79306b7ac5c5566b317d9ccc13e7e70701553a80fd3b4696204929b6107986",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\1c\\1c79306b7ac5c5566b317d9ccc13e7e70701553a80fd3b4696204929b6107986"
+    },
+    "package.json": {
+      "hash": "cd823a20244c990a8027cd89f3851506f2b5a5f4bd4d15b6a630342332000522",
+      "content": "C:\\Users\\João\\.cache\\hyperframes\\history\\f61295cc-e24f-41bb-ab13-b552311cb98d\\blobs\\cd\\cd823a20244c990a8027cd89f3851506f2b5a5f4bd4d15b6a630342332000522"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "c7da2513-ba07-463a-93b8-2b308c9f846b",
+      "completedAt": 1796325326163,
+      "output": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\demo-teste\\renders\\demo-teste_2026-12-03_16-15-09.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

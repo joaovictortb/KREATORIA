@@ -1,0 +1,16 @@
+{
+ "cenas": {
+  "2": {
+   "ip": 0.12,
+   "personagem": false,
+   "prompt": "inside the belly of a gigantic fish, vast dark cavern of glistening pink flesh, huge curved ribs arching overhead, seawater and seaweed on the floor, small figure of Jonah sitting hugging his knees, wide shot",
+   "neg": "fish head, fish tail, eyes of fish, plain background, cave rock"
+  },
+  "3": {
+   "ip": 0.12,
+   "personagem": false,
+   "prompt": "inside the belly of a gigantic fish, cavern of wet pink flesh and curved ribs, Jonah kneeling in shallow seawater praying with clasped hands, faint light, full body, wide shot",
+   "neg": "fish head, fish tail, eyes of fish, plain background, cave rock"
+  }
+ }
+}

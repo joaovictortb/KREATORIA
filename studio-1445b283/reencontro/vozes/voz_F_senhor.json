@@ -1,0 +1,3 @@
+{"_nota": "Senhor ~70 anos, grave (F0 ~92 Hz). Criado 10/12 por descrição no VoxCPM2 (instruct D1, seed 19) e congelado como referência de clone: timbre igual em todas as falas. Voz sintética, sem pessoa real.",
+ "engine": "voxcpm2", "seed": 7, "speed": 0.85,
+ "ref_audio": "ref_senhor_D1.wav", "ref_text_arquivo": "ref_senhor_D1.txt"}

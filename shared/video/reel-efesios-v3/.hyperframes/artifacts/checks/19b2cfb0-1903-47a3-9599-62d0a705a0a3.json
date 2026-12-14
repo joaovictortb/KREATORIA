@@ -1,0 +1,1334 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"0.150\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"4.851\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"13.165\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"24.041\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "studio_missing_editable_id",
+        "severity": "warning",
+        "message": "<div class=\"scene\" data-start=\"30.560\" data-track-index=\"0\"> has no id, so Studio cannot use a stable edit target for its timeline and canvas controls.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable, human-readable id such as id=\"hero-title\" or id=\"scene-1-card\" to every timeline-visible element you want agents or Studio to edit."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i0\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i1\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i2\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <img id=\"i3\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\João\\agentes\\os-xilas\\shared\\video\\reel-efesios-v3\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"vo\" is 35.90s but its slot (data-duration) is 36.45s — the slot is shortened to the media length when rendered. Set data-duration to ~35.90s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "36.455",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 24,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#cr0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 301.59,
+          "y": 160,
+          "width": 476.82,
+          "height": 28
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 301.59,
+          "top": 160,
+          "right": 778.41,
+          "bottom": 188,
+          "width": 476.82,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Gustave Doré · Davi e Jônatas · domínio público",
+        "message": "<div> \"Gustave Doré · Davi e Jônatas · domínio público\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 2.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "selector": "#kk0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 178.84,
+          "y": 1136.97,
+          "width": 722.3,
+          "height": 38
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 178.84,
+          "top": 1136.97,
+          "right": 901.14,
+          "bottom": 1174.97,
+          "width": 722.3,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Carta aos Efésios · capítulo 4",
+        "message": "<div> \"Carta aos Efésios · capítulo 4\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 2.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "selector": "#bb0_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 110.7,
+          "y": 1191.97,
+          "width": 858.6,
+          "height": 123
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 110.7,
+          "top": 1191.97,
+          "right": 969.3,
+          "bottom": 1314.97,
+          "width": 858.6,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Perdoar não é sentir.",
+        "message": "<div> \"Perdoar não é sentir.\" is outside the safe area: TikTok (left and right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 2.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "selector": "#bb0_1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 342.59,
+          "y": 1289.48,
+          "width": 394.8,
+          "height": 123
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 342.59,
+          "top": 1289.48,
+          "right": 737.39,
+          "bottom": 1412.48,
+          "width": 394.8,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "É decidir.",
+        "message": "<div> \"É decidir.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 2.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "selector": "#su0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 198.8,
+          "y": 1520.53,
+          "width": 682.4,
+          "height": 55
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 198.8,
+          "top": 1520.53,
+          "right": 881.2,
+          "bottom": 1575.53,
+          "width": 682.4,
+          "height": 55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Perdão não é sentimento. É decisão.",
+        "message": "<div> \"Perdão não é sentimento. É decisão.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 2.025,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "selector": "div.ref",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 84,
+          "y": 78,
+          "width": 390.7,
+          "height": 37
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 84,
+          "top": 78,
+          "right": 474.7,
+          "bottom": 115,
+          "width": 390.7,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Efésios 4:32 · ARC",
+        "message": "<div> \"Efésios 4:32 · ARC\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 34.43,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.025,
+          6.076,
+          10.126,
+          14.177,
+          18.228,
+          22.278,
+          26.329,
+          30.379,
+          34.43
+        ]
+      },
+      {
+        "selector": "div.hand",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 716.89,
+          "y": 79,
+          "width": 279.11,
+          "height": 35
+        },
+        "time": 2.025,
+        "rect": {
+          "left": 716.89,
+          "top": 79,
+          "right": 996,
+          "bottom": 114,
+          "width": 279.11,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "@reencontroemfamilia",
+        "message": "<div> \"@reencontroemfamilia\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.025,
+        "lastSeen": 34.43,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.025,
+          6.076,
+          10.126,
+          14.177,
+          18.228,
+          22.278,
+          26.329,
+          30.379,
+          34.43
+        ]
+      },
+      {
+        "selector": "#cr1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 290.78,
+          "y": 160,
+          "width": 498.42,
+          "height": 28
+        },
+        "time": 6.076,
+        "rect": {
+          "left": 290.78,
+          "top": 160,
+          "right": 789.2,
+          "bottom": 188,
+          "width": 498.42,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Gustave Doré · O Beijo de Judas · domínio públic",
+        "message": "<div> \"Gustave Doré · O Beijo de Judas · domínio públic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.076,
+        "lastSeen": 10.126,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.076,
+          10.126
+        ]
+      },
+      {
+        "selector": "#bb1_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 104.25,
+          "y": 1118.08,
+          "width": 871.5,
+          "height": 123
+        },
+        "time": 6.076,
+        "rect": {
+          "left": 104.25,
+          "top": 1118.08,
+          "right": 975.75,
+          "bottom": 1241.08,
+          "width": 871.5,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Machucar é humano.",
+        "message": "<div> \"Machucar é humano.\" is outside the safe area: TikTok (left and right edges), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.076,
+        "lastSeen": 10.126,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.076,
+          10.126
+        ]
+      },
+      {
+        "selector": "#bb1_1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 153.88,
+          "y": 1215.59,
+          "width": 772.25,
+          "height": 123
+        },
+        "time": 6.076,
+        "rect": {
+          "left": 153.88,
+          "top": 1215.59,
+          "right": 926.13,
+          "bottom": 1338.59,
+          "width": 772.25,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Guardar é escolha.",
+        "message": "<div> \"Guardar é escolha.\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.076,
+        "lastSeen": 10.126,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.076,
+          10.126
+        ]
+      },
+      {
+        "selector": "#sm1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 240.53,
+          "y": 1353.11,
+          "width": 598.92,
+          "height": 46
+        },
+        "time": 6.076,
+        "rect": {
+          "left": 240.53,
+          "top": 1353.11,
+          "right": 839.45,
+          "bottom": 1399.11,
+          "width": 598.92,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "E toda escolha pode se desfazer hoje.",
+        "message": "<div> \"E toda escolha pode se desfazer hoje.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.076,
+        "lastSeen": 10.126,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.076,
+          10.126
+        ]
+      },
+      {
+        "selector": "#su1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 158.06,
+          "y": 1468.06,
+          "width": 763.88,
+          "height": 107.47
+        },
+        "time": 6.076,
+        "rect": {
+          "left": 158.06,
+          "top": 1468.06,
+          "right": 921.94,
+          "bottom": 1575.53,
+          "width": 763.88,
+          "height": 107.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Machucar é humano. Guardar a mágoa é escolha. E ",
+        "message": "<div> \"Machucar é humano. Guardar a mágoa é escolha. E \" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.076,
+        "lastSeen": 10.126,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          6.076,
+          10.126
+        ]
+      },
+      {
+        "selector": "#cr2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 248.72,
+          "y": 160,
+          "width": 582.56,
+          "height": 28
+        },
+        "time": 14.177,
+        "rect": {
+          "left": 248.72,
+          "top": 160,
+          "right": 831.28,
+          "bottom": 188,
+          "width": 582.56,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Rembrandt · O Retorno do Filho Pródigo · domínio",
+        "message": "<div> \"Rembrandt · O Retorno do Filho Pródigo · domínio\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.177,
+        "lastSeen": 22.278,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          14.177,
+          18.228,
+          22.278
+        ]
+      },
+      {
+        "selector": "#bb2_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 90.19,
+          "y": 975.8,
+          "width": 899.62,
+          "height": 356.48
+        },
+        "time": 14.177,
+        "rect": {
+          "left": 90.19,
+          "top": 975.8,
+          "right": 989.81,
+          "bottom": 1332.28,
+          "width": 899.62,
+          "height": 356.48
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Antes, sede uns para com os outros benignos, mis",
+        "message": "<div> \"Antes, sede uns para com os outros benignos, mis\" is outside the safe area: TikTok (left and right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (right and bottom edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.177,
+        "lastSeen": 22.278,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          14.177,
+          18.228,
+          22.278
+        ]
+      },
+      {
+        "selector": "#sm2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 192.78,
+          "y": 1353.11,
+          "width": 694.44,
+          "height": 46
+        },
+        "time": 14.177,
+        "rect": {
+          "left": 192.78,
+          "top": 1353.11,
+          "right": 887.22,
+          "bottom": 1399.11,
+          "width": 694.44,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "como também Deus vos perdoou em Cristo.",
+        "message": "<div> \"como também Deus vos perdoou em Cristo.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.177,
+        "lastSeen": 22.278,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          14.177,
+          18.228,
+          22.278
+        ]
+      },
+      {
+        "selector": "#su2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 202.19,
+          "y": 1468.06,
+          "width": 675.61,
+          "height": 107.47
+        },
+        "time": 14.177,
+        "rect": {
+          "left": 202.19,
+          "top": 1468.06,
+          "right": 877.8,
+          "bottom": 1575.53,
+          "width": 675.61,
+          "height": 107.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Antes, sede uns para com os outros benignos, mis",
+        "message": "<div> \"Antes, sede uns para com os outros benignos, mis\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.177,
+        "lastSeen": 18.228,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.177,
+          18.228
+        ]
+      },
+      {
+        "selector": "#su3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 183.19,
+          "y": 1468.06,
+          "width": 713.61,
+          "height": 107.47
+        },
+        "time": 22.278,
+        "rect": {
+          "left": 183.19,
+          "top": 1468.06,
+          "right": 896.8,
+          "bottom": 1575.53,
+          "width": 713.61,
+          "height": 107.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "perdoando-vos uns aos outros, como também Deus v",
+        "message": "<div> \"perdoando-vos uns aos outros, como também Deus v\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.278,
+        "lastSeen": 22.278,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.278
+        ]
+      },
+      {
+        "selector": "#cr3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 289.72,
+          "y": 160,
+          "width": 500.56,
+          "height": 28
+        },
+        "time": 26.329,
+        "rect": {
+          "left": 289.72,
+          "top": 160,
+          "right": 790.28,
+          "bottom": 188,
+          "width": 500.56,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Jan Steen · A Oração em Família · domínio públic",
+        "message": "<div> \"Jan Steen · A Oração em Família · domínio públic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.329,
+        "lastSeen": 30.379,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.329,
+          30.379
+        ]
+      },
+      {
+        "selector": "#bb3_0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 162.8,
+          "y": 1118.08,
+          "width": 754.4,
+          "height": 123
+        },
+        "time": 26.329,
+        "rect": {
+          "left": 162.8,
+          "top": 1118.08,
+          "right": 917.2,
+          "bottom": 1241.08,
+          "width": 754.4,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Comece por quem",
+        "message": "<div> \"Comece por quem\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.329,
+        "lastSeen": 30.379,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.329,
+          30.379
+        ]
+      },
+      {
+        "selector": "#bb3_1",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 323.67,
+          "y": 1215.59,
+          "width": 432.64,
+          "height": 123
+        },
+        "time": 26.329,
+        "rect": {
+          "left": 323.67,
+          "top": 1215.59,
+          "right": 756.31,
+          "bottom": 1338.59,
+          "width": 432.64,
+          "height": 123
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "está perto.",
+        "message": "<div> \"está perto.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.329,
+        "lastSeen": 30.379,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.329,
+          30.379
+        ]
+      },
+      {
+        "selector": "#sm3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 140.53,
+          "y": 1353.11,
+          "width": 798.92,
+          "height": 46
+        },
+        "time": 26.329,
+        "rect": {
+          "left": 140.53,
+          "top": 1353.11,
+          "right": 939.45,
+          "bottom": 1399.11,
+          "width": 798.92,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Em casa, no trabalho, naquela conversa pendente.",
+        "message": "<div> \"Em casa, no trabalho, naquela conversa pendente.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.329,
+        "lastSeen": 30.379,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.329,
+          30.379
+        ]
+      },
+      {
+        "selector": "#su4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 129.13,
+          "y": 1468.06,
+          "width": 821.73,
+          "height": 107.47
+        },
+        "time": 26.329,
+        "rect": {
+          "left": 129.13,
+          "top": 1468.06,
+          "right": 950.86,
+          "bottom": 1575.53,
+          "width": 821.73,
+          "height": 107.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Se Deus perdoou você, comece por perdoar quem es",
+        "message": "<div> \"Se Deus perdoou você, comece por perdoar quem es\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.329,
+        "lastSeen": 30.379,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.329,
+          30.379
+        ]
+      },
+      {
+        "selector": "#oh4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160.73,
+          "y": 809.5,
+          "width": 758.54,
+          "height": 96
+        },
+        "time": 34.43,
+        "rect": {
+          "left": 160.73,
+          "top": 809.5,
+          "right": 919.27,
+          "bottom": 905.5,
+          "width": 758.54,
+          "height": 96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "@reencontroemfamilia",
+        "message": "<div> \"@reencontroemfamilia\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.43,
+        "lastSeen": 34.43,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.43
+        ]
+      },
+      {
+        "selector": "#su5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 151.44,
+          "y": 1468.06,
+          "width": 777.12,
+          "height": 107.47
+        },
+        "time": 34.43,
+        "rect": {
+          "left": 151.44,
+          "top": 1468.06,
+          "right": 928.56,
+          "bottom": 1575.53,
+          "width": 777.12,
+          "height": 107.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Salve pra lembrar disso quando a mágoa bater.",
+        "message": "<div> \"Salve pra lembrar disso quando a mágoa bater.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.43,
+        "lastSeen": 34.43,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.43
+        ]
+      }
+    ],
+    "duration": 36.455,
+    "samples": [
+      2.025,
+      6.076,
+      10.126,
+      14.177,
+      18.228,
+      22.278,
+      26.329,
+      30.379,
+      34.43
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 24,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.85:1; WCAG AA requires 4.5:1.",
+        "text": "Gustave Doré · Davi e Jônatas · domínio público",
+        "fg": "rgb(162,152,141)",
+        "bg": "rgb(69,59,51)",
+        "ratio": 3.85,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(174,166,156)",
+        "large": false,
+        "selector": "#cr0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 84,
+          "y": 160,
+          "width": 912,
+          "height": 28
+        },
+        "time": 2.025,
+        "times": [
+          2.025
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.07:1; WCAG AA requires 3:1.",
+        "text": "@reencontroemfamilia",
+        "fg": "rgb(247,238,225)",
+        "bg": "rgb(243,231,204)",
+        "ratio": 1.07,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(137,132,124)",
+        "large": true,
+        "selector": "#oh4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 160.734375,
+          "y": 809.5,
+          "width": 758.53125,
+          "height": 96
+        },
+        "time": 34.43,
+        "times": [
+          34.43
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.4:1; WCAG AA requires 3:1.",
+        "text": "A Palavra todos os dias",
+        "fg": "rgb(232,195,154)",
+        "bg": "rgb(139,176,195)",
+        "ratio": 1.4,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(103,86,68)",
+        "large": true,
+        "selector": "#ot4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 309.8125,
+          "y": 976.5,
+          "width": 460.375,
+          "height": 54
+        },
+        "time": 34.43,
+        "times": [
+          34.43
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.01:1; WCAG AA requires 3:1.",
+        "text": "Efésios 4:32 · ARC",
+        "fg": "rgb(250,238,218)",
+        "bg": "rgb(253,239,209)",
+        "ratio": 1.01,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(145,138,127)",
+        "large": true,
+        "selector": "#of4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 365.375,
+          "y": 1076.5,
+          "width": 349.234375,
+          "height": 34
+        },
+        "time": 34.43,
+        "times": [
+          34.43
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.32:1; WCAG AA requires 3:1.",
+        "text": "Efésios 4:32 · ARC",
+        "fg": "rgb(232,195,154)",
+        "bg": "rgb(249,225,215)",
+        "ratio": 1.32,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(151,127,100)",
+        "large": true,
+        "selector": "div > div:nth-of-type(13) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 84,
+          "y": 78,
+          "width": 390.703125,
+          "height": 37
+        },
+        "time": 34.43,
+        "times": [
+          34.43
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.08:1; WCAG AA requires 3:1.",
+        "text": "@reencontroemfamilia",
+        "fg": "rgb(249,242,232)",
+        "bg": "rgb(253,251,249)",
+        "ratio": 1.08,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(149,145,139)",
+        "large": true,
+        "selector": "div > div:nth-of-type(13) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 716.890625,
+          "y": 79,
+          "width": 279.109375,
+          "height": 35
+        },
+        "time": 34.43,
+        "times": [
+          34.43
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.025,
+      10.126,
+      18.228,
+      26.329,
+      34.43
+    ],
+    "checked": 36,
+    "passed": 30
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Gustave Doré · Davi e Jônatas · domín...\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Gustave Doré · Davi e Jônatas · domínio público",
+        "selector": "#cr0",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 301.59,
+          "y": 165.79,
+          "width": 476.82,
+          "height": 28
+        },
+        "time": 0.25,
+        "times": [
+          0,
+          0,
+          0.25,
+          4.994,
+          13.359,
+          24.22,
+          31.336
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 4.619,
+        "elements": [
+          {
+            "selector": "#cr0",
+            "text": "Gustave Doré · Davi e Jônatas · domínio público",
+            "fontPx": 21,
+            "time": 0.25,
+            "seconds": 4.619
+          },
+          {
+            "selector": "#cr1",
+            "text": "Gustave Doré · O Beijo de Judas · domínio público",
+            "fontPx": 21,
+            "time": 4.994,
+            "seconds": 8.24
+          },
+          {
+            "selector": "#cr2",
+            "text": "Rembrandt · O Retorno do Filho Pródigo · domínio público",
+            "fontPx": 21,
+            "time": 13.359,
+            "seconds": 10.736
+          },
+          {
+            "selector": "#cr3",
+            "text": "Jan Steen · A Oração em Família · domínio público",
+            "fontPx": 21,
+            "time": 24.22,
+            "seconds": 6.367
+          },
+          {
+            "selector": "#of4",
+            "text": "Efésios 4:32 · ARC",
+            "fontPx": 25,
+            "time": 31.336,
+            "seconds": 5.119
+          },
+          {
+            "selector": "div.hand",
+            "text": "@reencontroemfamilia",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 36.455
+          },
+          {
+            "selector": "div.ref",
+            "text": "Efésios 4:32 · ARC",
+            "fontPx": 27,
+            "time": 0,
+            "seconds": 36.455
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 292
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

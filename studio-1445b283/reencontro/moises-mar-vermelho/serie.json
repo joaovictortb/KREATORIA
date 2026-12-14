@@ -1,0 +1,25 @@
+{
+ "title": "Moisés e o Mar Vermelho",
+ "serie_kick": "A HISTÓRIA DE MOISÉS · PARTE {p} DE {n}",
+ "default_ref": "Êxodo 14",
+ "parts": {
+  "1": {
+   "sel": [
+    1,
+    2,
+    3
+   ],
+   "end_quote": "“Não temais; estai firmes, e vede o livramento do Senhor.”",
+   "end_ref": "ÊXODO 14:13 · CONTINUA NA PARTE 2"
+  },
+  "2": {
+   "sel": [
+    4,
+    5,
+    6
+   ],
+   "end_quote": "“O Senhor pelejará por vós, e vós vos calareis.”",
+   "end_ref": "ÊXODO 14:14"
+  }
+ }
+}

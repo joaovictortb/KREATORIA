@@ -1,0 +1,632 @@
+{
+ "meta": {
+  "title": "The Empty Ship",
+  "look": "noir",
+  "fps": 24,
+  "quality": "standard"
+ },
+ "cast": {
+  "inv": {
+   "preset": "detective"
+  }
+ },
+ "shots": [
+  {
+   "id": "drift",
+   "at": {
+    "line": 0
+   },
+   "env": {
+    "type": "ocean"
+   },
+   "props": [
+    {
+     "type": "boat",
+     "pos": [
+      1.2,
+      0,
+      -5
+     ],
+     "scale": 1.9,
+     "anim": {
+      "sway": 0.03
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "fog",
+     "n": 14,
+     "color": "#7a86a8"
+    }
+   ],
+   "ui": [
+    {
+     "type": "title",
+     "text": "THE *EMPTY* SHIP",
+     "y": 14,
+     "size": 62,
+     "from": 0.5,
+     "until": 4.2
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "pos": [
+     -4,
+     1.6,
+     6
+    ],
+    "target": [
+     1.2,
+     1.4,
+     -5
+    ],
+    "distTo": 9,
+    "dist": 15
+   }
+  },
+  {
+   "id": "file",
+   "at": {
+    "line": 1
+   },
+   "env": {
+    "type": "room",
+    "wall": "#2a2430",
+    "window": false,
+    "shelf": false,
+    "rug": false
+   },
+   "focus": "inv",
+   "cast": [
+    {
+     "ref": "inv",
+     "pos": [
+      -2.2,
+      0,
+      0.4
+     ],
+     "rot": 12,
+     "pose": "think",
+     "mood": "think"
+    }
+   ],
+   "props": [
+    {
+     "type": "desk",
+     "pos": [
+      1.0,
+      0,
+      0.4
+     ]
+    },
+    {
+     "type": "caseFile",
+     "pos": [
+      0.6,
+      0.8,
+      0.4
+     ],
+     "text": "MARY CELESTE",
+     "stamp": "UNSOLVED",
+     "angle": -0.2
+    },
+    {
+     "type": "lamp",
+     "kind": "desk",
+     "pos": [
+      1.9,
+      0.8,
+      0.2
+     ],
+     "color": "#ffcf8a"
+    },
+    {
+     "type": "magnifier",
+     "pos": [
+      1.3,
+      0.8,
+      0.7
+     ]
+    }
+   ],
+   "ui": [
+    {
+     "type": "counter",
+     "label": "people aboard",
+     "value": 10,
+     "over": 1.2,
+     "x": 50,
+     "y": 13,
+     "from": 0.6,
+     "accent": "#e4322b"
+    }
+   ],
+   "camera": {
+    "rig": "orbit",
+    "target": [
+     0.2,
+     1.2,
+     0.4
+    ],
+    "radius": 6.2,
+    "from": -14,
+    "angle": 28,
+    "height": 0.7
+   }
+  },
+  {
+   "id": "cargo",
+   "at": {
+    "line": 2
+   },
+   "look": "noir",
+   "env": {
+    "type": "ocean"
+   },
+   "props": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      -0.5
+     ],
+     "w": 6,
+     "h": 0.4,
+     "d": 3,
+     "color": "#5a4630"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -1.4,
+      0.4,
+      -0.4
+     ],
+     "w": 0.9,
+     "h": 0.9,
+     "d": 0.9,
+     "color": "#8a5a3a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -0.3,
+      0.4,
+      -0.2
+     ],
+     "w": 0.9,
+     "h": 0.9,
+     "d": 0.9,
+     "color": "#8a5a3a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      0.9,
+      0.4,
+      -0.5
+     ],
+     "w": 0.9,
+     "h": 0.9,
+     "d": 0.9,
+     "color": "#8a5a3a"
+    },
+    {
+     "type": "box",
+     "pos": [
+      -0.8,
+      1.3,
+      -0.3
+     ],
+     "w": 0.9,
+     "h": 0.9,
+     "d": 0.9,
+     "color": "#9a6a44"
+    },
+    {
+     "type": "lamp",
+     "kind": "floor",
+     "pos": [
+      2.2,
+      0.4,
+      -0.6
+     ],
+     "color": "#ffcf8a",
+     "light": true
+    }
+   ],
+   "ui": [
+    {
+     "type": "label",
+     "text": "CARGO: *UNTOUCHED*",
+     "y": 15,
+     "size": 46,
+     "from": 0.4
+    }
+   ],
+   "camera": {
+    "rig": "orbit",
+    "target": [
+     0,
+     0.9,
+     -0.3
+    ],
+    "radius": 6.5,
+    "from": -30,
+    "angle": 36,
+    "height": 0.6
+   }
+  },
+  {
+   "id": "missing",
+   "at": {
+    "line": 3
+   },
+   "env": {
+    "type": "room",
+    "wall": "#241f2b",
+    "window": false,
+    "shelf": false,
+    "rug": false
+   },
+   "props": [
+    {
+     "type": "evidenceBoard",
+     "pos": [
+      0,
+      0,
+      -3.6
+     ],
+     "scale": 1.35,
+     "items": [
+      {
+       "text": "LIFEBOAT\nGONE",
+       "color": "#f1d9a6"
+      },
+      {
+       "text": "SEXTANT\nMISSING",
+       "color": "#f4efe3"
+      },
+      {
+       "text": "CHRONOMETER\nMISSING",
+       "color": "#f4efe3"
+      },
+      {
+       "text": "SHIP'S PAPERS\nMISSING",
+       "color": "#f1d9a6"
+      }
+     ],
+     "start": 0.8
+    }
+   ],
+   "fx": [
+    {
+     "type": "dust"
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "pos": [
+     0,
+     2,
+     5.5
+    ],
+    "target": [
+     0,
+     2.1,
+     -3.6
+    ],
+    "dist": 9,
+    "distTo": 6.5
+   }
+  },
+  {
+   "id": "log",
+   "at": {
+    "line": 4
+   },
+   "env": {
+    "type": "void",
+    "grid": false
+   },
+   "props": [
+    {
+     "type": "clock",
+     "pos": [
+      -1.8,
+      1.2,
+      0
+     ],
+     "r": 0.9,
+     "speed": -40,
+     "start": 600
+    },
+    {
+     "type": "caseFile",
+     "pos": [
+      1.6,
+      0.3,
+      0.6
+     ],
+     "text": "LAST LOG ENTRY\n25 NOVEMBER",
+     "angle": 0.2
+    }
+   ],
+   "ui": [
+    {
+     "type": "timeline",
+     "items": [
+      {
+       "label": "25 Nov: last log"
+      },
+      {
+       "label": "4 Dec: found"
+      }
+     ],
+     "y": 72,
+     "over": 3.0,
+     "from": 0.6,
+     "accent": "#e4322b"
+    }
+   ],
+   "camera": {
+    "rig": "static",
+    "pos": [
+     0,
+     1.6,
+     6.4
+    ],
+    "target": [
+     0,
+     1.1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "pirates",
+   "at": {
+    "line": 5
+   },
+   "env": {
+    "type": "ocean"
+   },
+   "focus": "inv",
+   "cast": [
+    {
+     "ref": "inv",
+     "pos": [
+      -2.0,
+      0,
+      1.0
+     ],
+     "rot": 14,
+     "pose": "arms-crossed",
+     "mood": "sly"
+    }
+   ],
+   "props": [
+    {
+     "type": "sign",
+     "pos": [
+      1.6,
+      0,
+      0
+     ],
+     "text": "PIRATES?",
+     "w": 3.6,
+     "h": 1,
+     "lift": 1.5,
+     "glow": true,
+     "textColor": "#e4322b"
+    },
+    {
+     "type": "lightbulb",
+     "pos": [
+      3.2,
+      0,
+      0.8
+     ],
+     "on": false
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "inv.chest",
+    "dist": 6.8,
+    "distTo": 5.2,
+    "offset": [
+     1.3,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "id": "storm",
+   "at": {
+    "line": 6
+   },
+   "env": {
+    "type": "ocean"
+   },
+   "props": [
+    {
+     "type": "boat",
+     "pos": [
+      0,
+      0,
+      -3
+     ],
+     "scale": 1.7,
+     "anim": {
+      "sway": 0.12
+     }
+    }
+   ],
+   "fx": [
+    {
+     "type": "rain"
+    },
+    {
+     "type": "lightning",
+     "rate": 1.2
+    },
+    {
+     "type": "fog",
+     "color": "#6a7898"
+    }
+   ],
+   "ui": [
+    {
+     "type": "label",
+     "text": "A STORM? *OR FUMES?*",
+     "y": 14,
+     "size": 46,
+     "from": 0.4
+    }
+   ],
+   "camera": {
+    "rig": "handheld",
+    "pos": [
+     -1.2,
+     1.1,
+     5.4
+    ],
+    "target": [
+     0,
+     1.3,
+     -3
+    ],
+    "shake": 0.5
+   }
+  },
+  {
+   "id": "unknown",
+   "at": {
+    "line": 7
+   },
+   "env": {
+    "type": "street"
+   },
+   "focus": "inv",
+   "cast": [
+    {
+     "ref": "inv",
+     "pos": [
+      0,
+      0,
+      0.5
+     ],
+     "rot": 0,
+     "pose": "look-around",
+     "mood": "worried",
+     "sweat": true
+    }
+   ],
+   "props": [
+    {
+     "type": "text",
+     "pos": [
+      -2.4,
+      0,
+      -1
+     ],
+     "text": "?",
+     "w": 1.4,
+     "h": 1.4,
+     "lift": 2.2,
+     "glowColor": "#e4322b"
+    },
+    {
+     "type": "text",
+     "pos": [
+      2.4,
+      0,
+      -1.4
+     ],
+     "text": "?",
+     "w": 1.8,
+     "h": 1.8,
+     "lift": 2.6,
+     "glowColor": "#e4322b"
+    },
+    {
+     "type": "flashlight",
+     "pos": [
+      0.5,
+      1.1,
+      0.9
+     ]
+    }
+   ],
+   "fx": [
+    {
+     "type": "fog"
+    }
+   ],
+   "camera": {
+    "rig": "push",
+    "target": "inv.chest",
+    "dist": 6.2,
+    "distTo": 4.4
+   }
+  },
+  {
+   "id": "empty",
+   "at": {
+    "line": 8
+   },
+   "look": "golden-hour",
+   "env": {
+    "type": "ocean"
+   },
+   "props": [
+    {
+     "type": "box",
+     "pos": [
+      0,
+      0,
+      -1
+     ],
+     "w": 7,
+     "h": 0.35,
+     "d": 3.4,
+     "color": "#8a6a44"
+    },
+    {
+     "type": "boat",
+     "pos": [
+      0,
+      0.2,
+      -8
+     ],
+     "scale": 1.5
+    }
+   ],
+   "fx": [
+    {
+     "type": "godrays"
+    }
+   ],
+   "camera": {
+    "rig": "pull",
+    "pos": [
+     0,
+     1.4,
+     3.6
+    ],
+    "target": [
+     0,
+     1.0,
+     -1.5
+    ],
+    "dist": 6,
+    "distTo": 14
+   }
+  }
+ ]
+}

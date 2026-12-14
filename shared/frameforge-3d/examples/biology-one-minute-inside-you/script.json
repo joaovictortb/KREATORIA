@@ -1,0 +1,48 @@
+{
+ "title": "What Happens Inside Your Body in One Minute?",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lead": 0.4,
+ "outro": 1.0,
+ "gap": 0.3,
+ "music": "bed",
+ "sources": [
+  "Resting heart rate for adults is typically 60-100 beats per minute (American Heart Association).",
+  "Blood completes a full circuit of the body in roughly one minute at rest (standard physiology textbooks).",
+  "Adults breathe about 12-20 times per minute at rest (NIH / MedlinePlus).",
+  "The brain is about 2% of body weight but uses roughly 20% of the body's energy (standard neuroscience texts).",
+  "Fast myelinated nerve fibres conduct signals at up to roughly 100 m/s."
+ ],
+ "lines": [
+  {
+   "text": "What happens inside your body in a single minute?"
+  },
+  {
+   "text": "Your heart beats about seventy times, pushing blood out on its first trip."
+  },
+  {
+   "text": "In that minute, your blood travels all the way around your body."
+  },
+  {
+   "text": "Red blood cells carry oxygen from your lungs to every corner."
+  },
+  {
+   "text": "Your lungs take in around fifteen breaths, refilling that oxygen."
+  },
+  {
+   "text": "Your brain is a small part of you, but it burns about a fifth of your energy."
+  },
+  {
+   "text": "Neurons fire signals along tiny wires, at up to a hundred meters a second."
+  },
+  {
+   "text": "And your immune cells patrol, ready to catch germs that slip in."
+  },
+  {
+   "text": "None of this needs a single thought from you."
+  },
+  {
+   "text": "Right now, all of it is happening, quietly, inside you."
+  }
+ ]
+}

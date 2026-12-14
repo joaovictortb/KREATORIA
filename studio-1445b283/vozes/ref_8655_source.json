@@ -1,0 +1,8 @@
+{
+ "speaker_id": "8655",
+ "dataset": "facebook/multilingual_librispeech (config portuguese, split dev)",
+ "license": "CC BY 4.0",
+ "url": "https://huggingface.co/datasets/facebook/multilingual_librispeech",
+ "median_f0_hz": 101.8,
+ "clip_count": 8
+}

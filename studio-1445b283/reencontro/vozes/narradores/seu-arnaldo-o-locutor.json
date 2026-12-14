@@ -1,0 +1,9 @@
+{
+ "_nota": "Narrador do painel: Seu Arnaldo, o Locutor. Voz sintética desenhada por descrição, sem pessoa real.",
+ "engine": "voxcpm2",
+ "seed": 5,
+ "speed": 0.86,
+ "instruct": "Elderly Brazilian man about 72 years old with an extremely deep, very low-pitched bass voice, the voice of a veteran radio announcer: dark, velvety, booming and resonant chest voice, slight warm rasp, clear diction, solemn and confident, slow measured pace with dramatic pauses",
+ "ref_audio": "narradores/seu-arnaldo-o-locutor_ref.wav",
+ "ref_text_arquivo": "narradores/seu-arnaldo-o-locutor_ref.txt"
+}

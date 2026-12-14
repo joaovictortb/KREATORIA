@@ -1,0 +1,38 @@
+{
+ "title": "O Filho Pródigo (piloto)",
+ "voice": "gemini-charon",
+ "speed": 0.98,
+ "lead": 0.5,
+ "outro": 1.2,
+ "gap": 0.35,
+ "music": "bed",
+ "sources": [
+  "Lucas 15:11-32 (Bíblia, ARC)."
+ ],
+ "lines": [
+  {
+   "text": "Um pai olhando a estrada. Um filho que foi embora."
+  },
+  {
+   "text": "Diz o evangelho de Lucas, no capítulo quinze: Um certo homem tinha dois filhos."
+  },
+  {
+   "text": "O mais novo pediu a sua parte dos bens, juntou tudo, e partiu para uma terra distante."
+  },
+  {
+   "text": "Gastou tudo. Veio a fome. E ele foi parar cuidando de porcos."
+  },
+  {
+   "text": "Então, caindo em si, ele decidiu voltar para casa."
+  },
+  {
+   "text": "Quando ainda estava longe, o pai o viu, correu ao seu encontro e o abraçou."
+  },
+  {
+   "text": "Trazei a melhor roupa, um anel, sandálias. Este meu filho estava morto, e reviveu; tinha-se perdido, e foi achado."
+  },
+  {
+   "text": "E você, hoje, se parece com quem? Com o filho, com o irmão, ou com o pai?"
+  }
+ ]
+}

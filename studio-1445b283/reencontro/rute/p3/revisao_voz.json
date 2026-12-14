@@ -1,0 +1,132 @@
+{
+ "parte": "rute/p3",
+ "resumo": {
+  "falas": 4,
+  "com_grave": 4,
+  "com_aviso": 0,
+  "aprovada": false
+ },
+ "referencia": {
+  "f0": 101.6,
+  "var": 3.605
+ },
+ "falas": [
+  {
+   "arquivo": "voz/bloco01.wav",
+   "rotulo": "bloco 1 · O conselho de Noemi",
+   "texto": "Noemi disse a Rute: minha filha, quero buscar descanso para ti. Esta noite, Boaz vai joeirar a cevada na eira. Rute foi à eira, e fez tudo o que a sogra lhe mandou.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 10.76,
+    "cauda": 0.043,
+    "entrada": 0.0,
+    "saida_rel_db": -19.4,
+    "entrada_rel_db": 0.8,
+    "saturado": 0,
+    "voz_db": -19.8,
+    "dinamica_db": 8.5,
+    "segundos_fala": 10.72
+   },
+   "entonacao": {
+    "f0_mediano": 108.1,
+    "variacao_st": 3.56,
+    "final_st": -4.2
+   },
+   "ritmo": 3.08,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -19.4 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco02.wav",
+   "rotulo": "bloco 2 · Aos pés de Boaz",
+   "texto": "À meia-noite, Boaz acordou, e viu uma mulher aos seus pés. Ela disse: estende a tua capa sobre a tua serva, porque tu és o resgatador. Ele respondeu: não temas, minha filha. Todo o meu povo sabe que és mulher virtuosa.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 13.85,
+    "cauda": 0.032,
+    "entrada": 0.0,
+    "saida_rel_db": -6.8,
+    "entrada_rel_db": 2.6,
+    "saturado": 0,
+    "voz_db": -19.9,
+    "dinamica_db": 6.9,
+    "segundos_fala": 13.82
+   },
+   "entonacao": {
+    "f0_mediano": 100.0,
+    "variacao_st": 3.65,
+    "final_st": -0.38
+   },
+   "ritmo": 2.97,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -6.8 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco03.wav",
+   "rotulo": "bloco 3 · O resgate",
+   "texto": "Na porta da cidade, diante de dez anciãos, Boaz resgatou tudo o que era de Elimeleque. E Boaz tomou Rute por esposa.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 8.71,
+    "cauda": 0.031,
+    "entrada": 0.0,
+    "saida_rel_db": -8.6,
+    "entrada_rel_db": 3.2,
+    "saturado": 0,
+    "voz_db": -19.9,
+    "dinamica_db": 6.5,
+    "segundos_fala": 8.68
+   },
+   "entonacao": {
+    "f0_mediano": 102.6,
+    "variacao_st": 3.12,
+    "final_st": -0.98
+   },
+   "ritmo": 2.53,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -8.6 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco04.wav",
+   "rotulo": "bloco 4 · Da perda nasceu uma família",
+   "texto": "O Senhor lhe deu um filho, e as mulheres disseram a Noemi: bendito seja o Senhor! Noemi tomou o menino no colo, e cuidou dele. O nome dele era Obede. Obede foi o pai de Jessé, e Jessé, o pai do rei Davi.",
+   "emocao": "forte",
+   "pontas": {
+    "duracao": 13.06,
+    "cauda": 0.041,
+    "entrada": 0.0,
+    "saida_rel_db": -16.5,
+    "entrada_rel_db": -0.3,
+    "saturado": 0,
+    "voz_db": -19.2,
+    "dinamica_db": 7.8,
+    "segundos_fala": 13.02
+   },
+   "entonacao": {
+    "f0_mediano": 100.6,
+    "variacao_st": 4.3,
+    "final_st": -4.25
+   },
+   "ritmo": 3.3,
+   "graves": [
+    "voz cortada no fim: o som some quando a voz ainda está a -16.5 dB do normal (devia decair até < -25.0 dB antes do silêncio)"
+   ],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)",
+    "corrido demais (3.3 palavras/s)"
+   ]
+  }
+ ]
+}

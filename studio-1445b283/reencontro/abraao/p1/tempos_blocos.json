@@ -1,0 +1,1471 @@
+[
+ {
+  "b": 1,
+  "cenas": [
+   1,
+   2,
+   3
+  ],
+  "titulo": "O chamado de Abraão",
+  "texto": "O Senhor falou com Abraão e pediu que ele deixasse a sua terra, a sua parentela e a casa de seu pai. Então prometeu conduzi-lo à terra que lhe mostraria e fazer dele uma grande nação. Abraão partiu como o Senhor lhe havia ordenado, aos setenta e cinco anos, mesmo sem conhecer o caminho.",
+  "frases": [
+   "O Senhor falou com Abraão e pediu que ele deixasse a sua terra, a sua parentela e a casa de seu pai.",
+   "Então prometeu conduzi-lo à terra que lhe mostraria e fazer dele uma grande nação.",
+   "Abraão partiu como o Senhor lhe havia ordenado, aos setenta e cinco anos, mesmo sem conhecer o caminho."
+  ],
+  "ref": "Gênesis 12:1-4",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\abraao\\p1\\voz\\bloco01.wav",
+  "palavras": [
+   {
+    "w": "O",
+    "t": 0.0,
+    "d": 0.18
+   },
+   {
+    "w": "Senhor",
+    "t": 0.18,
+    "d": 0.4
+   },
+   {
+    "w": "falou",
+    "t": 0.58,
+    "d": 0.52
+   },
+   {
+    "w": "com",
+    "t": 1.1,
+    "d": 0.24
+   },
+   {
+    "w": "Abraão",
+    "t": 1.34,
+    "d": 0.54
+   },
+   {
+    "w": "e",
+    "t": 1.88,
+    "d": 0.42
+   },
+   {
+    "w": "pediu",
+    "t": 2.3,
+    "d": 0.42
+   },
+   {
+    "w": "que",
+    "t": 2.72,
+    "d": 0.2
+   },
+   {
+    "w": "ele",
+    "t": 2.92,
+    "d": 0.1
+   },
+   {
+    "w": "deixasse",
+    "t": 3.02,
+    "d": 0.68
+   },
+   {
+    "w": "a",
+    "t": 3.7,
+    "d": 0.16
+   },
+   {
+    "w": "sua",
+    "t": 3.86,
+    "d": 0.22
+   },
+   {
+    "w": "terra,",
+    "t": 4.08,
+    "d": 0.8
+   },
+   {
+    "w": "a",
+    "t": 5.03,
+    "d": 0.08
+   },
+   {
+    "w": "sua",
+    "t": 5.11,
+    "d": 0.3
+   },
+   {
+    "w": "parentela",
+    "t": 5.41,
+    "d": 0.72
+   },
+   {
+    "w": "e",
+    "t": 6.13,
+    "d": 0.44
+   },
+   {
+    "w": "a",
+    "t": 6.57,
+    "d": 0.1
+   },
+   {
+    "w": "casa",
+    "t": 6.67,
+    "d": 0.4
+   },
+   {
+    "w": "de",
+    "t": 7.07,
+    "d": 0.24
+   },
+   {
+    "w": "seu",
+    "t": 7.31,
+    "d": 0.3
+   },
+   {
+    "w": "pai.",
+    "t": 7.61,
+    "d": 0.92
+   },
+   {
+    "w": "Então",
+    "t": 8.98,
+    "d": 0.34
+   },
+   {
+    "w": "prometeu",
+    "t": 9.32,
+    "d": 0.74
+   },
+   {
+    "w": "conduzi-lo",
+    "t": 10.06,
+    "d": 0.76
+   },
+   {
+    "w": "à",
+    "t": 10.82,
+    "d": 0.14
+   },
+   {
+    "w": "terra",
+    "t": 10.96,
+    "d": 0.3
+   },
+   {
+    "w": "que",
+    "t": 11.26,
+    "d": 0.26
+   },
+   {
+    "w": "lhe",
+    "t": 11.52,
+    "d": 0.14
+   },
+   {
+    "w": "mostraria",
+    "t": 11.66,
+    "d": 0.82
+   },
+   {
+    "w": "e",
+    "t": 12.48,
+    "d": 0.38
+   },
+   {
+    "w": "fazer",
+    "t": 12.86,
+    "d": 0.36
+   },
+   {
+    "w": "dele",
+    "t": 13.22,
+    "d": 0.42
+   },
+   {
+    "w": "uma",
+    "t": 13.64,
+    "d": 0.24
+   },
+   {
+    "w": "grande",
+    "t": 13.88,
+    "d": 0.46
+   },
+   {
+    "w": "nação.",
+    "t": 14.34,
+    "d": 1.34
+   },
+   {
+    "w": "Abraão",
+    "t": 16.13,
+    "d": 0.54
+   },
+   {
+    "w": "partiu",
+    "t": 16.67,
+    "d": 0.6
+   },
+   {
+    "w": "como",
+    "t": 17.27,
+    "d": 0.28
+   },
+   {
+    "w": "o",
+    "t": 17.55,
+    "d": 0.2
+   },
+   {
+    "w": "Senhor",
+    "t": 17.75,
+    "d": 0.22
+   },
+   {
+    "w": "lhe",
+    "t": 17.97,
+    "d": 0.3
+   },
+   {
+    "w": "havia",
+    "t": 18.27,
+    "d": 0.24
+   },
+   {
+    "w": "ordenado,",
+    "t": 18.51,
+    "d": 0.86
+   },
+   {
+    "w": "aos",
+    "t": 19.37,
+    "d": 0.29
+   },
+   {
+    "w": "setenta",
+    "t": 19.66,
+    "d": 0.29
+   },
+   {
+    "w": "e",
+    "t": 19.95,
+    "d": 0.29
+   },
+   {
+    "w": "cinco",
+    "t": 20.24,
+    "d": 0.29
+   },
+   {
+    "w": "anos,",
+    "t": 20.53,
+    "d": 1.3
+   },
+   {
+    "w": "mesmo",
+    "t": 21.98,
+    "d": 0.4
+   },
+   {
+    "w": "sem",
+    "t": 22.38,
+    "d": 0.46
+   },
+   {
+    "w": "conhecer",
+    "t": 22.84,
+    "d": 0.66
+   },
+   {
+    "w": "o",
+    "t": 23.5,
+    "d": 0.16
+   },
+   {
+    "w": "caminho.",
+    "t": 23.66,
+    "d": 0.24
+   }
+  ]
+ },
+ {
+  "b": 2,
+  "cenas": [
+   4,
+   5,
+   6
+  ],
+  "titulo": "As estrelas do céu",
+  "texto": "Os anos passaram, e Abraão, numa visão, lamentou diante do Senhor que ainda não tinha um herdeiro. Então Deus o levou para fora e mandou que contasse as estrelas, se pudesse, pois assim seria a sua descendência. Abraão creu no Senhor, e isso lhe foi atribuído como justiça.",
+  "frases": [
+   "Os anos passaram, e Abraão, numa visão, lamentou diante do Senhor que ainda não tinha um herdeiro.",
+   "Então Deus o levou para fora e mandou que contasse as estrelas, se pudesse, pois assim seria a sua descendência.",
+   "Abraão creu no Senhor, e isso lhe foi atribuído como justiça."
+  ],
+  "ref": "Gênesis 15:2-6",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\abraao\\p1\\voz\\bloco02.wav",
+  "palavras": [
+   {
+    "w": "Os",
+    "t": 0.0,
+    "d": 0.3
+   },
+   {
+    "w": "anos",
+    "t": 0.3,
+    "d": 0.3
+   },
+   {
+    "w": "passaram,",
+    "t": 0.6,
+    "d": 0.92
+   },
+   {
+    "w": "e",
+    "t": 1.52,
+    "d": 0.46
+   },
+   {
+    "w": "Abraão,",
+    "t": 1.98,
+    "d": 0.92
+   },
+   {
+    "w": "numa",
+    "t": 3.05,
+    "d": 0.22
+   },
+   {
+    "w": "visão,",
+    "t": 3.27,
+    "d": 1.14
+   },
+   {
+    "w": "lamentou",
+    "t": 4.56,
+    "d": 0.64
+   },
+   {
+    "w": "diante",
+    "t": 5.2,
+    "d": 0.42
+   },
+   {
+    "w": "do",
+    "t": 5.62,
+    "d": 0.2
+   },
+   {
+    "w": "Senhor",
+    "t": 5.82,
+    "d": 0.4
+   },
+   {
+    "w": "que",
+    "t": 6.22,
+    "d": 0.54
+   },
+   {
+    "w": "ainda",
+    "t": 6.76,
+    "d": 0.4
+   },
+   {
+    "w": "não",
+    "t": 7.16,
+    "d": 0.32
+   },
+   {
+    "w": "tinha",
+    "t": 7.48,
+    "d": 0.38
+   },
+   {
+    "w": "um",
+    "t": 7.86,
+    "d": 0.26
+   },
+   {
+    "w": "herdeiro.",
+    "t": 8.12,
+    "d": 0.94
+   },
+   {
+    "w": "Então",
+    "t": 9.51,
+    "d": 0.4
+   },
+   {
+    "w": "Deus",
+    "t": 9.91,
+    "d": 0.8
+   },
+   {
+    "w": "o",
+    "t": 10.71,
+    "d": 0.26
+   },
+   {
+    "w": "levou",
+    "t": 10.97,
+    "d": 0.4
+   },
+   {
+    "w": "para",
+    "t": 11.37,
+    "d": 0.22
+   },
+   {
+    "w": "fora",
+    "t": 11.59,
+    "d": 0.48
+   },
+   {
+    "w": "e",
+    "t": 12.07,
+    "d": 0.46
+   },
+   {
+    "w": "mandou",
+    "t": 12.53,
+    "d": 0.46
+   },
+   {
+    "w": "que",
+    "t": 12.99,
+    "d": 0.18
+   },
+   {
+    "w": "contasse",
+    "t": 13.17,
+    "d": 0.7
+   },
+   {
+    "w": "as",
+    "t": 13.87,
+    "d": 0.18
+   },
+   {
+    "w": "estrelas,",
+    "t": 14.05,
+    "d": 1.16
+   },
+   {
+    "w": "se",
+    "t": 15.21,
+    "d": 0.06
+   },
+   {
+    "w": "pudesse,",
+    "t": 15.27,
+    "d": 1.2
+   },
+   {
+    "w": "pois",
+    "t": 16.62,
+    "d": 0.2
+   },
+   {
+    "w": "assim",
+    "t": 16.82,
+    "d": 0.42
+   },
+   {
+    "w": "seria",
+    "t": 17.24,
+    "d": 0.62
+   },
+   {
+    "w": "a",
+    "t": 17.86,
+    "d": 0.26
+   },
+   {
+    "w": "sua",
+    "t": 18.12,
+    "d": 0.4
+   },
+   {
+    "w": "descendência.",
+    "t": 18.52,
+    "d": 1.2
+   },
+   {
+    "w": "Abraão",
+    "t": 20.17,
+    "d": 0.54
+   },
+   {
+    "w": "creu",
+    "t": 20.71,
+    "d": 0.4
+   },
+   {
+    "w": "no",
+    "t": 21.11,
+    "d": 0.12
+   },
+   {
+    "w": "Senhor,",
+    "t": 21.23,
+    "d": 0.46
+   },
+   {
+    "w": "e",
+    "t": 21.69,
+    "d": 0.56
+   },
+   {
+    "w": "isso",
+    "t": 22.25,
+    "d": 0.36
+   },
+   {
+    "w": "lhe",
+    "t": 22.61,
+    "d": 0.28
+   },
+   {
+    "w": "foi",
+    "t": 22.89,
+    "d": 0.14
+   },
+   {
+    "w": "atribuído",
+    "t": 23.03,
+    "d": 0.8
+   },
+   {
+    "w": "como",
+    "t": 23.83,
+    "d": 0.3
+   },
+   {
+    "w": "justiça.",
+    "t": 24.13,
+    "d": 0.82
+   }
+  ]
+ },
+ {
+  "b": 3,
+  "cenas": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "titulo": "Os três visitantes",
+  "texto": "Deus firmou com ele uma aliança e prometeu fazer dele pai de muitas nações. Certo dia, ele estava sentado à entrada da tenda, no calor do dia, junto aos carvalhos de Manre. Ao erguer os olhos, avistou três homens de pé diante dele. Ele os recebeu com generosidade e lhes serviu uma boa refeição. Então um dos visitantes anunciou que, no ano seguinte, Sara teria um filho.",
+  "frases": [
+   "Deus firmou com ele uma aliança e prometeu fazer dele pai de muitas nações.",
+   "Certo dia, ele estava sentado à entrada da tenda, no calor do dia, junto aos carvalhos de Manre. Ao erguer os olhos, avistou três homens de pé diante dele.",
+   "Ele os recebeu com generosidade e lhes serviu uma boa refeição.",
+   "Então um dos visitantes anunciou que, no ano seguinte, Sara teria um filho."
+  ],
+  "ref": "Gênesis 17:4–18:10",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\abraao\\p1\\voz\\bloco03.wav",
+  "palavras": [
+   {
+    "w": "Deus",
+    "t": 0.0,
+    "d": 0.34
+   },
+   {
+    "w": "firmou",
+    "t": 0.34,
+    "d": 0.6
+   },
+   {
+    "w": "com",
+    "t": 0.94,
+    "d": 0.18
+   },
+   {
+    "w": "ele",
+    "t": 1.12,
+    "d": 0.3
+   },
+   {
+    "w": "uma",
+    "t": 1.42,
+    "d": 0.56
+   },
+   {
+    "w": "aliança",
+    "t": 1.98,
+    "d": 0.7
+   },
+   {
+    "w": "e",
+    "t": 2.68,
+    "d": 0.4
+   },
+   {
+    "w": "prometeu",
+    "t": 3.08,
+    "d": 0.56
+   },
+   {
+    "w": "fazer",
+    "t": 3.64,
+    "d": 0.32
+   },
+   {
+    "w": "dele",
+    "t": 3.96,
+    "d": 0.5
+   },
+   {
+    "w": "pai",
+    "t": 4.46,
+    "d": 0.46
+   },
+   {
+    "w": "de",
+    "t": 4.92,
+    "d": 0.3
+   },
+   {
+    "w": "muitas",
+    "t": 5.22,
+    "d": 0.36
+   },
+   {
+    "w": "nações.",
+    "t": 5.58,
+    "d": 1.5
+   },
+   {
+    "w": "Certo",
+    "t": 7.53,
+    "d": 0.48
+   },
+   {
+    "w": "dia,",
+    "t": 8.01,
+    "d": 0.72
+   },
+   {
+    "w": "ele",
+    "t": 8.88,
+    "d": 0.14
+   },
+   {
+    "w": "estava",
+    "t": 9.02,
+    "d": 0.32
+   },
+   {
+    "w": "sentado",
+    "t": 9.34,
+    "d": 0.68
+   },
+   {
+    "w": "à",
+    "t": 10.02,
+    "d": 0.16
+   },
+   {
+    "w": "entrada",
+    "t": 10.18,
+    "d": 0.42
+   },
+   {
+    "w": "da",
+    "t": 10.6,
+    "d": 0.32
+   },
+   {
+    "w": "tenda,",
+    "t": 10.92,
+    "d": 0.74
+   },
+   {
+    "w": "no",
+    "t": 11.81,
+    "d": 0.1
+   },
+   {
+    "w": "calor",
+    "t": 11.91,
+    "d": 0.42
+   },
+   {
+    "w": "do",
+    "t": 12.33,
+    "d": 0.24
+   },
+   {
+    "w": "dia,",
+    "t": 12.57,
+    "d": 0.6
+   },
+   {
+    "w": "junto",
+    "t": 13.32,
+    "d": 0.26
+   },
+   {
+    "w": "aos",
+    "t": 13.58,
+    "d": 0.26
+   },
+   {
+    "w": "carvalhos",
+    "t": 13.84,
+    "d": 0.64
+   },
+   {
+    "w": "de",
+    "t": 14.48,
+    "d": 0.18
+   },
+   {
+    "w": "Manre.",
+    "t": 14.66,
+    "d": 0.94
+   },
+   {
+    "w": "Ao",
+    "t": 16.05,
+    "d": 0.22
+   },
+   {
+    "w": "erguer",
+    "t": 16.27,
+    "d": 0.38
+   },
+   {
+    "w": "os",
+    "t": 16.65,
+    "d": 0.2
+   },
+   {
+    "w": "olhos,",
+    "t": 16.85,
+    "d": 0.62
+   },
+   {
+    "w": "avistou",
+    "t": 17.62,
+    "d": 0.5
+   },
+   {
+    "w": "três",
+    "t": 18.12,
+    "d": 0.38
+   },
+   {
+    "w": "homens",
+    "t": 18.5,
+    "d": 0.48
+   },
+   {
+    "w": "de",
+    "t": 18.98,
+    "d": 0.18
+   },
+   {
+    "w": "pé",
+    "t": 19.16,
+    "d": 0.3
+   },
+   {
+    "w": "diante",
+    "t": 19.46,
+    "d": 0.4
+   },
+   {
+    "w": "dele.",
+    "t": 19.86,
+    "d": 0.82
+   },
+   {
+    "w": "Ele",
+    "t": 21.13,
+    "d": 0.16
+   },
+   {
+    "w": "os",
+    "t": 21.29,
+    "d": 0.16
+   },
+   {
+    "w": "recebeu",
+    "t": 21.45,
+    "d": 0.7
+   },
+   {
+    "w": "com",
+    "t": 22.15,
+    "d": 0.18
+   },
+   {
+    "w": "generosidade",
+    "t": 22.33,
+    "d": 1.0
+   },
+   {
+    "w": "e",
+    "t": 23.33,
+    "d": 0.5
+   },
+   {
+    "w": "lhes",
+    "t": 23.83,
+    "d": 0.1
+   },
+   {
+    "w": "serviu",
+    "t": 23.93,
+    "d": 0.42
+   },
+   {
+    "w": "uma",
+    "t": 24.35,
+    "d": 0.22
+   },
+   {
+    "w": "boa",
+    "t": 24.57,
+    "d": 0.42
+   },
+   {
+    "w": "refeição.",
+    "t": 24.99,
+    "d": 0.66
+   },
+   {
+    "w": "Então",
+    "t": 25.65,
+    "d": 0.96
+   },
+   {
+    "w": "um",
+    "t": 26.61,
+    "d": 0.34
+   },
+   {
+    "w": "dos",
+    "t": 26.95,
+    "d": 0.1
+   },
+   {
+    "w": "visitantes",
+    "t": 27.05,
+    "d": 0.74
+   },
+   {
+    "w": "anunciou",
+    "t": 27.79,
+    "d": 0.76
+   },
+   {
+    "w": "que,",
+    "t": 28.55,
+    "d": 0.18
+   },
+   {
+    "w": "no",
+    "t": 28.88,
+    "d": 0.16
+   },
+   {
+    "w": "ano",
+    "t": 29.04,
+    "d": 0.18
+   },
+   {
+    "w": "seguinte,",
+    "t": 29.22,
+    "d": 0.86
+   },
+   {
+    "w": "Sara",
+    "t": 30.08,
+    "d": 0.3
+   },
+   {
+    "w": "teria",
+    "t": 30.53,
+    "d": 0.36
+   },
+   {
+    "w": "um",
+    "t": 30.89,
+    "d": 0.18
+   },
+   {
+    "w": "filho.",
+    "t": 31.07,
+    "d": 0.36
+   }
+  ]
+ },
+ {
+  "b": 4,
+  "cenas": [
+   11,
+   12,
+   13
+  ],
+  "titulo": "O riso de Sara",
+  "texto": "Sara escutava a conversa à entrada da tenda, logo atrás do visitante. Os dois já eram muito idosos, e ela não podia mais ter filhos. Por isso, Sara riu consigo mesma, pensando na velhice de ambos. Mas o Senhor perguntou a Abraão se havia alguma coisa difícil demais para Deus.",
+  "frases": [
+   "Sara escutava a conversa à entrada da tenda, logo atrás do visitante. Os dois já eram muito idosos, e ela não podia mais ter filhos.",
+   "Por isso, Sara riu consigo mesma, pensando na velhice de ambos.",
+   "Mas o Senhor perguntou a Abraão se havia alguma coisa difícil demais para Deus."
+  ],
+  "ref": "Gênesis 18:10-14",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\abraao\\p1\\voz\\bloco04.wav",
+  "palavras": [
+   {
+    "w": "Sara",
+    "t": 0.0,
+    "d": 0.4
+   },
+   {
+    "w": "escutava",
+    "t": 0.4,
+    "d": 0.94
+   },
+   {
+    "w": "a",
+    "t": 1.34,
+    "d": 0.2
+   },
+   {
+    "w": "conversa",
+    "t": 1.54,
+    "d": 0.9
+   },
+   {
+    "w": "à",
+    "t": 2.44,
+    "d": 0.26
+   },
+   {
+    "w": "entrada",
+    "t": 2.7,
+    "d": 0.44
+   },
+   {
+    "w": "da",
+    "t": 3.14,
+    "d": 0.3
+   },
+   {
+    "w": "tenda,",
+    "t": 3.44,
+    "d": 1.0
+   },
+   {
+    "w": "logo",
+    "t": 4.59,
+    "d": 0.38
+   },
+   {
+    "w": "atrás",
+    "t": 4.97,
+    "d": 0.4
+   },
+   {
+    "w": "do",
+    "t": 5.37,
+    "d": 0.28
+   },
+   {
+    "w": "visitante.",
+    "t": 5.65,
+    "d": 1.46
+   },
+   {
+    "w": "Os",
+    "t": 7.56,
+    "d": 0.2
+   },
+   {
+    "w": "dois",
+    "t": 7.76,
+    "d": 0.2
+   },
+   {
+    "w": "já",
+    "t": 7.96,
+    "d": 0.3
+   },
+   {
+    "w": "eram",
+    "t": 8.26,
+    "d": 0.26
+   },
+   {
+    "w": "muito",
+    "t": 8.52,
+    "d": 0.42
+   },
+   {
+    "w": "idosos,",
+    "t": 8.94,
+    "d": 1.18
+   },
+   {
+    "w": "e",
+    "t": 10.12,
+    "d": 0.08
+   },
+   {
+    "w": "ela",
+    "t": 10.2,
+    "d": 0.16
+   },
+   {
+    "w": "não",
+    "t": 10.36,
+    "d": 0.2
+   },
+   {
+    "w": "podia",
+    "t": 10.56,
+    "d": 0.46
+   },
+   {
+    "w": "mais",
+    "t": 11.02,
+    "d": 0.34
+   },
+   {
+    "w": "ter",
+    "t": 11.36,
+    "d": 0.22
+   },
+   {
+    "w": "filhos.",
+    "t": 11.58,
+    "d": 1.2
+   },
+   {
+    "w": "Por",
+    "t": 13.23,
+    "d": 0.18
+   },
+   {
+    "w": "isso,",
+    "t": 13.41,
+    "d": 0.84
+   },
+   {
+    "w": "Sara",
+    "t": 14.25,
+    "d": 0.24
+   },
+   {
+    "w": "riu",
+    "t": 14.49,
+    "d": 0.3
+   },
+   {
+    "w": "consigo",
+    "t": 14.79,
+    "d": 0.46
+   },
+   {
+    "w": "mesma,",
+    "t": 15.25,
+    "d": 1.14
+   },
+   {
+    "w": "pensando",
+    "t": 16.54,
+    "d": 0.54
+   },
+   {
+    "w": "na",
+    "t": 17.08,
+    "d": 0.7
+   },
+   {
+    "w": "velhice",
+    "t": 17.78,
+    "d": 0.62
+   },
+   {
+    "w": "de",
+    "t": 18.4,
+    "d": 0.2
+   },
+   {
+    "w": "ambos.",
+    "t": 18.6,
+    "d": 1.16
+   },
+   {
+    "w": "Mas",
+    "t": 20.21,
+    "d": 0.32
+   },
+   {
+    "w": "o",
+    "t": 20.53,
+    "d": 0.24
+   },
+   {
+    "w": "Senhor",
+    "t": 20.77,
+    "d": 0.34
+   },
+   {
+    "w": "perguntou",
+    "t": 21.11,
+    "d": 0.88
+   },
+   {
+    "w": "a",
+    "t": 21.99,
+    "d": 0.2
+   },
+   {
+    "w": "Abraão",
+    "t": 22.19,
+    "d": 0.62
+   },
+   {
+    "w": "se",
+    "t": 22.81,
+    "d": 0.6
+   },
+   {
+    "w": "havia",
+    "t": 23.41,
+    "d": 0.28
+   },
+   {
+    "w": "alguma",
+    "t": 23.69,
+    "d": 0.5
+   },
+   {
+    "w": "coisa",
+    "t": 24.19,
+    "d": 0.48
+   },
+   {
+    "w": "difícil",
+    "t": 24.67,
+    "d": 0.6
+   },
+   {
+    "w": "demais",
+    "t": 25.27,
+    "d": 0.58
+   },
+   {
+    "w": "para",
+    "t": 25.85,
+    "d": 0.38
+   },
+   {
+    "w": "Deus.",
+    "t": 26.23,
+    "d": 0.34
+   }
+  ]
+ },
+ {
+  "b": 5,
+  "cenas": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "titulo": "O filho da promessa",
+  "texto": "Como havia prometido, o Senhor visitou Sara, que deu à luz um filho no tempo marcado. Abraão, já com cem anos de idade, chamou o menino de Isaque. Então Sara declarou que Deus a fizera rir, e que todos os que soubessem disso ririam com ela. Assim, a promessa que parecia impossível se cumpriu fielmente.",
+  "frases": [
+   "Como havia prometido, o Senhor visitou Sara, que deu à luz um filho no tempo marcado.",
+   "Abraão, já com cem anos de idade, chamou o menino de Isaque.",
+   "Então Sara declarou que Deus a fizera rir, e que todos os que soubessem disso ririam com ela.",
+   "Assim, a promessa que parecia impossível se cumpriu fielmente."
+  ],
+  "ref": "Gênesis 21:1-6",
+  "wav": "D:\\agentes\\os-xilas\\studio-1445b283\\reencontro\\abraao\\p1\\voz\\bloco05.wav",
+  "palavras": [
+   {
+    "w": "Como",
+    "t": 0.0,
+    "d": 0.28
+   },
+   {
+    "w": "havia",
+    "t": 0.28,
+    "d": 0.54
+   },
+   {
+    "w": "prometido,",
+    "t": 0.82,
+    "d": 1.46
+   },
+   {
+    "w": "o",
+    "t": 2.43,
+    "d": 0.14
+   },
+   {
+    "w": "Senhor",
+    "t": 2.57,
+    "d": 0.28
+   },
+   {
+    "w": "visitou",
+    "t": 2.85,
+    "d": 0.68
+   },
+   {
+    "w": "Sara,",
+    "t": 3.53,
+    "d": 1.08
+   },
+   {
+    "w": "que",
+    "t": 4.76,
+    "d": 0.05
+   },
+   {
+    "w": "deu",
+    "t": 4.8,
+    "d": 0.28
+   },
+   {
+    "w": "à",
+    "t": 5.08,
+    "d": 0.2
+   },
+   {
+    "w": "luz",
+    "t": 5.28,
+    "d": 0.24
+   },
+   {
+    "w": "um",
+    "t": 5.52,
+    "d": 0.24
+   },
+   {
+    "w": "filho",
+    "t": 5.76,
+    "d": 0.44
+   },
+   {
+    "w": "no",
+    "t": 6.2,
+    "d": 0.18
+   },
+   {
+    "w": "tempo",
+    "t": 6.38,
+    "d": 0.36
+   },
+   {
+    "w": "marcado.",
+    "t": 6.74,
+    "d": 1.16
+   },
+   {
+    "w": "Abraão,",
+    "t": 8.35,
+    "d": 1.06
+   },
+   {
+    "w": "já",
+    "t": 9.41,
+    "d": 0.16
+   },
+   {
+    "w": "com",
+    "t": 9.57,
+    "d": 0.26
+   },
+   {
+    "w": "cem",
+    "t": 9.83,
+    "d": 0.4
+   },
+   {
+    "w": "anos",
+    "t": 10.23,
+    "d": 0.34
+   },
+   {
+    "w": "de",
+    "t": 10.57,
+    "d": 0.22
+   },
+   {
+    "w": "idade,",
+    "t": 10.79,
+    "d": 0.92
+   },
+   {
+    "w": "chamou",
+    "t": 11.86,
+    "d": 0.4
+   },
+   {
+    "w": "o",
+    "t": 12.26,
+    "d": 0.16
+   },
+   {
+    "w": "menino",
+    "t": 12.42,
+    "d": 0.38
+   },
+   {
+    "w": "de",
+    "t": 12.8,
+    "d": 0.2
+   },
+   {
+    "w": "Isaque.",
+    "t": 13.0,
+    "d": 1.0
+   },
+   {
+    "w": "Então",
+    "t": 14.45,
+    "d": 0.3
+   },
+   {
+    "w": "Sara",
+    "t": 14.75,
+    "d": 0.52
+   },
+   {
+    "w": "declarou",
+    "t": 15.27,
+    "d": 0.74
+   },
+   {
+    "w": "que",
+    "t": 16.01,
+    "d": 0.2
+   },
+   {
+    "w": "Deus",
+    "t": 16.21,
+    "d": 0.34
+   },
+   {
+    "w": "a",
+    "t": 16.55,
+    "d": 0.24
+   },
+   {
+    "w": "fizera",
+    "t": 16.79,
+    "d": 0.56
+   },
+   {
+    "w": "rir,",
+    "t": 17.35,
+    "d": 0.78
+   },
+   {
+    "w": "e",
+    "t": 18.28,
+    "d": 0.1
+   },
+   {
+    "w": "que",
+    "t": 18.38,
+    "d": 0.12
+   },
+   {
+    "w": "todos",
+    "t": 18.5,
+    "d": 0.42
+   },
+   {
+    "w": "os",
+    "t": 18.92,
+    "d": 0.32
+   },
+   {
+    "w": "que",
+    "t": 19.24,
+    "d": 0.16
+   },
+   {
+    "w": "soubessem",
+    "t": 19.4,
+    "d": 0.8
+   },
+   {
+    "w": "disso",
+    "t": 20.2,
+    "d": 0.5
+   },
+   {
+    "w": "ririam",
+    "t": 20.7,
+    "d": 1.0
+   },
+   {
+    "w": "com",
+    "t": 21.7,
+    "d": 0.24
+   },
+   {
+    "w": "ela.",
+    "t": 21.94,
+    "d": 0.82
+   },
+   {
+    "w": "Assim,",
+    "t": 23.21,
+    "d": 0.92
+   },
+   {
+    "w": "a",
+    "t": 24.28,
+    "d": 0.08
+   },
+   {
+    "w": "promessa",
+    "t": 24.36,
+    "d": 0.62
+   },
+   {
+    "w": "que",
+    "t": 24.98,
+    "d": 0.2
+   },
+   {
+    "w": "parecia",
+    "t": 25.18,
+    "d": 0.66
+   },
+   {
+    "w": "impossível",
+    "t": 25.84,
+    "d": 1.24
+   },
+   {
+    "w": "se",
+    "t": 27.08,
+    "d": 0.46
+   },
+   {
+    "w": "cumpriu",
+    "t": 27.54,
+    "d": 0.68
+   },
+   {
+    "w": "fielmente.",
+    "t": 28.22,
+    "d": 1.13
+   }
+  ]
+ }
+]

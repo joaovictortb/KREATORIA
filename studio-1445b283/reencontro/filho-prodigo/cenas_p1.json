@@ -1,0 +1,136 @@
+{
+ "_nota": "Filho Pródigo p1 (10/12): teste do formato 1min30 (ritmo calmo, 16 cenas, nitidez). Pai = idoso, barba branca longa, manto cinza-marrom, pano branco na cabeça. Filho = jovem, cabelo escuro cacheado curto, barba rala; túnica azul rica no início, trapos depois, manto branco na festa.",
+ "blocos": [
+  {
+   "cenas": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "titulo": "O pedido do filho"
+  },
+  {
+   "cenas": [
+    5,
+    6,
+    7
+   ],
+   "titulo": "Longe de casa"
+  },
+  {
+   "cenas": [
+    8,
+    9,
+    10
+   ],
+   "titulo": "A volta"
+  },
+  {
+   "cenas": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "titulo": "O abraço do pai"
+  },
+  {
+   "cenas": [
+    15,
+    16
+   ],
+   "titulo": "Deus espera por você"
+  }
+ ],
+ "final": [
+  "Deus está esperando você voltar.",
+  "Lucas 15 · Comente amém"
+ ],
+ "cenas": {
+  "1": {
+   "ip": 0,
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth standing at the doorway of a stone farmhouse, looking far down a dusty road at sunset, hopeful face, ancient Israel",
+   "neg": "young people, modern clothes"
+  },
+  "2": {
+   "ip": 0,
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth in a farm courtyard with his two adult sons, olive trees, sheep, warm morning light, ancient Israel",
+   "neg": "women, modern clothes"
+  },
+  "3": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in a rich blue tunic demanding firmly, hand open, facing his sad elderly father with long white beard, grey-brown robe, white head cloth, inside a stone house",
+   "neg": "women, smiling father"
+  },
+  "4": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in a rich blue tunic with a leather bag over his shoulder walking away on a long dusty road, seen from behind, hills, morning light",
+   "neg": "cars, city",
+   "anima": "a young man with a bag walks slowly away along a dusty road, his tunic moving in the wind, dust in the air, camera still, cinematic"
+  },
+  "5": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in a rich blue tunic laughing at a noisy banquet table full of wine cups and gold coins, oil lamps, foreign city at night",
+   "neg": "nudity, women embracing, modern clothes"
+  },
+  "6": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in a dirty tunic holding an empty open purse, sitting on cracked dry ground, barren field, harsh sun, famine",
+   "neg": "food, crowd"
+  },
+  "7": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in torn ragged clothes sitting in the mud of a pig pen, hungry, pigs eating pods around him, gloomy grey sky",
+   "neg": "clean clothes, smiling",
+   "anima": "pigs move and eat around a sad young man in rags sitting in the mud, light wind, camera slowly pushing in, cinematic"
+  },
+  "8": {
+   "ip": 0,
+   "prompt": "close-up portrait of young man with short dark curly hair and light beard, dirty face, eyes full of tears, remembering home, soft side light, ragged clothes",
+   "neg": "smile, clean skin"
+  },
+  "9": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard in torn ragged clothes standing up with determination in a pig pen, looking toward the horizon, sunrise light",
+   "neg": "clean clothes"
+  },
+  "10": {
+   "ip": 0,
+   "prompt": "young man with short dark curly hair and light beard barefoot in torn ragged clothes walking home along a long dusty road toward distant hills, seen from behind, golden morning light",
+   "neg": "cars, shoes",
+   "anima": "a barefoot young man in rags walks slowly along a dusty road toward the hills, dust rising, warm morning light, camera still, cinematic"
+  },
+  "11": {
+   "ip": 0,
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth standing on a hilltop path shading his eyes, seeing a small distant figure on the road far away, golden light",
+   "neg": "crowd, modern"
+  },
+  "12": {
+   "ip": 0,
+   "prompt": "an old man with a long white beard and white hair, eyes closed, tears of joy, hugging tightly a young man seen from behind, the young man has dark curly hair and torn dirty brown rags, dusty road, golden light",
+   "neg": "two old men, young face visible, modern clothes, women"
+  },
+  "13": {
+   "ip": 0,
+   "prompt": "close-up of an old wrinkled hand placing a gold ring on the finger of a young man's dirty rough hand, a fine white robe sleeve, warm light, ancient Israel",
+   "neg": "faces, modern jewelry, extra fingers, deformed hands"
+  },
+  "14": {
+   "ip": 0,
+   "prompt": "joyful feast in a stone house courtyard at evening, a young man with dark curly hair in a clean white robe seated at the table, his old white-bearded father raising his arms in joy, family and neighbors eating, oil lamps",
+   "neg": "nudity, modern clothes, empty courtyard"
+  },
+  "15": {
+   "ip": 0,
+   "prompt": "elderly father with long white beard, grey-brown robe, white head cloth standing at the door of his stone house at dusk holding an oil lamp, looking at the road, peaceful, warm light",
+   "neg": "young people",
+   "anima": "an old man holds an oil lamp at a doorway at dusk, the flame flickering, his robe moving gently in the wind, camera still, cinematic"
+  },
+  "16": {
+   "ip": 0,
+   "prompt": "dusty road leading to a small stone farmhouse with warm light in the window, sunrise over hills, olive trees, peaceful, ancient Israel",
+   "neg": "people, cars, modern buildings"
+  }
+ }
+}

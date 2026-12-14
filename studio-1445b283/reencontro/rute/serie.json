@@ -1,0 +1,21 @@
+{
+ "slug": "rute",
+ "titulo": "Rute e Noemi",
+ "livro": "Rute",
+ "abrev": "Rt",
+ "total": 3,
+ "voz": "voz_narrador_senhor.json",
+ "musica": "C:\\Users\\João\\agentes\\os-xilas\\shared\\frameforge-projects\\jose-egito\\musica\\Sad_Trio.mp3",
+ "credito_musica": "Música: \"Sad Trio\", Kevin MacLeod (incompetech.com), licença CC BY 4.0.",
+ "modelo_imagem": "juggernaut_xl_v9",
+ "candidatos": 3,
+ "formato": "jose",
+ "personagens": {
+  "rute": {
+   "gatilho": "rtxrute",
+   "classe": "young woman",
+   "ficha": "young Moabite woman, about 25 years old, long dark brown hair, olive skin, brown eyes, gentle face, red-earth linen veil, simple beige tunic, ancient Israel"
+  }
+ },
+ "voz_antes_11_12": "voz_G_charon.json"
+}

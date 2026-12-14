@@ -1,0 +1,187 @@
+{
+ "parte": "filho-prodigo/p1",
+ "resumo": {
+  "falas": 5,
+  "com_grave": 0,
+  "com_aviso": 5,
+  "aprovada": true
+ },
+ "referencia": {
+  "f0": 94.7,
+  "var": 3.11
+ },
+ "falas": [
+  {
+   "arquivo": "voz/bloco01.wav",
+   "rotulo": "bloco 1 · O pedido do filho",
+   "texto": "Você já esperou alguém voltar para casa? Jesus contou: um pai tinha dois filhos. O mais novo disse: pai, me dá a minha parte da herança. O pai repartiu os bens. E o filho partiu para uma terra distante.",
+   "emocao": "neutra",
+   "pontas": {
+    "duracao": 20.72,
+    "cauda": 0.14,
+    "entrada": 0.02,
+    "saida_rel_db": -24.1,
+    "entrada_rel_db": -22.9,
+    "saturado": 0,
+    "voz_db": -19.2,
+    "dinamica_db": 6.8,
+    "segundos_fala": 20.56
+   },
+   "entonacao": {
+    "f0_mediano": 94.7,
+    "variacao_st": 3.07,
+    "final_st": 1.67
+   },
+   "ritmo": 1.9,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "distante",
+    "ultima_ok": true,
+    "ouvido": "Você já esperou alguém voltar para casa? Jesus contou. Um pai tinha dois filhos. O mais novo disse. Pai, me dá a minha parte da herança. O pai repartiu os bens. E o filho partiu para uma terra distante.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -24.1 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco02.wav",
+   "rotulo": "bloco 2 · Longe de casa",
+   "texto": "Lá, ele gastou tudo em festas, sem pensar no amanhã. Quando o dinheiro acabou, veio uma grande fome naquela terra. Ele foi cuidar de porcos, e tinha fome até da comida deles.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 19.41,
+    "cauda": 0.13,
+    "entrada": 0.02,
+    "saida_rel_db": -23.7,
+    "entrada_rel_db": -29.8,
+    "saturado": 0,
+    "voz_db": -19.2,
+    "dinamica_db": 7.1,
+    "segundos_fala": 19.26
+   },
+   "entonacao": {
+    "f0_mediano": 108.1,
+    "variacao_st": 3.78,
+    "final_st": -3.6
+   },
+   "ritmo": 1.66,
+   "texto_ouvido": {
+    "semelhanca": 1.0,
+    "ultima_palavra": "deles",
+    "ultima_ok": true,
+    "ouvido": "Lá, ele gastou tudo em festas sem pensar no amanhã, quando o dinheiro acabou, veio uma grande fome naquela terra, ele foi cuidar de porcos e tinha fome até da comida deles.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -23.7 dB do normal (não é corte seco; ouvir a última sílaba)",
+    "texto triste com voz mais alta/aguda que o resto (falta peso)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco03.wav",
+   "rotulo": "bloco 3 · A volta",
+   "texto": "Então ele pensou bem, e lembrou: na casa do meu pai sobra pão. Vou voltar, e dizer: pai, pequei contra o céu e contra ti. E ele se levantou, e foi para casa.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 17.67,
+    "cauda": 0.11,
+    "entrada": 0.02,
+    "saida_rel_db": -24.3,
+    "entrada_rel_db": -16.4,
+    "saturado": 0,
+    "voz_db": -18.1,
+    "dinamica_db": 6.5,
+    "segundos_fala": 17.54
+   },
+   "entonacao": {
+    "f0_mediano": 82.3,
+    "variacao_st": 2.18,
+    "final_st": -2.62
+   },
+   "ritmo": 1.88,
+   "texto_ouvido": {
+    "semelhanca": 0.99,
+    "ultima_palavra": "casa",
+    "ultima_ok": true,
+    "ouvido": "Então ele pensou bem e lembrou na casa do meu pai sobra a pão. Vou voltar e dizer, Pai, pequei contra o céu e contra ti. E ele se levantou e foi para casa.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -24.3 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco04.wav",
+   "rotulo": "bloco 4 · O abraço do pai",
+   "texto": "Ele ainda estava longe, quando o pai o viu. O pai correu, abraçou o filho, e o beijou. E disse: tragam a melhor roupa, e um anel para a mão dele. Vamos fazer festa! Este meu filho estava perdido, e foi achado.",
+   "emocao": "forte",
+   "pontas": {
+    "duracao": 20.19,
+    "cauda": 0.13,
+    "entrada": 0.02,
+    "saida_rel_db": -20.3,
+    "entrada_rel_db": -6.5,
+    "saturado": 0,
+    "voz_db": -18.4,
+    "dinamica_db": 7.2,
+    "segundos_fala": 20.04
+   },
+   "entonacao": {
+    "f0_mediano": 92.0,
+    "variacao_st": 3.11,
+    "final_st": -1.88
+   },
+   "ritmo": 2.1,
+   "texto_ouvido": {
+    "semelhanca": 0.95,
+    "ultima_palavra": "achado",
+    "ultima_ok": true,
+    "ouvido": "Ele ainda estava longe. Quando o pai ouviu, o pai correu, abraçou o filho e o beijou, e disse -te, tragam a melhor roupa e um anel para a mão dele. Vamos fazer festa. Este meu filho estava perdido e foi achado.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "fim rápido: a voz some a -20.3 dB do normal (não é corte seco; ouvir a última sílaba)"
+   ]
+  },
+  {
+   "arquivo": "voz/bloco05.wav",
+   "rotulo": "bloco 5 · Deus espera por você",
+   "texto": "Assim é Deus: ele espera por você, todos os dias. Não importa o quanto você se afastou. Sempre dá para voltar.",
+   "emocao": "triste",
+   "pontas": {
+    "duracao": 10.75,
+    "cauda": 0.23,
+    "entrada": 0.02,
+    "saida_rel_db": -26.7,
+    "entrada_rel_db": -5.0,
+    "saturado": 0,
+    "voz_db": -19.9,
+    "dinamica_db": 6.8,
+    "segundos_fala": 10.5
+   },
+   "entonacao": {
+    "f0_mediano": 114.3,
+    "variacao_st": 3.91,
+    "final_st": -4.3
+   },
+   "ritmo": 2.0,
+   "texto_ouvido": {
+    "semelhanca": 0.95,
+    "ultima_palavra": "voltar",
+    "ultima_ok": true,
+    "ouvido": "Assim, meu Deus, ele espera por você todos os dias, não importa o quanto você se afastou, sempre dá para voltar.",
+    "fim_palavra_colado": false
+   },
+   "graves": [],
+   "avisos": [
+    "começo abrupto (a voz já entra forte, sem ataque natural)",
+    "texto triste com voz mais alta/aguda que o resto (falta peso)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="media/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Playfair"; src: url("media/PlayfairDisplay-var.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "PlayfairIt"; src: url("media/PlayfairDisplay-Italic-var.ttf"); font-weight: 400 900; font-style: italic; }
+      @font-face { font-family: "Cormorant"; src: url("media/CormorantGaramond-var.ttf"); font-weight: 300 700; }
+      @font-face { font-family: "Nunito"; src: url("media/Nunito-var.ttf"); font-weight: 200 900; }
+
+      :root {
+        --ground: #0d0906;
+        --cream: #F7EEE1;
+        --gold: #E8C39A;
+        --espresso: #38261E;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 42%;
+        filter: sepia(0.42) saturate(0.85) contrast(1.12) brightness(0.82);
+        transform-origin: 50% 45%;
+      }
+      .warm {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(56,38,30,0.72) 0%, rgba(56,38,30,0.10) 26%, rgba(20,12,8,0.40) 60%, rgba(13,9,6,0.96) 100%);
+      }
+      .vignette {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 78% 62% at 50% 40%, rgba(0,0,0,0) 40%, rgba(10,7,5,0.72) 100%);
+      }
+      .grain {
+        position: absolute; inset: -50px;
+        opacity: 0.085; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+        background-repeat: repeat;
+      }
+
+      /* barra fixa: referencia + perfil, o video inteiro */
+      .topbar {
+        position: absolute; top: 252px; left: 120px; right: 120px;
+        display: flex; justify-content: space-between; align-items: baseline;
+      }
+      .topbar .ref {
+        font-family: "Nunito", sans-serif; font-weight: 800;
+        font-size: 27px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold);
+      }
+      .topbar .hand {
+        font-family: "Nunito", sans-serif; font-weight: 600;
+        font-size: 26px; letter-spacing: 0.02em; color: rgba(247,238,225,0.72);
+      }
+      .hairline {
+        position: absolute; top: 316px; left: 120px; right: 120px; height: 1px;
+        background: linear-gradient(90deg, rgba(232,195,154,0) 0%, rgba(232,195,154,0.55) 50%, rgba(232,195,154,0) 100%);
+      }
+      .credit {
+        position: absolute; top: 342px; left: 120px; right: 120px;
+        text-align: center; font-family: "Nunito", sans-serif; font-weight: 500;
+        font-size: 26px; letter-spacing: 0.03em; color: rgba(247,238,225,0.52);
+      }
+
+      .cap { position: absolute; left: 120px; right: 120px; bottom: 820px; text-align: center; color: var(--cream); }
+      .kick {
+        font-family: "Nunito", sans-serif; font-weight: 700;
+        font-size: 28px; letter-spacing: 0.30em; text-transform: uppercase;
+        color: var(--gold); margin-bottom: 30px;
+      }
+      .big {
+        font-family: "Playfair", serif; font-weight: 700;
+        font-size: 86px; line-height: 1.06; letter-spacing: -0.01em;
+        text-shadow: 0 6px 40px rgba(0,0,0,0.78);
+      }
+      .big.q { font-family: "PlayfairIt", serif; font-style: italic; font-weight: 500; font-size: 68px; line-height: 1.16; }
+      .small {
+        font-family: "Nunito", sans-serif; font-weight: 500;
+        font-size: 34px; line-height: 1.35; color: var(--gold);
+        margin-top: 28px; letter-spacing: 0.02em;
+      }
+      .rule { width: 120px; height: 3px; background: var(--gold); margin: 0 auto 30px auto; opacity: 0.85; }
+
+      /* legenda da narracao, o video inteiro */
+      .sub { position: absolute; left: 120px; right: 120px; bottom: 600px; text-align: center; opacity: 0; }
+      .sub span {
+        display: inline-block; font-family: "Nunito", sans-serif; font-weight: 700;
+        font-size: 40px; line-height: 1.28; color: var(--cream);
+        background: rgba(13,9,6,0.62); border: 1px solid rgba(232,195,154,0.16);
+        padding: 14px 26px; border-radius: 16px;
+      }
+
+      /* final padrao */
+      .outro { background: radial-gradient(ellipse 70% 55% at 50% 42%, #241812 0%, #0d0906 72%); }
+      .outroGlow {
+        position: absolute; inset: 0;
+        background: radial-gradient(ellipse 46% 30% at 50% 44%, rgba(232,195,154,0.16) 0%, rgba(232,195,154,0) 70%);
+      }
+      .outroBox { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+      .emblema { width: 300px; height: 300px; object-fit: contain; margin-bottom: 46px; filter: drop-shadow(0 10px 40px rgba(232,195,154,0.28)); }
+      .oHand { font-family: "Playfair", serif; font-weight: 700; font-size: 72px; color: var(--cream); letter-spacing: -0.005em; }
+      .oRule { width: 140px; height: 3px; background: var(--gold); opacity: 0.85; margin: 34px 0; }
+      .oLine { font-family: "Nunito", sans-serif; font-weight: 500; font-size: 40px; color: var(--gold); letter-spacing: 0.04em; }
+      .oRef { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 27px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(247,238,225,0.55); margin-top: 46px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.987" data-width="1080" data-height="1920">
+
+
+      <!-- CENA 1 -->
+      <div class="scene clip" data-start="0.150" data-duration="4.887" data-track-index="0">
+        <img id="i0" data-layout-allow-overflow src="media/cena0.jpg" />
+        <div class="warm"></div><div class="vignette"></div>
+        <div class="credit" id="cr0">Gustave Doré · Noemi e as noras · domínio público</div>
+        <div class="cap">
+          <div class="rule" id="rr0"></div><div class="kick" id="kk0">História bíblica · Rute 1</div>
+          <div class="big" id="bb0_0">Podia ter voltado.</div><div class="big" id="bb0_1">Escolheu ficar.</div>
+          
+        </div>
+      </div>
+
+      <!-- CENA 2 -->
+      <div class="scene clip" data-start="5.037" data-duration="8.996" data-track-index="0">
+        <img id="i1" data-layout-allow-overflow src="media/cena1.jpg" />
+        <div class="warm"></div><div class="vignette"></div>
+        <div class="credit" id="cr1">James Tissot · As mulheres à fonte (Rute 1) · domínio público</div>
+        <div class="cap">
+          <div class="rule" id="rr1"></div><div class="kick" id="kk1">Quem era Noemi</div>
+          <div class="big" id="bb1_0">Rute não aceitou</div><div class="big" id="bb1_1">se despedir.</div>
+          <div class="small" id="sm1">Viúva, sem marido e sem os dois filhos.</div>
+        </div>
+      </div>
+
+      <!-- CENA 3 -->
+      <div class="scene clip" data-start="14.033" data-duration="8.296" data-track-index="0">
+        <img id="i2" data-layout-allow-overflow src="media/cena2.jpg" />
+        <div class="warm"></div><div class="vignette"></div>
+        <div class="credit" id="cr2">Gustave Doré · Rute e Noemi · domínio público</div>
+        <div class="cap">
+          <div class="rule" id="rr2"></div><div class="kick" id="kk2">Rute 1:16 · ARC</div>
+          <div class="big q" id="bb2_0">Aonde quer que tu fores, irei eu;</div>
+          <div class="small" id="sm2">o teu povo é o meu povo, o teu Deus é o meu Deus.</div>
+        </div>
+      </div>
+
+      <!-- CENA 4 -->
+      <div class="scene clip" data-start="22.329" data-duration="6.627" data-track-index="0">
+        <img id="i3" data-layout-allow-overflow src="media/cena3.jpg" />
+        <div class="warm"></div><div class="vignette"></div>
+        <div class="credit" id="cr3">Gustave Doré · Rute nas respigadeiras · domínio público</div>
+        <div class="cap">
+          <div class="rule" id="rr3"></div><div class="kick" id="kk3">O que Rute deixou</div>
+          <div class="big" id="bb3_0">Ficou por amor.</div>
+          <div class="small" id="sm3">E Deus honrou essa fidelidade.</div>
+        </div>
+      </div>
+
+      <!-- FINAL PADRAO -->
+      <div class="scene clip outro" data-start="28.956" data-duration="6.031" data-track-index="0">
+        <div class="outroGlow"></div><div class="vignette"></div>
+        <div class="outroBox">
+          <img class="emblema" id="ol4" src="media/emblema.png" />
+          <div class="oHand" id="oh4">@reencontroemfamilia</div>
+          <div class="oRule" id="or4"></div>
+          <div class="oLine" id="ot4">A Palavra todos os dias</div>
+          <div class="oRef" id="of4">Rute 1:16 · ARC</div>
+        </div>
+      </div>
+
+      <div class="grain"></div>
+
+      <div class="sub" id="su0"><span>Ela podia ter voltado pra casa. Escolheu ficar.</span></div>
+      <div class="sub" id="su1"><span>Noemi voltava pra sua terra, sem marido e sem os filhos. A nora, Rute, não</span></div>
+      <div class="sub" id="su2"><span>aceitou se despedir.</span></div>
+      <div class="sub" id="su3"><span>Aonde quer que tu fores, irei eu. O teu povo é o meu povo, o teu Deus é o</span></div>
+      <div class="sub" id="su4"><span>meu Deus.</span></div>
+      <div class="sub" id="su5"><span>Rute não ficou pelo que tinha. Ficou por amor. E Deus honrou essa</span></div>
+      <div class="sub" id="su6"><span>fidelidade.</span></div>
+      <div class="sub" id="su7"><span>Marque alguém que é família pra você. De sangue ou de coração.</span></div>
+
+      <div class="topbar"><div class="ref">Rute 1:16 · ARC</div><div class="hand">@reencontroemfamilia</div></div>
+      <div class="hairline"></div>
+
+      <audio id="vo" class="clip" src="media/narracao.m4a" data-start="0" data-duration="34.400" data-track-index="9" preload="auto"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const KB = [[0, 0.15, 4.887, 1.03, 1.1, 8, -8], [1, 5.037, 8.996, 1.03, 1.06, -8, 8], [2, 14.033, 8.296, 1.03, 1.1, 8, -8], [3, 22.329, 6.627, 1.03, 1.06, -8, 8]];
+      KB.forEach(function (k) {
+        tl.fromTo("#i" + k[0], { scale: k[3], x: k[5] }, { scale: k[4], x: k[6], duration: k[2], ease: "none" }, k[1]);
+      });
+
+      function inAt(sel, at, delay, y) {
+        tl.fromTo(sel,
+          { opacity: 0, y: y === undefined ? 30 : y, filter: "blur(12px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.50, ease: "power3.out" },
+          at + (delay || 0));
+      }
+
+              inAt("#cr0", 0.150, 0.0, 12); inAt("#rr0", 0.150, 0.05, 0); inAt("#kk0", 0.150, 0.12); inAt("#bb0_0", 0.150, 0.20); inAt("#bb0_1", 0.150, 0.34);
+        inAt("#cr1", 5.037, 0.0, 12); inAt("#rr1", 5.037, 0.05, 0); inAt("#kk1", 5.037, 0.12); inAt("#bb1_0", 5.037, 0.20); inAt("#bb1_1", 5.037, 0.34); inAt("#sm1", 5.037, 0.58);
+        inAt("#cr2", 14.033, 0.0, 12); inAt("#rr2", 14.033, 0.05, 0); inAt("#kk2", 14.033, 0.12); inAt("#bb2_0", 14.033, 0.20); inAt("#sm2", 14.033, 0.44);
+        inAt("#cr3", 22.329, 0.0, 12); inAt("#rr3", 22.329, 0.05, 0); inAt("#kk3", 22.329, 0.12); inAt("#bb3_0", 22.329, 0.20); inAt("#sm3", 22.329, 0.44);
+        inAt("#ol4", 28.956, 0.00, 24); inAt("#oh4", 28.956, 0.22); inAt("#or4", 28.956, 0.36, 0); inAt("#ot4", 28.956, 0.44); inAt("#of4", 28.956, 0.58);
+
+      // legendas da narracao
+      const CUES = [{"i": 0, "s": 0.15, "d": 4.887}, {"i": 1, "s": 5.037, "d": 7.082}, {"i": 2, "s": 12.119, "d": 1.914}, {"i": 3, "s": 14.033, "d": 7.385}, {"i": 4, "s": 21.418, "d": 0.911}, {"i": 5, "s": 22.329, "d": 5.668}, {"i": 6, "s": 27.997, "d": 0.959}, {"i": 7, "s": 28.956, "d": 6.031}];
+      CUES.forEach(function (c) {
+        tl.set("#su" + c.i, { opacity: 1 }, c.s);
+        tl.set("#su" + c.i, { opacity: 0 }, c.s + c.d - 0.06);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

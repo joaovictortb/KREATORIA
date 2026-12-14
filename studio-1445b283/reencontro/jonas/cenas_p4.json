@@ -1,0 +1,49 @@
+{
+ "_nota": "Prompts em inglês (SDXL entende mal português). Cena primeiro. ip = força do rosto do Jonas (0 = cena sem Jonas).",
+ "cenas": {
+  "1": {
+   "ip": 0.25,
+   "prompt": "Jonah standing on a beach looking toward a road inland, wind blowing his cloak, morning light, medium shot"
+  },
+  "2": {
+   "ip": 0.25,
+   "prompt": "Jonah walking along a wide street of the ancient city of Nineveh, tall mud-brick walls and gates, crowds in the distance, medium shot"
+  },
+  "3": {
+   "ip": 0.25,
+   "prompt": "Jonah preaching in the middle of a crowd in ancient Nineveh, one arm raised, people in grey tunics listening, medium shot"
+  },
+  "4": {
+   "ip": 0.25,
+   "prompt": "Jonah with his hand raised in a stone city square of ancient Nineveh, serious face, people around him, medium shot"
+  },
+  "5": {
+   "ip": 0,
+   "prompt": "men of ancient Nineveh standing still with eyes lowered, serious faces, grey tunics, mud-brick city behind them, medium shot"
+  },
+  "6": {
+   "ip": 0,
+   "prompt": "people of all ages in ancient Nineveh wearing rough sackcloth, ashes on their heads, mourning and fasting in a city square, wide shot"
+  },
+  "7": {
+   "ip": 0,
+   "prompt": "old king of Nineveh with white beard taking off his dark purple robe with golden borders, stone throne room, medium shot"
+  },
+  "8": {
+   "ip": 0,
+   "prompt": "old king with white beard sitting on the ground in ashes wearing sackcloth, head bowed, servants around him, stone palace hall, medium shot"
+  },
+  "9": {
+   "ip": 0,
+   "prompt": "close-up of a man of ancient Nineveh with tears on his face, hands on his chest, repentant expression, soft light"
+  },
+  "10": {
+   "ip": 0,
+   "prompt": "clear peaceful sky over the ancient city of Nineveh, warm sunlight on mud-brick houses and walls, wide shot, no people in focus"
+  },
+  "11": {
+   "ip": 0.45,
+   "prompt": "close-up of Jonah looking at a distant city, arms crossed, frowning, displeased expression, warm evening light"
+  }
+ }
+}
