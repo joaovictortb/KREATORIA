@@ -26,15 +26,17 @@ estudio-reencontro/
 │   └── tests/               pytest (regras, API, motores)
 ├── frontend/           Vite + React 18 + react-router
 │   └── src/
-│       ├── eventos.jsx      conexão SSE única + contador de versão
-│       ├── useApi.js        carrega recurso e recarrega ao receber evento
+│       ├── eventos.jsx      conexão SSE única; cada componente ouve o que lhe interessa
+│       ├── useApi.js        carrega recurso e recarrega só com evento que o afeta
+│       ├── painel.jsx       contadores, produção e avisos, comuns a todas as páginas
+│       ├── etapa.jsx        situação, ações e material de uma etapa; atalhos de teclado
 │       ├── api.js           cliente HTTP com erro tipado
 │       ├── rotulos.js       nomes em português e tons de status
-│       ├── componentes.jsx  StatusBadge, StageRail, estados vazio/erro/carregando
+│       ├── componentes.jsx  StatusBadge, StageRail, Frentes, Progresso, estados vazio/erro/carregando
 │       ├── editores.jsx     edição do texto da narração e das cenas
 │       ├── producao.jsx     fila da placa e do processador ao vivo
 │       ├── materiais.jsx    prévias, tomadas e refazer por item
-│       └── paginas/         Inicio, Videos, Video, Fila, Erros
+│       └── paginas/         Inicio, Aprovacao, Videos, Video, Erros
 └── dados/estudio.db    dados (criado na primeira escrita; fora do git)
 ```
 
@@ -43,7 +45,8 @@ estudio-reencontro/
 2. `servico.gerar` valida (bloqueio, item já a caminho → 409), cria `Geracao` em `na_fila`.
 3. A geração entra na `Fila`, que chama o motor quando o recurso dele tem vaga. Falha ao iniciar vira `erro`.
 4. Motor reporta via `registrar_progresso` / `concluir_geracao` (heartbeat e %).
-5. Cada mudança publica evento no barramento; o SSE (`/eventos`) entrega; o front recarrega.
+5. Cada mudança publica evento no barramento e o SSE (`/eventos`) entrega. `geracao.progresso` vem completo e é
+   aplicado direto na tela; os outros fazem recarregar só o que mudou. Eventos de fim trazem o nome do vídeo.
 
 ## Material: alvos e tomadas
 - **Alvo** é o que a etapa precisa entregar: uma cena, um bloco de narração, um formato de vídeo.
@@ -112,6 +115,8 @@ Dentro do painel quem decide a vez é a fila; a trava em arquivo serve para divi
 | POST | /api/geracoes/{id}/priorizar | passar na frente |
 | GET/POST | /api/producao | fila de cada recurso / gerar o que falta em vários vídeos |
 | GET | /api/fila-aprovacao | o que espera o João |
-| GET | /api/erros | gerações com erro |
+| GET | /api/erros | etapas paradas por erro (`?todos=true`: histórico) |
+| GET | /api/resumo | contadores da barra lateral, sem ler o hardware |
+| GET | /api/maquina | placa e Voice Studio (lido a cada 5 s na tela inicial) |
 | GET | /eventos | SSE com eventos tipados; `ressincronizar` manda a tela recarregar tudo |
 | GET | /* | build do front (fallback para index.html) |

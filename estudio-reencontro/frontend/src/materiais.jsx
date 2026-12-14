@@ -1,5 +1,5 @@
 // Material de uma etapa: prévia de cada item, tomadas para escolher e botão de refazer só aquele item.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { chamar, videoPath } from "./api.js";
 
 const arquivo = (id) => `/api/materiais/${id}`;
@@ -29,12 +29,14 @@ function Legenda({ id }) {
   );
 }
 
-function Previa({ etapa, id, titulo }) {
-  if (etapa === "imagens" || etapa === "capa")
+const ehImagem = (etapa) => etapa === "imagens" || etapa === "capa";
+
+function Previa({ etapa, id, titulo, ampliar }) {
+  if (ehImagem(etapa))
     return (
-      <a href={arquivo(id)} target="_blank" rel="noreferrer" title="Abrir em tamanho real">
-        <img className="previa" src={arquivo(id)} alt={titulo} loading="lazy" />
-      </a>
+      <button type="button" className="abrir-imagem" onClick={ampliar} aria-label={`Ampliar: ${titulo}`}>
+        <img className="previa" src={arquivo(id)} alt="" loading="lazy" />
+      </button>
     );
   if (etapa === "narracao") return <audio controls preload="metadata" src={arquivo(id)} aria-label={titulo} />;
   if (etapa === "legendas") return <Legenda id={id} />;
@@ -76,10 +78,121 @@ function detalhe(etapa, meta) {
   return null;
 }
 
-function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
-  const nome = etapa === "montagem" ? `Vídeo ${item.alvo}` : etapa === "capa" ? "Capa" : `${ITEM[etapa]} ${item.n}`;
+const nomeDoItem = (etapa, item) =>
+  etapa === "montagem" ? `Vídeo ${item.alvo}` : etapa === "capa" ? "Capa" : `${ITEM[etapa]} ${item.n}`;
+
+function Tomadas({ etapa, item, aberta, ocupado, agir }) {
+  if (item.tomadas.length < 2) return null;
+  return (
+    <div className="tomadas" role="group" aria-label={`Tomadas: ${nomeDoItem(etapa, item)}`}>
+      {[...item.tomadas].reverse().map((t, i) => (
+        <button
+          key={t.id}
+          type="button"
+          className="tomada"
+          aria-pressed={t.id === item.escolhido}
+          aria-label={`Usar a tomada ${i + 1}`}
+          disabled={!aberta || ocupado}
+          onClick={() => agir("escolher", { alvo: item.alvo, material_id: t.id })}
+        >
+          {ehImagem(etapa) ? <img src={arquivo(t.id)} alt="" loading="lazy" /> : i + 1}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Refazer({ etapa, item, ocupado, agir }) {
+  return (
+    <div className="acoes">
+      <button type="button" className="secundario" disabled={ocupado} onClick={() => agir("gerar", { itens: [item.alvo] })}>
+        {item.escolhido ? "Refazer" : "Gerar"}
+      </button>
+      {etapa === "imagens" && (
+        <button
+          type="button"
+          className="secundario"
+          disabled={ocupado}
+          onClick={() => agir("gerar", { itens: [item.alvo], variacoes: VARIACOES })}
+        >
+          {VARIACOES} variações
+        </button>
+      )}
+    </div>
+  );
+}
+
+// Imagem grande, com setas para andar entre as cenas e as tomadas logo abaixo.
+function Ampliada({ etapa, itens, alvo, trocar, texto, espera, aberta, ocupado, agir }) {
+  const janela = useRef(null);
+  const indice = itens.findIndex((i) => i.alvo === alvo);
+  const item = itens[indice];
+  useEffect(() => {
+    janela.current?.showModal();
+  }, []);
+  useEffect(() => {
+    if (!item) trocar(null); // a cena foi removida com a janela aberta
+  }, [item, trocar]);
+  if (!item) return null;
+  const ir = (passo) => itens[indice + passo] && trocar(itens[indice + passo].alvo);
+  const aoTeclar = (e) => {
+    if (e.key === "ArrowRight") ir(1);
+    if (e.key === "ArrowLeft") ir(-1);
+  };
+  const nome = nomeDoItem(etapa, item);
+  return (
+    <dialog
+      ref={janela}
+      className="ampliada"
+      aria-label={nome}
+      onClose={() => trocar(null)}
+      onKeyDown={aoTeclar}
+      onClick={(e) => e.target === janela.current && janela.current.close()}
+    >
+      <div className="ampliada-corpo">
+        {item.escolhido ? <img src={arquivo(item.escolhido)} alt={nome} /> : <div className="previa-vazia">Sem arquivo ainda</div>}
+        <div className="ampliada-lado">
+          <div className="etapa-topo">
+            <h2>{nome}</h2>
+            {itens.length > 1 && (
+              <span className="mudo">
+                {indice + 1} de {itens.length}
+              </span>
+            )}
+            {espera(alvo) && <span className="badge badge-ativo">{espera(alvo)}</span>}
+          </div>
+          {texto(item) && <p>{texto(item)}</p>}
+          <Tomadas {...{ etapa, item, aberta, ocupado, agir }} />
+          {aberta && !espera(alvo) && etapa !== "capa" && <Refazer {...{ etapa, item, ocupado, agir }} />}
+          {item.escolhido && (
+            <a href={arquivo(item.escolhido)} target="_blank" rel="noreferrer">
+              Abrir arquivo original
+            </a>
+          )}
+          <div className="acoes">
+            {itens.length > 1 && (
+              <>
+                <button type="button" className="secundario" disabled={indice === 0} onClick={() => ir(-1)}>
+                  ← Anterior
+                </button>
+                <button type="button" className="secundario" disabled={indice === itens.length - 1} onClick={() => ir(1)}>
+                  Próxima →
+                </button>
+              </>
+            )}
+            <button type="button" onClick={() => janela.current.close()}>
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function Item({ etapa, item, texto, espera, aberta, ocupado, agir, ampliar }) {
+  const nome = nomeDoItem(etapa, item);
   const escolhida = item.tomadas.find((t) => t.id === item.escolhido);
-  const variaveis = etapa === "imagens";
   return (
     <li className={`item item-${etapa}`}>
       <div className="item-topo">
@@ -92,7 +205,7 @@ function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
         )}
       </div>
       {escolhida ? (
-        <Previa key={escolhida.id} etapa={etapa} id={escolhida.id} titulo={nome} />
+        <Previa key={escolhida.id} etapa={etapa} id={escolhida.id} titulo={nome} ampliar={ampliar} />
       ) : (
         <div className="previa previa-vazia">{espera ? `${espera}…` : "Sem arquivo ainda"}</div>
       )}
@@ -104,41 +217,8 @@ function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
         </p>
       )}
 
-      {item.tomadas.length > 1 && (
-        <div className="tomadas" role="group" aria-label={`Tomadas: ${nome}`}>
-          {[...item.tomadas].reverse().map((t, i) => (
-            <button
-              key={t.id}
-              type="button"
-              className="tomada"
-              aria-pressed={t.id === item.escolhido}
-              aria-label={`Usar a tomada ${i + 1}`}
-              disabled={!aberta || ocupado}
-              onClick={() => agir("escolher", { alvo: item.alvo, material_id: t.id })}
-            >
-              {etapa === "imagens" || etapa === "capa" ? <img src={arquivo(t.id)} alt="" loading="lazy" /> : i + 1}
-            </button>
-          ))}
-        </div>
-      )}
-
-      {aberta && !espera && etapa !== "capa" && (
-        <div className="acoes">
-          <button type="button" className="secundario" disabled={ocupado} onClick={() => agir("gerar", { itens: [item.alvo] })}>
-            {escolhida ? "Refazer" : "Gerar"}
-          </button>
-          {variaveis && (
-            <button
-              type="button"
-              className="secundario"
-              disabled={ocupado}
-              onClick={() => agir("gerar", { itens: [item.alvo], variacoes: VARIACOES })}
-            >
-              {VARIACOES} variações
-            </button>
-          )}
-        </div>
-      )}
+      <Tomadas {...{ etapa, item, aberta, ocupado, agir }} />
+      {aberta && !espera && etapa !== "capa" && <Refazer {...{ etapa, item, ocupado, agir }} />}
       {escolhida && ["montagem", "capa"].includes(etapa) && (
         <a href={arquivo(escolhida.id)} download={etapa === "capa" ? "capa.png" : `video-${item.alvo.replace(":", "x")}.mp4`}>
           Baixar
@@ -149,6 +229,7 @@ function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
 }
 
 export function Materiais({ video, etapa, executar, ocupado }) {
+  const [ampliado, setAmpliado] = useState(null);
   const itens = video.materiais[etapa.etapa];
   if (!itens?.length) return null;
   const ativas = video.gerando[etapa.etapa] ?? [];
@@ -178,9 +259,23 @@ export function Materiais({ video, etapa, executar, ocupado }) {
             aberta={ABERTA.includes(etapa.status)}
             ocupado={ocupado}
             agir={agir}
+            ampliar={() => setAmpliado(item.alvo)}
           />
         ))}
       </ul>
+      {ampliado && (
+        <Ampliada
+          etapa={etapa.etapa}
+          itens={itens}
+          alvo={ampliado}
+          trocar={setAmpliado}
+          texto={texto}
+          espera={espera}
+          aberta={ABERTA.includes(etapa.status)}
+          ocupado={ocupado}
+          agir={agir}
+        />
+      )}
     </section>
   );
 }

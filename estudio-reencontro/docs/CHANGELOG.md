@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.0 — Fase 3: tempo real e telas novas
+- Tela "Aprovar" com o material na frente e atalhos A, J e K.
+- Barra lateral com contadores e produção; avisos na tela e, se ligado, no Windows.
+- Vídeos em quadro (precisa de você, em produção, pronto, concluído) ou lista.
+- Etapas agrupadas em Texto, Imagem, Voz e Final.
+- Imagem ampliada com navegação, tomadas e refazer.
+- Tempo decorrido e tempo medido por item.
+- Erros: só os pendentes, com "Repetir"; histórico à parte.
+- Progresso aplicado direto na tela, sem reler a API.
+- "Pular etapa" também inicia o que ela libera.
+- 125 testes de backend. Não testado com os motores reais.
+
 ## 0.7.0 — Fase 2: produção simultânea
 - Narração e imagens liberadas ao mesmo tempo, logo depois do roteiro e das cenas.
 - Fila por recurso: placa (um por vez) e processador (dois por vez), vista e controlada em "Ao vivo".

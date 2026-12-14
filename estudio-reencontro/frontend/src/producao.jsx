@@ -2,8 +2,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { chamar, videoLink } from "./api.js";
-import { useApi } from "./useApi.js";
-import { Carregando, Erro } from "./componentes.jsx";
+import { Carregando, Decorrido, Erro, Progresso, tempo } from "./componentes.jsx";
+import { useProgresso } from "./eventos.jsx";
+import { usePainel } from "./painel.jsx";
 import { ETAPA_NOME } from "./rotulos.js";
 
 const RECURSO = {
@@ -11,10 +12,20 @@ const RECURSO = {
   processador: { nome: "Processador", dica: "Legendas, montagem e capa. Rodam junto com a placa." },
 };
 
-function situacao(g) {
-  if (g.status === "cancelada") return "Parando…";
-  if (g.status === "na_fila") return "Começando…";
-  return g.total > 1 ? `${g.progresso_pct.toFixed(0)}% · ${g.entregues} de ${g.total}` : `${g.progresso_pct.toFixed(0)}%`;
+function Detalhes({ g }) {
+  const { entregues = g.entregues } = useProgresso(g.id, g.progresso_pct);
+  if (g.status === "cancelada") return <>Parando…</>;
+  const medido = g.tempo_medido;
+  return (
+    <>
+      {g.total > 1 && `${entregues} de ${g.total} · `}
+      {g.iniciada_em ? <Decorrido inicio={g.iniciada_em} /> : "começando"}
+      {" · "}
+      <span title={medido ? `Mediana das últimas ${medido.medicoes} gerações deste motor` : "São precisas 3 gerações concluídas"}>
+        {medido ? `${tempo(medido.por_item_s)} por item` : "tempo por item: não medido"}
+      </span>
+    </>
+  );
 }
 
 function Trabalho({ g, lugar, agir, ocupado }) {
@@ -24,7 +35,7 @@ function Trabalho({ g, lugar, agir, ocupado }) {
       <div>
         <Link to={videoLink(g.video_id, g.etapa)}>{g.titulo}</Link>
         <p className="mudo">
-          {ETAPA_NOME(g.etapa)} · {lugar ? `${lugar}º da fila` : situacao(g)}
+          {ETAPA_NOME(g.etapa)} · {lugar ? `${lugar}º da fila` : <Detalhes g={g} />}
         </p>
       </div>
       <div className="acoes">
@@ -51,13 +62,13 @@ function Trabalho({ g, lugar, agir, ocupado }) {
           </button>
         )}
       </div>
-      {!lugar && <progress max="100" value={g.progresso_pct} aria-label={`Progresso: ${nome}`} />}
+      {!lugar && <Progresso id={g.id} inicial={g.progresso_pct} rotulo={nome} />}
     </li>
   );
 }
 
 export function Producao() {
-  const producao = useApi("/api/producao");
+  const { producao } = usePainel();
   const [erro, setErro] = useState(null);
   const [ocupado, setOcupado] = useState(false);
 
@@ -82,16 +93,15 @@ export function Producao() {
       <div className="recursos">
         {producao.dados?.map((r) => (
           <section key={r.recurso} className="painel-etapa" aria-label={RECURSO[r.recurso].nome}>
-            <div className="item-topo">
+            <div className="item-topo" title={RECURSO[r.recurso].dica}>
               <strong>{RECURSO[r.recurso].nome}</strong>
               <span className="mudo">
                 {r.rodando.length} de {r.capacidade} em uso · {r.esperando.length} na fila
               </span>
             </div>
-            <p className="mudo">{RECURSO[r.recurso].dica}</p>
             {r.ocupado_por && <p className="aviso">Placa em uso por: {r.ocupado_por}</p>}
             {r.rodando.length + r.esperando.length === 0 ? (
-              <p className="vazio">Livre.</p>
+              <p className="vazio">Livre. {RECURSO[r.recurso].dica}</p>
             ) : (
               <ul className="lista">
                 {r.rodando.map((g) => (

@@ -43,7 +43,7 @@ class Armazenamento:
             return
         if versao != SCHEMA_VERSAO:
             raise RuntimeError(f"Schema desconhecido em {self.caminho}: {versao!r}")
-        for chave, texto in self._db.execute("SELECT id, dados FROM videos"):
+        for chave, texto in self._db.execute("SELECT id, dados FROM videos ORDER BY json_extract(dados, '$.criado_em')"):
             self.videos[chave] = Video.model_validate_json(texto)
             self._gravado["videos", chave] = texto
         for chave, texto in self._db.execute("SELECT id, dados FROM geracoes"):

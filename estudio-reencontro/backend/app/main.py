@@ -121,7 +121,7 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         servico.retomar_fila()
         yield
 
-    app = FastAPI(title="Estúdio Reencontro", version="0.7.0", lifespan=ciclo)
+    app = FastAPI(title="Estúdio Reencontro", version="0.8.0", lifespan=ciclo)
     app.state.servico = servico
 
     @app.exception_handler(ErroDominio)
@@ -236,8 +236,16 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         return servico.fila_aprovacao()
 
     @app.get("/api/erros")
-    def erros() -> list[dict[str, Any]]:
-        return servico.erros()
+    def erros(todos: bool = False) -> list[dict[str, Any]]:
+        return servico.erros(todos=todos)
+
+    @app.get("/api/resumo")
+    def resumo() -> dict[str, int]:
+        return servico.resumo()
+
+    @app.get("/api/maquina")
+    def maquina() -> dict[str, Any]:
+        return servico.maquina()
 
     @app.get("/api/etapas")
     def etapas() -> list[str]:

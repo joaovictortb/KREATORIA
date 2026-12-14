@@ -16,6 +16,14 @@ export const ETAPA_ROTULO = {
   publicacao: "Publicação",
 };
 
+// Como as etapas aparecem no trilho. As dependências reais ficam em `dominio.py` (DEPENDE_DE).
+export const GRUPOS = [
+  { nome: "Texto", area: "texto", etapas: ["ideia", "roteiro"] },
+  { nome: "Imagem", area: "imagem", etapas: ["cenas", "personagens", "imagens", "animacao"] },
+  { nome: "Voz", area: "voz", etapas: ["narracao", "legendas"] },
+  { nome: "Final", area: "final", etapas: ["montagem", "capa", "revisao", "agendamento", "publicacao"] },
+];
+
 export const STATUS_ROTULO = {
   bloqueada: "Bloqueada",
   pronta_para_iniciar: "Pronta",

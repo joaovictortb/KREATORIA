@@ -6,6 +6,7 @@ import time
 import uuid
 from collections.abc import Callable, Iterable
 from pathlib import Path
+from statistics import median
 from typing import Any, Protocol
 
 from . import importacao, producao
@@ -66,6 +67,7 @@ NOME_ETAPA = {
 }
 PASSO_SEMENTE = 7919
 MAX_VARIACOES = 4
+MIN_MEDICOES = 3  # com menos que isso, o tempo por item aparece como "Não medido"
 NOME_RECURSO = {PLACA: "placa de vídeo"}
 # Do que mais pede atenção ao que menos pede: o status do vídeo é o da frente mais urgente.
 URGENCIA = (
@@ -237,18 +239,33 @@ class EstudioServico:
             "status_atual": situacoes[atual].status.value if atual else "concluido",
             "motivo_atual": situacoes[atual].motivo if atual else "",
             "status_geral": urgente.value if urgente else "concluido",
-            "frentes": [{k: e[k] for k in ("etapa", "status", "motivo", "motor")} for e in frentes],
+            "frentes": [
+                {k: e[k] for k in ("etapa", "status", "motivo", "motor")}
+                | {"rodando": self._rodando(grupos.get(video.id, {}).get(e["etapa"], []))}
+                for e in frentes
+            ],
             "etapas": etapas,
             "cenas": [c.model_dump() for c in video.cenas],
             "miniatura": next((m.id for m in miniaturas if m), None),
         }
+
+    @staticmethod
+    def _rodando(geracoes: list[Geracao]) -> dict[str, Any] | None:
+        g = next((g for g in geracoes if g.status == GeracaoStatus.RODANDO), None)
+        return {"id": g.id, "progresso_pct": g.progresso_pct} if g else None
 
     def _detalhe(self, video: Video) -> dict[str, Any]:
         """Visão da página do vídeo: a da lista mais todo o material."""
         ativas: dict[str, list[dict[str, Any]]] = {}
         for g in self.store.geracoes.values():
             if g.video_id == video.id and g.status in ATIVAS:
-                item = {"id": g.id, "status": g.status.value, "faltam": self._por_entregar(g)}
+                item = {
+                    "id": g.id,
+                    "status": g.status.value,
+                    "progresso_pct": g.progresso_pct,
+                    "iniciada_em": g.iniciada_em,
+                    "faltam": self._por_entregar(g),
+                }
                 ativas.setdefault(g.etapa, []).append(item)
         return self._visao(video, self.agora()) | {
             "apresentacao": video.apresentacao.model_dump(exclude={"musica"}),
@@ -322,10 +339,45 @@ class EstudioServico:
                         )
             return fila
 
-    def erros(self) -> list[dict[str, Any]]:
+    def erros(self, *, todos: bool = False) -> list[dict[str, Any]]:
+        """O que ainda precisa de ação: etapas paradas por erro ou travadas. `todos`: o histórico completo."""
         with self.store.lock:
-            itens = [g for g in self.store.geracoes.values() if g.status == GeracaoStatus.ERRO]
-            return [g.model_dump(mode="json") for g in sorted(itens, key=lambda g: g.criada_em, reverse=True)]
+            if todos:
+                itens = [g for g in self.store.geracoes.values() if g.status == GeracaoStatus.ERRO]
+                return [self._evento(g) for g in sorted(itens, key=lambda g: g.criada_em, reverse=True)]
+            agora = self.agora()
+            grupos = self._agrupar()
+            pendentes = []
+            for video in self.store.videos.values():
+                if video.arquivado:
+                    continue
+                for etapa, situacao in self._situacoes(video, agora, grupos).items():
+                    if situacao.status in (EtapaStatus.ERRO, EtapaStatus.TRAVADA):
+                        ultima = grupos[video.id][etapa][0]
+                        pendentes.append(self._evento(ultima) | {"erro": situacao.motivo})
+            return sorted(pendentes, key=lambda g: g["criada_em"], reverse=True)
+
+    def resumo(self) -> dict[str, int]:
+        """Contadores da barra lateral. Sem leitura de hardware: é pedido a cada evento."""
+        with self.store.lock:
+            agora = self.agora()
+            grupos = self._agrupar()
+            conta = dict.fromkeys(("videos", "aguardando", "erros", "rodando", "na_fila"), 0)
+            for video in self.store.videos.values():
+                if video.arquivado:
+                    continue
+                conta["videos"] += 1
+                for situacao in self._situacoes(video, agora, grupos).values():
+                    conta["aguardando"] += situacao.status == EtapaStatus.AGUARDANDO
+                    conta["erros"] += situacao.status in (EtapaStatus.ERRO, EtapaStatus.TRAVADA)
+            for recurso in self.fila.retrato():
+                conta["rodando"] += len(recurso["rodando"])
+                conta["na_fila"] += len(recurso["esperando"])
+            return conta
+
+    def maquina(self) -> dict[str, Any]:
+        gpu = self._gpu()
+        return {"gpu": gpu.para_dict() if gpu else None, "voice_studio": self._voice_studio()}
 
     def estado(self) -> dict[str, Any]:
         with self.store.lock:
@@ -353,7 +405,7 @@ class EstudioServico:
         with self.store.lock:
             recursos = self.fila.retrato()
             for r in recursos:
-                r["rodando"] = [self._resumo_geracao(g) for g in r["rodando"]]
+                r["rodando"] = [self._resumo_geracao(g) | {"tempo_medido": self._tempo_medido(g)} for g in r["rodando"]]
                 r["esperando"] = [self._resumo_geracao(g) for g in r["esperando"]]
         for r in recursos:
             # Com um trabalho nosso andando, a placa é nossa: só vale perguntar quando ele está parado na trava.
@@ -375,6 +427,24 @@ class EstudioServico:
             "entregues": len(g.alvos) - len(self._por_entregar(g)),
             "iniciada_em": g.iniciada_em,
         }
+
+    def _tempo_medido(self, geracao_id: str) -> dict[str, Any] | None:
+        """Quanto cada item desta etapa levou de verdade, nas últimas gerações concluídas com este motor."""
+        atual = self._geracao(geracao_id)
+        tempos = [
+            (g.criada_em, (g.fim - g.iniciada_em) / len(g.alvos))
+            for g in self.store.geracoes.values()
+            if g.motor == atual.motor and g.status == GeracaoStatus.OK and g.alvos and g.fim and g.iniciada_em
+        ]
+        ultimos = [t for _, t in sorted(tempos)[-20:]]
+        if len(ultimos) < MIN_MEDICOES:
+            return None
+        return {"por_item_s": round(median(ultimos), 1), "medicoes": len(ultimos)}
+
+    def _evento(self, geracao: Geracao) -> dict[str, Any]:
+        """Geração com o nome do vídeo, para avisos e listas não precisarem buscar mais nada."""
+        video = self.store.videos.get(geracao.video_id)
+        return geracao.model_dump(mode="json") | {"titulo": video.titulo if video else geracao.video_id}
 
     def _por_entregar(self, geracao: Geracao) -> list[str]:
         entregues = sum(m.geracao_id == geracao.id for m in self._video(geracao.video_id).materiais)
@@ -458,7 +528,7 @@ class EstudioServico:
             )
             self.store.geracoes[geracao.id] = geracao
             self.store.salvar(geracao)
-            self.bus.publicar("geracao.criada", geracao.model_dump(mode="json"))
+            self.bus.publicar("geracao.criada", self._evento(geracao))
             self._enfileirar(video, geracao, trabalhos)
             self._publicar_video(video_id)
             return geracao
@@ -475,6 +545,7 @@ class EstudioServico:
         geracao = self._geracao(geracao_id)
         geracao.iniciada_em = geracao.heartbeat = self.agora()
         self.store.salvar(geracao)
+        self._publicar_video(geracao.video_id)
 
     def produzir(self, video_ids: list[str]) -> dict[str, Any]:
         """Põe na fila tudo o que já pode ser gerado nos vídeos pedidos, sem passar por cima de aprovação."""
@@ -556,7 +627,7 @@ class EstudioServico:
                 geracao.fim = self.agora()
                 self.store.salvar(geracao)
                 self.fila.sair(geracao.id)
-                self.bus.publicar("geracao.fim", geracao.model_dump(mode="json"))
+                self.bus.publicar("geracao.fim", self._evento(geracao))
 
     def registrar_sinal(self, geracao_id: str) -> None:
         """Sinal de vida do motor. Fica só em memória: não vale uma gravação em disco a cada pulso."""
@@ -571,11 +642,23 @@ class EstudioServico:
             geracao = self._geracao(geracao_id)
             if geracao.status not in ATIVAS:
                 raise ErroDominio(409, "Geração não está ativa")
+            comecou = geracao.status != GeracaoStatus.RODANDO
             geracao.status = GeracaoStatus.RODANDO
             geracao.progresso_pct = max(0.0, min(100.0, pct))
             geracao.heartbeat = self.agora()
             self.store.salvar(geracao)
-            self.bus.publicar("geracao.progresso", {"id": geracao.id, "pct": geracao.progresso_pct})
+            # A tela aplica o avanço direto; só uma mudança de situação pede nova leitura.
+            avanco = {
+                "id": geracao.id,
+                "video_id": geracao.video_id,
+                "etapa": geracao.etapa,
+                "pct": geracao.progresso_pct,
+                "total": len(geracao.alvos),
+                "entregues": len(geracao.alvos) - len(self._por_entregar(geracao)),
+            }
+            self.bus.publicar("geracao.progresso", avanco)
+            if comecou:
+                self._publicar_video(geracao.video_id)
             return geracao
 
     def registrar_material(
@@ -698,7 +781,7 @@ class EstudioServico:
             self.store.salvar(geracao, self._video(geracao.video_id))
             self.fila.sair(geracao.id)
             evento = "erro.novo" if erro else "geracao.fim"
-            self.bus.publicar(evento, geracao.model_dump(mode="json"))
+            self.bus.publicar(evento, self._evento(geracao))
             self._publicar_video(geracao.video_id)
             return geracao
 
@@ -711,7 +794,7 @@ class EstudioServico:
             geracao.fim = self.agora()
             self.store.salvar(geracao)
             self.fila.sair(geracao.id)
-            self.bus.publicar("geracao.fim", geracao.model_dump(mode="json"))
+            self.bus.publicar("geracao.fim", self._evento(geracao))
             self._publicar_video(geracao.video_id)
             return geracao
 

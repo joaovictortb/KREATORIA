@@ -95,3 +95,12 @@ modelo, um registro por vídeo. O JSON antigo não é apagado, mas também não 
 
 **D-31 · Nada se aprova sozinho.** Lote e "Aprovar e continuar" só geram o que já está liberado. O olho do João continua
 em cada etapa.
+
+**D-32 · Progresso não recarrega a tela.** Cada passo fazia todas as páginas relerem tudo, inclusive o `nvidia-smi`.
+Agora o evento traz o dado pronto, e só mudança de situação pede leitura.
+
+**D-33 · Tempo é medido, não previsto.** A tela mostra quanto passou e a mediana por item das últimas 20 gerações do
+motor. Com menos de 3, "não medido". "Faltam X min" seria estimativa, proibida pelo projeto.
+
+**D-34 · Erro resolvido sai da lista.** Contar falhas antigas para sempre fazia o número perder o sentido. O histórico
+continua acessível.

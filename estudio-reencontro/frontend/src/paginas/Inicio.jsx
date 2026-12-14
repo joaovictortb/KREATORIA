@@ -1,95 +1,69 @@
 import { Link } from "react-router-dom";
-import { useApi } from "../useApi.js";
 import { Carregando, Erro, Vazio } from "../componentes.jsx";
+import { usePainel } from "../painel.jsx";
 import { Producao } from "../producao.jsx";
-import { STATUS_NOME } from "../rotulos.js";
+import { useApi } from "../useApi.js";
 
-export default function Inicio() {
-  const estado = useApi("/api/estado");
-  const fila = useApi("/api/fila-aprovacao");
-  const erros = useApi("/api/erros");
+const nunca = () => false;
 
-  if (estado.carregando) return <Carregando />;
-  if (estado.erro) return <Erro mensagem={`Sem resposta do backend: ${estado.erro}`} />;
-
-  const { videos_por_status: porStatus, geracoes_ativas: ativas, gpu, motores } = estado.dados;
-  const aguardando = fila.dados?.length ?? 0;
-  const travados = porStatus.travada ?? 0;
-  const errosAbertos = erros.dados?.length ?? 0;
-  const totalVideos = Object.values(porStatus).reduce((a, b) => a + b, 0);
-
+function Maquina() {
+  const maquina = useApi("/api/maquina", { quando: nunca, aCada: 5000 });
+  if (!maquina.dados) return null;
+  const { gpu, voice_studio: voz } = maquina.dados;
+  const gb = (mib) => (mib / 1024).toFixed(1).replace(".", ",");
   return (
-    <div className="pagina">
-      <h1>Ao vivo</h1>
-
-      {(aguardando > 0 || travados > 0 || errosAbertos > 0) && (
-        <section className="alerta-precisa" aria-label="Precisa de você">
-          <strong>Precisa de você:</strong>
-          {aguardando > 0 && <Link to="/fila">{aguardando} aguardando aprovação</Link>}
-          {travados > 0 && <span>{travados} travado(s)</span>}
-          {errosAbertos > 0 && <Link to="/erros">{errosAbertos} erro(s)</Link>}
-        </section>
-      )}
-
-      <section className="kpis">
-        <Kpi rotulo="Vídeos ativos" valor={totalVideos} dica="Vídeos não arquivados" />
-        <Kpi rotulo="Gerando agora" valor={ativas.filter((g) => g.status === "rodando").length} dica="Trabalhos rodando neste momento" />
-        <Kpi rotulo="Aguardando você" valor={aguardando} dica="Etapas com material pronto para aprovar" />
-        <Kpi rotulo="Travados" valor={travados} dica="Sem sinal do motor ou acima do limite na fila" />
-      </section>
-
-      <Producao />
-
-      <section>
-        <h2>Saúde do hardware e serviços</h2>
-        <div className="kpis">
-          {gpu ? (
-            <>
-              <Kpi rotulo="GPU · uso" valor={`${gpu.uso_pct}%`} dica={gpu.nome} />
-              <Kpi
-                rotulo="VRAM"
-                valor={`${(gpu.memoria_usada_mib / 1024).toFixed(1)} / ${(gpu.memoria_total_mib / 1024).toFixed(1)} GB`}
-                dica="Lido do nvidia-smi agora. Não diz qual processo ocupa a memória."
-              />
-              <Kpi rotulo="GPU · temperatura" valor={`${gpu.temperatura_c} °C`} />
-            </>
-          ) : (
-            <Kpi rotulo="GPU" valor="Não medido" dica="nvidia-smi indisponível" />
-          )}
-          <Kpi
-            rotulo="Voice Studio (3900)"
-            valor={motores.voice_studio ? "Ativo" : "Offline"}
-            dica="Porta TCP local"
-          />
-        </div>
-      </section>
-
-      <section>
-        <h2>Vídeos por status</h2>
-        {totalVideos === 0 ? (
-          <Vazio>
-            Nenhum vídeo ainda. <Link to="/videos">Criar o primeiro vídeo</Link>.
-          </Vazio>
-        ) : (
-          <ul className="lista">
-            {Object.entries(porStatus).map(([status, n]) => (
-              <li key={status} className="linha">
-                <span>{STATUS_NOME(status)}</span>
-                <span>{n}</span>
-              </li>
-            ))}
-          </ul>
+    <section>
+      <h2>Máquina</h2>
+      <dl className="maquina">
+        <Medida rotulo="Placa" valor={gpu ? `${gpu.uso_pct}%` : "Não medido"} dica={gpu?.nome ?? "nvidia-smi indisponível"} />
+        {gpu && (
+          <>
+            <Medida
+              rotulo="Memória da placa"
+              valor={`${gb(gpu.memoria_usada_mib)} de ${gb(gpu.memoria_total_mib)} GB`}
+              dica="Lido do nvidia-smi. Não diz qual programa ocupa a memória."
+            />
+            <Medida rotulo="Temperatura" valor={`${gpu.temperatura_c} °C`} />
+          </>
         )}
-      </section>
+        <Medida rotulo="Voice Studio" valor={voz ? "Ligado" : "Desligado"} dica="Verifica a porta do programa" />
+      </dl>
+    </section>
+  );
+}
+
+function Medida({ rotulo, valor, dica }) {
+  return (
+    <div title={dica}>
+      <dt>{rotulo}</dt>
+      <dd>{valor}</dd>
     </div>
   );
 }
 
-function Kpi({ rotulo, valor, dica }) {
+export default function Inicio() {
+  const { resumo } = usePainel();
+  if (resumo.carregando) return <Carregando />;
+  if (!resumo.dados) return <Erro mensagem={`Sem resposta do backend: ${resumo.erro}`} />;
+  const { videos, aguardando, erros } = resumo.dados;
+
   return (
-    <div className="kpi" title={dica}>
-      <span className="kpi-rotulo">{rotulo}</span>
-      <strong className="kpi-valor">{valor}</strong>
+    <div className="pagina">
+      <h1>Ao vivo</h1>
+      {videos === 0 && (
+        <Vazio>
+          Nenhum vídeo ainda. <Link to="/videos">Criar ou importar o primeiro</Link>.
+        </Vazio>
+      )}
+      {(aguardando > 0 || erros > 0) && (
+        <section className="alerta-precisa" aria-label="Precisa de você">
+          <strong>Precisa de você</strong>
+          {aguardando > 0 && <Link to="/fila">{aguardando === 1 ? "1 etapa para aprovar" : `${aguardando} etapas para aprovar`}</Link>}
+          {erros > 0 && <Link to="/erros">{erros === 1 ? "1 erro" : `${erros} erros`}</Link>}
+        </section>
+      )}
+      <Producao />
+      <Maquina />
     </div>
   );
 }

@@ -2,6 +2,15 @@
 
 Atualizado em 14/12/2026.
 
+## Fase 3 do plano de melhorias (0.8.0) — tempo real e telas novas
+- "Aprovar": o material de todos os vídeos em sequência, com teclas A (aprova), J e K (anda na lista).
+- Barra lateral com contadores e o que está rodando, em qualquer página. Avisos quando algo fica pronto ou falha.
+- Vídeos em quadro ou lista. Etapas agrupadas por ramo. Imagem ampliada com setas e troca de tomada.
+- Erros mostra só o que está pendente, com "Repetir". Tempo por item é a mediana medida, nunca previsão.
+- **Verificado na tela:** tudo acima no computador e no celular; avanço sem nova leitura da API; queda e volta do
+  servidor com um rascunho aberto, que foi preservado.
+- **Não verificado:** a notificação do Windows (depende de permissão do navegador) e os motores reais.
+
 ## Fase 2 do plano de melhorias (0.7.0) — produção simultânea
 - Narração e imagens andam em paralelo no fluxo. Legendas, montagem e capa rodam junto com a placa.
 - Fila visível em "Ao vivo", com cancelar e passar na frente. Lote na lista de vídeos. "Aprovar e continuar".
@@ -63,8 +72,8 @@ Atualizado em 14/12/2026.
 - Persistência em SQLite, recarrega após reinício.
 - SSE tipado com eventos `video.atualizado`, `geracao.criada`, `geracao.progresso`, `geracao.fim`, `erro.novo`.
 - Leitura real de GPU (nvidia-smi) e do Voice Studio (porta 3900).
-- Front com rotas: Ao vivo, Fila, Vídeos (lista e criação), Vídeo (trilho de etapas e ações), Erros.
-- Testes: **119 passando** (`pytest`, 0.7.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado desde a 0.5.0**. Build do front: **ok**.
+- Front com rotas: Ao vivo, Aprovar (`/fila`), Vídeos, Vídeo, Erros.
+- Testes: **125 passando** (`pytest`, 0.8.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado desde a 0.5.0**. Build do front: **ok**.
 - Teste ponta a ponta com servidor real: criar, bloqueio, aprovar, gerar com erro explícito, SSE, SPA.
 
 ## Não feito (próximas fases)

@@ -406,6 +406,18 @@ def test_json_estragado_nao_vira_banco_vazio(tmp_path):
             Armazenamento(antigo)
 
 
+def test_ordem_dos_videos_nao_muda_ao_reabrir(tmp_path):
+    from app.dominio import Video
+
+    store = Armazenamento(tmp_path / "e.db")
+    for i in (1, 2, 3):
+        store.videos[f"a/p{i}"] = Video(id=f"a/p{i}", serie="a", parte=i, titulo="t", criado_em=i)
+    store.salvar()
+    store.videos["a/p1"].titulo = "regravado"
+    store.salvar()
+    assert list(Armazenamento(tmp_path / "e.db").videos) == ["a/p1", "a/p2", "a/p3"]
+
+
 def test_grava_so_o_que_mudou(tmp_path):
     from app.dominio import Video
 

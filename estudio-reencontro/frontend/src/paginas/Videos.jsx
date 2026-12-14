@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { chamar, ErroApi, videoLink } from "../api.js";
 import { useApi } from "../useApi.js";
-import { Carregando, Erro, StatusBadge, Vazio } from "../componentes.jsx";
-import { ETAPA_NOME } from "../rotulos.js";
+import { Carregando, Erro, Frentes, Vazio } from "../componentes.jsx";
 
+const CHAVE_MODO = "videos-modo";
 const FORM_VAZIO = { serie: "", parte: 1, titulo: "" };
 
 // Séries já feitas no pipeline, para trazer com imagens, áudios e textos.
@@ -66,22 +66,68 @@ function Importar({ aoImportar }) {
   );
 }
 
-// Uma etiqueta por etapa aberta: o vídeo pode estar em mais de uma ao mesmo tempo.
-function Frentes({ video }) {
-  if (!video.frentes.length) return <StatusBadge status="concluido" />;
+const PRECISA = ["aguardando_aprovacao", "erro", "travada"];
+const ANDANDO = ["gerando", "na_fila"];
+const COLUNAS = [
+  { nome: "Precisa de você", cabe: (v) => PRECISA.includes(v.status_geral) },
+  { nome: "Em produção", cabe: (v) => ANDANDO.includes(v.status_geral) },
+  { nome: "Pronto para seguir", cabe: (v) => v.status_geral === "pronta_para_iniciar" },
+  { nome: "Concluído", cabe: (v) => v.status_geral === "concluido" },
+];
+
+function Miniatura({ video }) {
+  return video.miniatura ? (
+    <img className="miniatura" src={`/api/materiais/${video.miniatura}`} alt="" loading="lazy" />
+  ) : (
+    <span className="miniatura" />
+  );
+}
+
+function Marcar({ video, marcados, marcar }) {
   return (
-    <ul className="frentes">
-      {video.frentes.map((f) => (
-        <li key={f.etapa}>
-          <Link to={videoLink(video.id, f.etapa)}>{ETAPA_NOME(f.etapa)}</Link> <StatusBadge status={f.status} />
-          {f.motivo && <small> {f.motivo}</small>}
-        </li>
-      ))}
-    </ul>
+    <input
+      type="checkbox"
+      aria-label={`Marcar ${video.titulo}`}
+      checked={marcados.has(video.id)}
+      onChange={(e) => marcar([video.id], e.target.checked)}
+    />
+  );
+}
+
+function Quadro({ videos, marcados, marcar }) {
+  return (
+    <div className="quadro">
+      {COLUNAS.map((c) => {
+        const daqui = videos.filter(c.cabe);
+        return (
+          <section key={c.nome} aria-label={c.nome}>
+            <h2>
+              {c.nome} <small>{daqui.length}</small>
+            </h2>
+            <ul>
+              {daqui.map((v) => (
+                <li key={v.id} className="cartao">
+                  <div className="cartao-topo">
+                    <Miniatura video={v} />
+                    <div>
+                      <Link to={videoLink(v.id)}>{v.titulo}</Link>
+                      <small>{v.id}</small>
+                    </div>
+                    <Marcar video={v} marcados={marcados} marcar={marcar} />
+                  </div>
+                  {v.frentes.length > 0 && <Frentes video={v} />}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
   );
 }
 
 export default function Videos() {
+  const [modo, setModo] = useState(() => localStorage.getItem(CHAVE_MODO) ?? "quadro");
   const [filtroStatus, setFiltroStatus] = useState("");
   const [busca, setBusca] = useState("");
   const [form, setForm] = useState(FORM_VAZIO);
@@ -98,6 +144,11 @@ export default function Videos() {
   // Só conta quem está à vista: um filtro não pode esconder um vídeo marcado.
   const visiveis = lista.dados?.map((v) => v.id) ?? [];
   const escolhidos = visiveis.filter((id) => marcados.has(id));
+
+  function trocarModo(novo) {
+    localStorage.setItem(CHAVE_MODO, novo);
+    setModo(novo);
+  }
 
   function marcar(ids, sim) {
     const novo = new Set(marcados);
@@ -173,7 +224,14 @@ export default function Videos() {
       <Importar aoImportar={lista.recarregar} />
 
       <div className="form-linha">
-        <input placeholder="Buscar por título ou id" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <div className="alternar" role="group" aria-label="Modo de exibição">
+          {["quadro", "lista"].map((m) => (
+            <button key={m} type="button" className="secundario" aria-pressed={modo === m} onClick={() => trocarModo(m)}>
+              {m === "quadro" ? "Quadro" : "Lista"}
+            </button>
+          ))}
+        </div>
+        <input aria-label="Buscar" placeholder="Buscar por título ou id" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <select value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)} aria-label="Filtrar por status">
           <option value="">Todos os status</option>
           <option value="aguardando_aprovacao">Aguarda você</option>
@@ -211,7 +269,10 @@ export default function Videos() {
           </ul>
         </div>
       )}
-      {lista.dados && lista.dados.length > 0 && (
+      {lista.dados?.length > 0 && modo === "quadro" && (
+        <Quadro videos={lista.dados} marcados={marcados} marcar={marcar} />
+      )}
+      {lista.dados?.length > 0 && modo === "lista" && (
         <table className="tabela">
           <thead>
             <tr>
@@ -231,19 +292,10 @@ export default function Videos() {
             {lista.dados.map((v) => (
               <tr key={v.id}>
                 <td className="marcar">
-                  <input
-                    type="checkbox"
-                    aria-label={`Marcar ${v.titulo}`}
-                    checked={marcados.has(v.id)}
-                    onChange={(e) => marcar([v.id], e.target.checked)}
-                  />
+                  <Marcar video={v} marcados={marcados} marcar={marcar} />
                 </td>
                 <td>
-                  {v.miniatura ? (
-                    <img className="miniatura" src={`/api/materiais/${v.miniatura}`} alt="" loading="lazy" />
-                  ) : (
-                    <span className="miniatura" />
-                  )}
+                  <Miniatura video={v} />
                   <Link to={`/videos/${v.serie}/${v.parte}`}>{v.titulo}</Link>
                   <small className="mudo"> {v.id}</small>
                 </td>

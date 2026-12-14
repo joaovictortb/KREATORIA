@@ -250,7 +250,7 @@ def derivar_situacao(
     falhou = ultima is not None and ultima.status == GeracaoStatus.ERRO
     erro = (ultima.erro if ultima else None) or "Falha sem mensagem"
     if total and not faltam:
-        aviso = f"A última tentativa falhou: {erro}. O material anterior continua valendo"
+        aviso = f"A última tentativa falhou: {erro.rstrip('.')}. O material anterior continua valendo"
         return Situacao(EtapaStatus.AGUARDANDO, aviso if falhou else "Material gerado. Aguarda sua aprovação")
     if falhou:
         prontos = f" ({total - faltam} de {total} já prontos)" if 0 < faltam < total else ""
