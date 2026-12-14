@@ -5,6 +5,7 @@ Nunca entram em uso sozinhos: só com a variável ligada, com aviso na tela e em
 
 from __future__ import annotations
 
+import json
 import math
 import shutil
 import struct
@@ -16,15 +17,18 @@ import zlib
 from collections.abc import Callable
 from pathlib import Path
 
-from .contexto import ContextoGeracao
-from .motor_legenda import gerar_srt
+from .contexto import ContextoGeracao, Trabalho
+from .montagem import arquivo_palavras
+from .motor_legenda import gravar_legenda
+from .pipeline import revisar_voz
 
 LARGURA, ALTURA = 416, 608  # metade do tamanho real (832x1216)
 TAXA = 16000
 
 
-def _imagem(destino: Path, indice: int, _texto: str) -> None:
-    """PNG em degradê; a cor muda a cada cena."""
+def _imagem(destino: Path, t: Trabalho) -> None:
+    """PNG em degradê; a cor muda a cada tomada."""
+    indice = t.semente
 
     def bloco(tipo: bytes, dados: bytes) -> bytes:
         corpo = tipo + dados
@@ -44,10 +48,14 @@ def _imagem(destino: Path, indice: int, _texto: str) -> None:
     )
 
 
-def _voz(destino: Path, indice: int, texto: str) -> None:
+def _voz(destino: Path, t: Trabalho) -> None:
     """Tom baixo com a duração aproximada da fala (~2,3 palavras por segundo)."""
-    total = int(TAXA * max(1.0, len(texto.split()) / 2.3))
-    freq = 180 + 20 * (indice % 5)
+    palavras = t.texto.split()
+    passo = max(1.0, len(palavras) / 2.3) / len(palavras)
+    total = int(TAXA * passo * len(palavras))
+    freq = 180 + 20 * ((t.n + t.semente) % 5)
+    tempos = [{"w": w, "t": round(i * passo, 3), "d": round(passo, 3)} for i, w in enumerate(palavras)]
+    arquivo_palavras(destino).write_text(json.dumps(tempos, ensure_ascii=False), encoding="utf-8")
     quadros = b"".join(struct.pack("<h", int(2500 * math.sin(2 * math.pi * freq * i / TAXA))) for i in range(total))
     with wave.open(str(destino), "wb") as w:
         w.setnchannels(1)
@@ -56,14 +64,12 @@ def _voz(destino: Path, indice: int, texto: str) -> None:
         w.writeframes(quadros)
 
 
-def _legenda(destino: Path, indice: int, entrada: str) -> None:
-    with wave.open(entrada, "rb") as w:
-        fim = w.getnframes() / w.getframerate()
-    texto = f"Legenda de demonstração {indice}"
-    destino.write_text(gerar_srt([{"inicio": 0.0, "fim": fim, "texto": texto}]), encoding="utf-8")
+def _legenda(destino: Path, t: Trabalho) -> None:
+    tempos = arquivo_palavras(Path(t.entrada or ""))
+    gravar_legenda(destino, json.loads(tempos.read_text(encoding="utf-8")))
 
 
-def _video(destino: Path, _indice: int, _texto: str) -> None:
+def _video(destino: Path, _t: Trabalho) -> None:
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg não encontrado no PATH")
     fonte = f"testsrc2=size={LARGURA}x{ALTURA}:rate=30:duration=4"
@@ -71,18 +77,19 @@ def _video(destino: Path, _indice: int, _texto: str) -> None:
     subprocess.run(comando, check=True, timeout=60)
 
 
-RECEITAS: dict[str, tuple[str, Callable[[Path, int, str], None]]] = {
-    "flux": ("cena{:02d}.png", _imagem),
-    "voxcpm2": ("bloco{:02d}.wav", _voz),
-    "whisper": ("bloco{:02d}.srt", _legenda),
-    "ffmpeg": ("video{:02d}.mp4", _video),
+RECEITAS: dict[str, tuple[str, str, Callable[[Path, Trabalho], None]]] = {
+    "flux": ("cena", ".png", _imagem),
+    "ltx": ("cena", ".mp4", _video),
+    "voxcpm2": ("bloco", ".wav", _voz),
+    "whisper": ("bloco", ".srt", _legenda),
+    "ffmpeg": ("video", ".mp4", _video),
 }
 
 
 class MotorDemo:
     def __init__(self, nome: str, espera_s: float = 1.5) -> None:
         self.nome = nome
-        self._padrao, self._fazer = RECEITAS[nome]
+        self._prefixo, self._extensao, self._fazer = RECEITAS[nome]
         self._espera_s = espera_s
 
     def iniciar(self, contexto: ContextoGeracao) -> None:
@@ -90,17 +97,19 @@ class MotorDemo:
 
     def executar(self, contexto: ContextoGeracao) -> None:
         arquivos: list[str] = []
-        itens = {"whisper": contexto.entradas, "ffmpeg": ["vídeo"]}.get(self.nome, contexto.textos)
+        trabalhos = contexto.lista()
         try:
             contexto.pasta_saida.mkdir(parents=True, exist_ok=True)
-            for indice, item in enumerate(itens, start=1):
+            for indice, trabalho in enumerate(trabalhos):
                 if contexto.cancelado():
                     return
-                contexto.progresso(100.0 * (indice - 1) / len(itens))
+                contexto.progresso(100.0 * indice / len(trabalhos))
                 time.sleep(self._espera_s)
-                destino = contexto.pasta_saida / self._padrao.format(indice)
-                self._fazer(destino, indice, item)
+                destino = contexto.destino(trabalho, self._prefixo, self._extensao)
+                self._fazer(destino, trabalho)
                 arquivos.append(str(destino))
+                meta = {"revisao": revisar_voz(destino, trabalho.texto)} if self.nome == "voxcpm2" else {}
+                contexto.entregar(trabalho, str(destino), meta)
             contexto.concluir(None, arquivos)
         except Exception as exc:  # noqa: BLE001 - falha vira erro da geração, como nos motores reais
             contexto.concluir(str(exc) or type(exc).__name__, arquivos)

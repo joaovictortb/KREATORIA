@@ -20,8 +20,9 @@ Dados em `dados/estudio.json`.
 |---|---|---|
 | `ESTUDIO_DADOS` | `dados/estudio.json` | arquivo de dados; áudios e imagens ficam ao lado, em `audio/` |
 | `ESTUDIO_PIPELINE` | `../studio-1445b283/reencontro` | pasta que contém o pacote `estudio` (Flux) |
-| `ESTUDIO_PYTHON_PIPELINE` | o Python do backend | Python com torch e diffusers |
+| `ESTUDIO_PYTHON_PIPELINE` | o Python do backend | Python do pipeline: Flux, LTX, narração e montagem (torch, diffusers, opencv, Pillow, requests) |
 | `ESTUDIO_VOICE_STUDIO_URL` | `http://127.0.0.1:3900` | Voice Studio |
+| `ESTUDIO_MUSICA` | `../shared/frameforge-projects/jose-egito/musica/Sad_Trio.mp3` | trilha de fundo da montagem |
 | `ESTUDIO_MODELO_WHISPER` | `../shared/whisper/...` | modelo do faster-whisper |
 | `ESTUDIO_TRAVA_GPU` | `D:/caches/gpu.lock` (se a pasta existir) | trava da placa; tem de ser o mesmo arquivo do pipeline |
 | `ESTUDIO_DEMO` | desligado | `1` liga o modo demonstração |

@@ -17,7 +17,7 @@ from .armazenamento import Armazenamento
 from .dominio import ETAPAS, Cena
 from .eventos import Barramento
 from .motor_demo import RECEITAS, MotorDemo
-from .servico import ErroDominio, EstudioServico, motores_padrao
+from .servico import MAX_VARIACOES, ErroDominio, EstudioServico, motores_padrao
 
 FRONT_DIST = config.RAIZ / "frontend" / "dist"
 
@@ -44,9 +44,41 @@ Bloco = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
 
 
 class CenaEntrada(BaseModel):
+    id: str = Field(default="", pattern=r"^[a-z0-9]{0,12}$")
     n: int = Field(ge=1, le=500)
-    frase: str = Field(default="", max_length=500)
-    prompt: str = Field(default="", max_length=1000)
+    frase: str = Field(default="", max_length=2000)
+    prompt: str = Field(default="", max_length=3000)
+    movimento: str = Field(default="", max_length=1000)
+    ref: str = Field(default="", max_length=60)
+    titulo: str = Field(default="", max_length=120)
+
+
+class ApresentacaoEntrada(BaseModel):
+    """Sem `musica`: um caminho de arquivo não entra pela API."""
+
+    titulo_serie: str | None = Field(default=None, max_length=80)
+    total_partes: int | None = Field(default=None, ge=1, le=999)
+    referencia: str | None = Field(default=None, max_length=60)
+    gancho: str | None = Field(default=None, max_length=120)
+    chamada_final: str | None = Field(default=None, max_length=120)
+    linha_final: str | None = Field(default=None, max_length=80)
+    comenta: str | None = Field(default=None, max_length=20)
+    camera: Literal["pan", "profundidade"] | None = None
+    intervalo_blocos: float | None = Field(default=None, ge=0, le=5)
+
+
+class PedidoGeracao(BaseModel):
+    itens: list[str] | None = Field(default=None, min_length=1, max_length=500)
+    variacoes: int = Field(default=1, ge=1, le=MAX_VARIACOES)
+
+
+class Escolha(BaseModel):
+    alvo: str
+    material_id: str
+
+
+class PedidoImportacao(BaseModel):
+    serie: Serie
 
 
 class AtualizarVideo(BaseModel):
@@ -55,6 +87,7 @@ class AtualizarVideo(BaseModel):
     narrador_id: str | None = None
     arquivado: bool | None = None
     blocos: list[Bloco] | None = Field(default=None, max_length=60)
+    apresentacao: ApresentacaoEntrada | None = None
 
 
 def _servico_padrao() -> EstudioServico:
@@ -78,7 +111,7 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         servico.encerrar_interrompidas()
         yield
 
-    app = FastAPI(title="Estúdio Reencontro", version="0.5.0", lifespan=ciclo)
+    app = FastAPI(title="Estúdio Reencontro", version="0.6.0", lifespan=ciclo)
     app.state.servico = servico
 
     @app.exception_handler(ErroDominio)
@@ -108,8 +141,18 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         return servico.criar_video(**corpo.model_dump())
 
     @app.post("/api/videos/{video_id:path}/etapas/{etapa}/gerar")
-    def gerar(video_id: str, etapa: str) -> dict[str, Any]:
-        return servico.gerar(video_id, etapa).model_dump(mode="json")
+    def gerar(video_id: str, etapa: str, pedido: PedidoGeracao | None = None) -> dict[str, Any]:
+        pedido = pedido or PedidoGeracao()
+        geracao = servico.gerar(video_id, etapa, itens=pedido.itens, variacoes=pedido.variacoes)
+        return geracao.model_dump(mode="json")
+
+    @app.post("/api/videos/{video_id:path}/etapas/{etapa}/escolher")
+    def escolher(video_id: str, etapa: str, corpo: Escolha) -> dict[str, Any]:
+        return servico.escolher(video_id, etapa, corpo.alvo, corpo.material_id)
+
+    @app.post("/api/videos/{video_id:path}/etapas/{etapa}/reabrir")
+    def reabrir(video_id: str, etapa: str) -> dict[str, Any]:
+        return servico.reabrir(video_id, etapa)
 
     @app.post("/api/videos/{video_id:path}/etapas/{etapa}/aprovar")
     def aprovar(video_id: str, etapa: str) -> dict[str, Any]:
@@ -139,6 +182,27 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
     def arquivo_da_geracao(geracao_id: str, indice: int) -> FileResponse:
         caminho = servico.arquivo_da_geracao(geracao_id, indice)
         return FileResponse(caminho, media_type=TIPOS_ARQUIVO.get(caminho.suffix.lower(), "application/octet-stream"))
+
+    @app.get("/api/materiais/{material_id}")
+    def arquivo_do_material(material_id: str) -> FileResponse:
+        caminho = servico.arquivo_do_material(material_id)
+        return FileResponse(
+            caminho,
+            media_type=TIPOS_ARQUIVO.get(caminho.suffix.lower(), "application/octet-stream"),
+            headers={"Cache-Control": "private, max-age=31536000, immutable"},  # tomada nunca é sobrescrita
+        )
+
+    @app.get("/api/narradores")
+    def listar_narradores() -> list[dict[str, Any]]:
+        return servico.narradores()
+
+    @app.get("/api/importacao")
+    def series_do_pipeline() -> list[dict[str, Any]]:
+        return servico.series_do_pipeline()
+
+    @app.post("/api/importacao")
+    def importar(corpo: PedidoImportacao) -> dict[str, Any]:
+        return servico.importar_serie(corpo.serie)
 
     @app.post("/api/geracoes/{geracao_id}/cancelar")
     def cancelar(geracao_id: str) -> dict[str, Any]:

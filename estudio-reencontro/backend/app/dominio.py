@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import StrEnum
+from typing import Any
 
 from pydantic import BaseModel, Field
 
@@ -32,9 +33,11 @@ ETAPAS_OPCIONAIS = frozenset({"animacao"})
 MOTOR_DA_ETAPA: dict[str, str] = {
     "roteiro": "claude",
     "imagens": "flux",
+    "animacao": "ltx",
     "narracao": "voxcpm2",
     "legendas": "whisper",
     "montagem": "ffmpeg",
+    "capa": "capa",
 }
 
 # Etapas com motor que o João também pode fazer à mão enquanto o motor não estiver conectado.
@@ -76,10 +79,45 @@ class EtapaRegistro(BaseModel):
 
 
 class Cena(BaseModel):
+    id: str = ""  # estável: renumerar ou remover cenas não troca a imagem de ninguém
     n: int = Field(ge=1)
     frase: str = ""
     prompt: str = ""  # prompt de imagem (Flux)
+    movimento: str = ""  # prompt de animação; vazio = imagem parada
+    ref: str = ""  # referência bíblica mostrada no vídeo
+    titulo: str = ""  # título na tela quando a cena abre um bloco
     pronta: bool = False
+
+
+class Material(BaseModel):
+    """Uma tomada: arquivo gerado para uma cena, um bloco ou um formato. Nunca é sobrescrita."""
+
+    id: str
+    etapa: str
+    alvo: str
+    caminho: str  # relativo à pasta de arquivos
+    criado_em: float
+    geracao_id: str | None = None
+    origem: str | None = None  # resumo do que foi usado (ver producao.py)
+    meta: dict[str, Any] = Field(default_factory=dict)
+
+
+class Apresentacao(BaseModel):
+    """O que aparece no vídeo montado além das cenas, e o ritmo da fala."""
+
+    titulo_serie: str = ""
+    total_partes: int | None = None
+    referencia: str = ""
+    gancho: str = ""
+    chamada_final: str = ""
+    linha_final: str = ""
+    comenta: str = "AMÉM"
+    camera: str = "pan"  # "pan" | "profundidade"
+    intervalo_blocos: float = 1.0
+    velocidade: float | None = None  # None = a da voz
+    pausa_frase: float = 0.45
+    pausa_virgula: float = 0.15
+    musica: str = ""  # vazio = ESTUDIO_MUSICA
 
 
 class Video(BaseModel):
@@ -94,6 +132,9 @@ class Video(BaseModel):
     etapas: dict[str, EtapaRegistro] = Field(default_factory=dict)
     cenas: list[Cena] = Field(default_factory=list)
     blocos: list[str] = Field(default_factory=list)  # texto de narração, um item por bloco
+    apresentacao: Apresentacao = Field(default_factory=Apresentacao)
+    materiais: list[Material] = Field(default_factory=list)
+    escolhas: dict[str, str] = Field(default_factory=dict)  # "etapa:alvo" -> id do material
 
 
 class Geracao(BaseModel):
@@ -110,6 +151,7 @@ class Geracao(BaseModel):
     erro: str | None = None
     fim: float | None = None
     arquivos: list[str] = Field(default_factory=list)  # caminhos relativos à pasta de áudio
+    alvos: list[str] = Field(default_factory=list)  # um por trabalho pedido, na ordem
 
 
 @dataclass(frozen=True)
@@ -142,8 +184,14 @@ def derivar_situacao(
     geracoes: list[Geracao],
     cenas: list[Cena],
     agora: float,
+    total: int = 0,
+    faltam: int = 0,
 ) -> Situacao:
-    """Deriva o status de uma etapa. `geracoes` são as da etapa, a mais recente primeiro."""
+    """Deriva o status de uma etapa. `geracoes` são as da etapa, a mais recente primeiro.
+
+    `total` e `faltam` contam os alvos da etapa (cenas, blocos...). Com material para todos, a etapa
+    aguarda aprovação mesmo que a última tentativa de refazer um deles tenha falhado.
+    """
     if registro.pulada:
         return Situacao(EtapaStatus.PULADA)
     if registro.aprovada_em is not None:
@@ -172,8 +220,16 @@ def derivar_situacao(
             )
         return Situacao(EtapaStatus.GERANDO, f"{ultima.progresso_pct:.0f}%")
 
-    if ultima is not None and ultima.status == GeracaoStatus.ERRO:
-        return Situacao(EtapaStatus.ERRO, ultima.erro or "Falha sem mensagem", "Reprocessar")
+    falhou = ultima is not None and ultima.status == GeracaoStatus.ERRO
+    erro = (ultima.erro if ultima else None) or "Falha sem mensagem"
+    if total and not faltam:
+        aviso = f"A última tentativa falhou: {erro}. O material anterior continua valendo"
+        return Situacao(EtapaStatus.AGUARDANDO, aviso if falhou else "Material gerado. Aguarda sua aprovação")
+    if falhou:
+        prontos = f" ({total - faltam} de {total} já prontos)" if 0 < faltam < total else ""
+        return Situacao(EtapaStatus.ERRO, erro + prontos, "Reprocessar")
+    if total:
+        return Situacao(EtapaStatus.PRONTA, f"Faltam {faltam} de {total}" if faltam < total else "")
 
     if ultima is not None and ultima.status == GeracaoStatus.OK:
         return Situacao(EtapaStatus.AGUARDANDO, "Material gerado. Aguarda sua aprovação")

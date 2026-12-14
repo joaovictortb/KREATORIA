@@ -16,6 +16,7 @@ import httpx
 
 from .config import VOICE_STUDIO_URL
 from .contexto import ContextoGeracao, pulsando
+from .pipeline import revisar_voz
 from .trava_gpu import TravaGpu
 
 ENGINE_ID = "voxcpm2"
@@ -51,7 +52,8 @@ class MotorVoxCPM2:
     def executar(self, contexto: ContextoGeracao) -> None:
         """Executa todos os blocos em sequência. Chamado pela thread; também usado nos testes."""
         arquivos: list[str] = []
-        total = len(contexto.textos)
+        trabalhos = contexto.lista()
+        total = len(trabalhos)
         try:
             contexto.pasta_saida.mkdir(parents=True, exist_ok=True)
             with pulsando(contexto):
@@ -59,13 +61,14 @@ class MotorVoxCPM2:
                 with self._placa(contexto) as com_placa:
                     if not com_placa:
                         return  # cancelada enquanto esperava a placa
-                    for indice, texto in enumerate(contexto.textos, start=1):
+                    for indice, trabalho in enumerate(trabalhos):
                         if contexto.cancelado():
                             return  # o serviço já marcou a geração como cancelada
-                        contexto.progresso(100.0 * (indice - 1) / total)
-                        destino = contexto.pasta_saida / f"bloco{indice:02d}.wav"
-                        self._sintetizar(texto, contexto.narrador_id, destino)
+                        contexto.progresso(100.0 * indice / total)
+                        destino = contexto.destino(trabalho, "bloco", ".wav")
+                        self._sintetizar(trabalho.texto, contexto.narrador_id, destino, trabalho.semente)
                         arquivos.append(str(destino))
+                        contexto.entregar(trabalho, str(destino), {"revisao": revisar_voz(destino, trabalho.texto)})
             contexto.concluir(None, arquivos)
         except Exception as exc:  # noqa: BLE001 - qualquer falha vira erro da geração, nunca derruba o processo
             contexto.concluir(str(exc) or type(exc).__name__, arquivos)
@@ -75,10 +78,12 @@ class MotorVoxCPM2:
             return nullcontext(True)
         return self._trava.segurar("narração (painel)", contexto.cancelado)
 
-    def _sintetizar(self, texto: str, narrador_id: str | None, destino: Path) -> None:
+    def _sintetizar(self, texto: str, narrador_id: str | None, destino: Path, semente: int = 0) -> None:
         dados: dict[str, str] = {"text": texto, "engine": ENGINE_ID}
         if narrador_id:
             dados["profile_id"] = narrador_id
+        if semente:  # refazer um bloco com a mesma semente devolveria o mesmo áudio
+            dados["seed"] = str(semente)
         try:
             resposta = self._http.post("/generate", data=dados)
             if resposta.status_code == 503:  # motor carregando: uma retentativa após a espera indicada

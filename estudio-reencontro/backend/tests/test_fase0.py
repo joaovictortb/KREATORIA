@@ -217,7 +217,7 @@ def test_narracao_espera_a_placa_e_so_entao_chama_a_voz(tmp_path):
     ordem = []
 
     class Voz(MotorVoxCPM2):
-        def _sintetizar(self, texto, narrador_id, destino):
+        def _sintetizar(self, texto, narrador_id, destino, semente=0):
             ordem.append(("voz", trava.dono()))
 
     ctx, fim = contexto(tmp_path, ["um"])

@@ -23,7 +23,6 @@ from .contexto import ContextoGeracao, pulsando
 from .trava_gpu import TravaGpu
 
 DONO_FLUX = "flux residente"  # como o residente se identifica na trava da placa
-FORMATO_9_16 = "v"
 TIMEOUT_PEDIDO_S = 900.0
 
 
@@ -148,30 +147,32 @@ class MotorFlux:
         threading.Thread(target=self.executar, args=(contexto,), daemon=True, name="imagens-flux").start()
 
     def executar(self, contexto: ContextoGeracao) -> None:
-        """`contexto.textos` são os prompts, um por cena, na ordem das cenas."""
         arquivos: list[str] = []
-        total = len(contexto.textos)
+        trabalhos = contexto.lista()
+        total = len(trabalhos)
         try:
             if total == 0:
                 raise ValueError("Nenhuma cena com prompt de imagem")
             contexto.pasta_saida.mkdir(parents=True, exist_ok=True)
             with pulsando(contexto):
-                for indice, prompt in enumerate(contexto.textos, start=1):
+                for indice, trabalho in enumerate(trabalhos):
                     if contexto.cancelado():
                         return
-                    contexto.progresso(100.0 * (indice - 1) / total)
-                    destino = contexto.pasta_saida / f"cena{indice:02d}.png"
+                    contexto.progresso(100.0 * indice / total)
+                    destino = contexto.destino(trabalho, "cena", ".png")
+                    semente = trabalho.semente or 7000 + trabalho.n
                     resposta = self._residente.pedir(
                         {
-                            "prompt": prompt,
+                            "prompt": trabalho.texto,
                             "saida": str(destino),
-                            "seed": 7000 + indice,
-                            "formato": FORMATO_9_16,
+                            "seed": semente,
+                            "formato": contexto.formato,
                         }
                     )
                     if not resposta.get("ok"):
                         raise ErroFlux(resposta.get("erro") or "Flux recusou o pedido sem mensagem")
                     arquivos.append(str(destino))
+                    contexto.entregar(trabalho, str(destino), {"semente": semente})
             contexto.concluir(None, arquivos)
         except Exception as exc:  # noqa: BLE001 - falha vira erro da geração, nunca derruba o processo
             contexto.concluir(str(exc) or type(exc).__name__, arquivos)

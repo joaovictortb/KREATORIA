@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — Fase 1: pipeline ligado e prévias
+- Prévia de imagens, áudios, legendas, clipes, vídeo e capa; cada arquivo aparece assim que fica pronto.
+- Refazer só uma cena ou bloco, 3 variações de imagem e escolha da tomada.
+- Falha no meio não perde o que já saiu: "Repetir" faz só o que falta.
+- Motores de montagem (render do pipeline), animação (LTX) e capa. Narração com as vozes do pipeline.
+- Conferência da voz e do vídeo montado na própria tela.
+- Reabrir etapa, aviso de material desatualizado e de cena que não casa com a narração.
+- Importar séries prontas do pipeline. Dados da 0.5.0 são convertidos ao abrir.
+- 100 testes de backend. Não testado com Flux, LTX e vozes reais.
+
 ## 0.5.0 — Fase 0: fluxo destravado e base corrigida
 - Roteiro manual e editores de narração e cenas na página do vídeo.
 - Correção: "Repetir" numa etapa travada cancela a geração anterior (antes ficavam duas).

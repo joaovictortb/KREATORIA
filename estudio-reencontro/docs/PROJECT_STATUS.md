@@ -2,6 +2,16 @@
 
 Atualizado em 14/12/2026.
 
+## Fase 1 do plano de melhorias (0.6.0) — pipeline ligado e prévias
+- Imagens, áudio, legendas e vídeo aparecem e tocam na tela, um a um, conforme ficam prontos.
+- Refazer só uma cena ou um bloco, pedir 3 variações e escolher a tomada.
+- Montagem com o render aprovado do pipeline, animação (LTX), capa e medição de qualidade da voz.
+- Importação: as 6 séries do repositório no formato atual (10 partes) foram lidas e as cenas casam com a narração.
+- **Verificado de verdade:** montagem real (render do pipeline) e capa, com imagens e voz falsas, até o vídeo tocar na tela.
+- **Não testado:** Flux, LTX e as vozes do pipeline reais; importação com as imagens e áudios (não estão no git);
+  câmera "Profundidade"; legendas com o faster-whisper real depois da mudança para tempo por palavra.
+- Limites: ao refazer, a novela sai só na voz do narrador; séries com som ambiente montam sem ele.
+
 ## Fase 0 do plano de melhorias (0.5.0) — base corrigida
 - O fluxo passa da 2ª etapa: roteiro escrito à mão na tela, e editor simples de cenas e prompts.
 - Corrigidos: geração duplicada ao repetir, gerações fantasma após reinício, tela parada após reinício, Flux sem
@@ -45,19 +55,18 @@ Atualizado em 14/12/2026.
 - SSE tipado com eventos `video.atualizado`, `geracao.criada`, `geracao.progresso`, `geracao.fim`, `erro.novo`.
 - Leitura real de GPU (nvidia-smi) e do Voice Studio (porta 3900).
 - Front com rotas: Ao vivo, Fila, Vídeos (lista e criação), Vídeo (trilho de etapas e ações), Erros.
-- Testes: **76 passando** (`pytest`, 0.5.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado na 0.5.0**. Build do front: **ok**.
+- Testes: **100 passando** (`pytest`, 0.6.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado na 0.5.0 e na 0.6.0**. Build do front: **ok**.
 - Teste ponta a ponta com servidor real: criar, bloqueio, aprovar, gerar com erro explícito, SSE, SPA.
 
 ## Não feito (próximas fases)
-- Motores reais pendentes: Flux (código pronto, falta execução real: depende de liberar o residente e a memória), montagem ffmpeg (depende de imagens), IP-Adapter. Gerar essas etapas termina em `erro` com "não conectado".
-- Previews de imagem, áudio e vídeo na tela; candidatos por cena; refazer uma cena só.
+- Roteiro por IA (`claude`) e IP-Adapter. Vozes por personagem e som ambiente na montagem.
+- Gerar várias coisas ao mesmo tempo (Fase 2).
 - Narradores, Biblioteca, Áudios, Agenda, Publicações, Redes, Monetização, Agentes, Integrações, Configurações.
 - Migração de dados do painel antigo (esteira, estúdio, galeria).
 - Reprovar e reprocessar via API e UI.
 - Telemetria de preview ao vivo (frame do ffmpeg, progresso do Flux).
 - Lint do front (não há ESLint configurado) e testes do front (Vitest). Hoje só build.
 - Playwright e2e.
-- Verificação visual no navegador: não feita nesta sessão. Só build e teste HTTP.
 
 ## Como rodar
 Ver `README.md`.

@@ -7,6 +7,65 @@ import { ETAPA_NOME } from "../rotulos.js";
 
 const FORM_VAZIO = { serie: "", parte: 1, titulo: "" };
 
+// Séries já feitas no pipeline, para trazer com imagens, áudios e textos.
+function Importar({ aoImportar }) {
+  const series = useApi("/api/importacao");
+  const [serie, setSerie] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  const [resultado, setResultado] = useState(null);
+  const [erro, setErro] = useState(null);
+  const novas = series.dados?.filter((s) => s.importadas.length < s.partes.length) ?? [];
+
+  async function importar(evento) {
+    evento.preventDefault();
+    setErro(null);
+    setResultado(null);
+    setOcupado(true);
+    try {
+      setResultado(await chamar("/api/importacao", { metodo: "POST", corpo: { serie } }));
+      setSerie("");
+      series.recarregar();
+      aoImportar();
+    } catch (e) {
+      setErro(e.message);
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  if (!novas.length && !resultado) return null;
+  return (
+    <details>
+      <summary>Importar série do pipeline ({novas.length})</summary>
+      <form className="form-linha" onSubmit={importar}>
+        <select value={serie} onChange={(e) => setSerie(e.target.value)} required aria-label="Série do pipeline">
+          <option value="">Escolha a série</option>
+          {novas.map((s) => (
+            <option key={s.serie} value={s.serie}>
+              {s.titulo} ({s.partes.length - s.importadas.length} parte(s))
+            </option>
+          ))}
+        </select>
+        <button type="submit" disabled={ocupado || !serie}>
+          {ocupado ? "Importando…" : "Importar"}
+        </button>
+      </form>
+      <p className="mudo">Copia para o painel. Os originais e os vídeos que já estão aqui não mudam.</p>
+      <Erro mensagem={erro} />
+      {resultado && (
+        <div role="status">
+          <p>{resultado.importados.length ? `Importado: ${resultado.importados.join(", ")}` : "Nada novo para importar."}</p>
+          <ul className="conferencia">
+            {resultado.avisos.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </details>
+  );
+}
+
 export default function Videos() {
   const [filtroStatus, setFiltroStatus] = useState("");
   const [busca, setBusca] = useState("");
@@ -70,6 +129,7 @@ export default function Videos() {
         </button>
       </form>
       <Erro mensagem={erroForm} />
+      <Importar aoImportar={lista.recarregar} />
 
       <div className="form-linha">
         <input placeholder="Buscar por título ou id" value={busca} onChange={(e) => setBusca(e.target.value)} />
@@ -101,6 +161,11 @@ export default function Videos() {
             {lista.dados.map((v) => (
               <tr key={v.id}>
                 <td>
+                  {v.miniatura ? (
+                    <img className="miniatura" src={`/api/materiais/${v.miniatura}`} alt="" loading="lazy" />
+                  ) : (
+                    <span className="miniatura" />
+                  )}
                   <Link to={`/videos/${v.serie}/${v.parte}`}>{v.titulo}</Link>
                   <small className="mudo"> {v.id}</small>
                 </td>

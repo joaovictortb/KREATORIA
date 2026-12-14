@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { chamar, ErroApi, videoPath } from "../api.js";
-import { EditorCenas, EditorRoteiro } from "../editores.jsx";
+import { EditorApresentacao, EditorCenas, EditorRoteiro, SeletorNarrador } from "../editores.jsx";
+import { Materiais } from "../materiais.jsx";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, StageRail, StatusBadge } from "../componentes.jsx";
 import { ETAPA_NOME } from "../rotulos.js";
@@ -20,12 +21,14 @@ export default function Video() {
   const d = video.dados;
   const etapa = d.etapas.find((e) => e.etapa === (etapaEscolhida ?? d.etapa_atual)) ?? d.etapas[0];
 
-  async function executar(acao) {
+  // `avancar`: depois de aprovar ou pular, a tela acompanha a próxima etapa.
+  async function executar(acao, avancar = false) {
     setErroAcao(null);
     setOcupado(true);
     try {
       await acao();
-      video.recarregar();
+      await video.recarregar();
+      if (avancar) setEtapaEscolhida(null);
     } catch (e) {
       setErroAcao(e instanceof ErroApi ? e.message : "Falha na ação");
     } finally {
@@ -35,6 +38,9 @@ export default function Video() {
 
   const caminho = (resto) => `${videoPath(id)}/etapas/${etapa.etapa}/${resto}`;
   const podeGerar = etapa.motor && ["pronta_para_iniciar", "erro", "travada"].includes(etapa.status);
+  const podeRefazerTudo = etapa.motor && etapa.status === "aguardando_aprovacao";
+  const podeReabrir = ["aprovada", "pulada"].includes(etapa.status);
+  const jaTemParte = d.materiais[etapa.etapa]?.some((i) => i.escolhido && !i.desatualizado);
   const podeAprovar =
     etapa.status === "aguardando_aprovacao" || (etapa.status === "pronta_para_iniciar" && !etapa.motor);
   const podeCancelar = etapa.ultima_geracao_id && ["gerando", "na_fila"].includes(etapa.status);
@@ -68,12 +74,27 @@ export default function Video() {
         <div className="acoes">
           {podeGerar && (
             <button disabled={ocupado} onClick={() => executar(() => chamar(caminho("gerar"), { metodo: "POST" }))}>
-              {etapa.status === "erro" || etapa.status === "travada" ? "Repetir" : "Gerar"}
+              {etapa.status === "erro" || etapa.status === "travada" ? "Repetir" : jaTemParte ? "Gerar o que falta" : "Gerar"}
             </button>
           )}
           {podeAprovar && (
-            <button disabled={ocupado} onClick={() => executar(() => chamar(caminho("aprovar"), { metodo: "POST" }))}>
+            <button disabled={ocupado} onClick={() => executar(() => chamar(caminho("aprovar"), { metodo: "POST" }), true)}>
               Aprovar
+            </button>
+          )}
+          {podeRefazerTudo && (
+            <button disabled={ocupado} className="secundario" onClick={() => executar(() => chamar(caminho("gerar"), { metodo: "POST" }))}>
+              Nova tomada de tudo
+            </button>
+          )}
+          {podeReabrir && (
+            <button
+              disabled={ocupado}
+              className="secundario"
+              title="Desfaz a aprovação desta etapa e das seguintes. Nenhum arquivo é apagado."
+              onClick={() => executar(() => chamar(caminho("reabrir"), { metodo: "POST" }))}
+            >
+              Reabrir etapa
             </button>
           )}
           {podeCancelar && (
@@ -86,7 +107,7 @@ export default function Video() {
             </button>
           )}
           {podePular && (
-            <button disabled={ocupado} className="secundario" onClick={() => executar(() => chamar(caminho("pular"), { metodo: "POST" }))}>
+            <button disabled={ocupado} className="secundario" onClick={() => executar(() => chamar(caminho("pular"), { metodo: "POST" }), true)}>
               Pular etapa
             </button>
           )}
@@ -94,12 +115,18 @@ export default function Video() {
         <Erro mensagem={erroAcao} />
       </section>
 
+      {etapa.etapa === "narracao" && <SeletorNarrador video={d} aoSalvar={video.recarregar} />}
+      <Materiais key={etapa.etapa} video={d} etapa={etapa} executar={executar} ocupado={ocupado} />
+
       {/* Sempre montados: trocar de etapa não descarta um rascunho ainda não salvo. */}
       <div hidden={!["roteiro", "narracao"].includes(etapa.etapa)}>
         <EditorRoteiro key={d.id} video={d} aoSalvar={video.recarregar} />
       </div>
-      <div hidden={!["cenas", "imagens"].includes(etapa.etapa)}>
+      <div hidden={!["cenas", "imagens", "animacao"].includes(etapa.etapa)}>
         <EditorCenas key={d.id} video={d} aoSalvar={video.recarregar} />
+      </div>
+      <div hidden={etapa.etapa !== "montagem"}>
+        <EditorApresentacao key={d.id} video={d} aoSalvar={video.recarregar} />
       </div>
     </div>
   );

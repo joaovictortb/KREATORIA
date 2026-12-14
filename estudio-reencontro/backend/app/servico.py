@@ -8,20 +8,23 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
+from . import importacao, producao
 from .armazenamento import Armazenamento
 from .config import DADOS, TRAVA_GPU
-from .contexto import ContextoGeracao
+from .contexto import ContextoGeracao, Trabalho
 from .dominio import (
     ATIVAS,
     ETAPAS,
     ETAPAS_COM_VERSAO_MANUAL,
     ETAPAS_OPCIONAIS,
     MOTOR_DA_ETAPA,
+    Apresentacao,
     Cena,
     EtapaRegistro,
     EtapaStatus,
     Geracao,
     GeracaoStatus,
+    Material,
     Situacao,
     Video,
     anterior_concluida,
@@ -29,16 +32,28 @@ from .dominio import (
     id_video,
 )
 from .eventos import Barramento
+from .montagem import ErroMontagem, conferir_frases, planejar
 from .motor_flux import MotorFlux, ProcessoResidente
 from .motor_legenda import MotorWhisper
+from .motor_narrador import MotorNarracao
+from .motor_video import MotorCapa, MotorClipe, MotorMontagem
 from .motor_voz import MotorVoxCPM2
 from .motores import GpuLeitura, ler_gpu, voice_studio_ativo
+from .pipeline import narradores
 from .trava_gpu import TravaGpu
 
 STATUS_CONCLUIDOS = frozenset({EtapaStatus.APROVADA, EtapaStatus.PULADA})
 PASTA_AUDIO_PADRAO = DADOS.parent / "audio"
-# Etapa que consome arquivos de outra etapa. Legendas leem os WAVs da narração.
-ENTRADA_DA_ETAPA = {"legendas": "narracao"}
+# Etapa que consome o material escolhido de outra etapa.
+ENTRADA_DA_ETAPA = {"legendas": "narracao", "animacao": "imagens", "capa": "montagem"}
+SEM_ALVO = {
+    "narracao": "Sem texto de narração: informe os blocos antes de gerar",
+    "imagens": "Sem cenas com prompt de imagem: cadastre as cenas antes de gerar",
+    "animacao": "Nenhuma cena tem movimento: descreva o movimento de uma cena ou pule a etapa",
+    "legendas": "Sem texto de narração para legendar",
+}
+PASSO_SEMENTE = 7919
+MAX_VARIACOES = 4
 
 
 class ErroDominio(Exception):
@@ -73,7 +88,11 @@ def motores_padrao() -> dict[str, Motor]:
     trava = TravaGpu(TRAVA_GPU)
     residente = ProcessoResidente(trava=trava)
     # Flux (~16 GB de RAM) e Voice Studio (~14 GB) não cabem juntos: a narração descarrega o Flux antes.
-    motores["voxcpm2"] = MotorVoxCPM2(trava=trava, liberar_memoria=residente.encerrar)
+    studio = MotorVoxCPM2(trava=trava, liberar_memoria=residente.encerrar)
+    motores["voxcpm2"] = MotorNarracao(studio, trava=trava, liberar_memoria=residente.encerrar)
+    motores["ltx"] = MotorClipe(trava=trava, liberar_memoria=residente.encerrar)
+    motores["ffmpeg"] = MotorMontagem()
+    motores["capa"] = MotorCapa()
     motores["whisper"] = MotorWhisper()
     motores["flux"] = MotorFlux(residente)
     return dict(sorted(motores.items()))
@@ -123,6 +142,8 @@ class EstudioServico:
                 geracoes=self._geracoes_da_etapa(video.id, etapa) if self._motor_da_etapa(etapa) else [],
                 cenas=video.cenas,
                 agora=agora,
+                total=len(producao.alvos(video, etapa)),
+                faltam=len(producao.pendentes(video, etapa)),
             )
         return situacoes
 
@@ -150,6 +171,7 @@ class EstudioServico:
                     "opcional": etapa in ETAPAS_OPCIONAIS,
                 }
             )
+        miniaturas = (producao.escolhido(video, "imagens", alvo) for alvo in producao.alvos(video, "imagens"))
         return {
             "id": video.id,
             "serie": video.serie,
@@ -164,6 +186,21 @@ class EstudioServico:
             "motivo_atual": situacoes[atual].motivo if atual else "",
             "etapas": etapas,
             "cenas": [c.model_dump() for c in video.cenas],
+            "miniatura": next((m.id for m in miniaturas if m), None),
+        }
+
+    def _detalhe(self, video: Video) -> dict[str, Any]:
+        """Visão da página do vídeo: a da lista mais todo o material."""
+        ativas = {
+            g.etapa: {"id": g.id, "alvos": g.alvos, "entregues": sum(m.geracao_id == g.id for m in video.materiais)}
+            for g in self.store.geracoes.values()
+            if g.video_id == video.id and g.status in ATIVAS
+        }
+        return self._visao(video, self.agora()) | {
+            "apresentacao": video.apresentacao.model_dump(exclude={"musica"}),
+            "materiais": producao.visao_materiais(video),
+            "gerando": ativas,
+            "conferencia_frases": conferir_frases(video),
         }
 
     def listar_videos(
@@ -195,7 +232,7 @@ class EstudioServico:
 
     def detalhe(self, video_id: str) -> dict[str, Any]:
         with self.store.lock:
-            return self._visao(self._video(video_id), self.agora())
+            return self._detalhe(self._video(video_id))
 
     def _video(self, video_id: str) -> Video:
         video = self.store.videos.get(video_id)
@@ -270,14 +307,23 @@ class EstudioServico:
     def atualizar_video(self, video_id: str, **campos: Any) -> dict[str, Any]:
         with self.store.lock:
             video = self._video(video_id)
+            voz = campos.get("narrador_id") or ""
+            if voz.endswith(".json") and voz != video.narrador_id and voz not in {n["id"] for n in narradores()}:
+                raise ErroDominio(400, f"Voz '{voz}' não existe no pipeline")
+            apresentacao = campos.pop("apresentacao", None)
+            if apresentacao:
+                video.apresentacao = Apresentacao(**(video.apresentacao.model_dump() | apresentacao))
             for chave, valor in campos.items():
                 if valor is not None:
                     setattr(video, chave, valor)
             self.store.salvar()
             self._publicar_video(video_id)
-            return self._visao(video, self.agora())
+            return self._detalhe(video)
 
-    def gerar(self, video_id: str, etapa: str) -> Geracao:
+    def gerar(
+        self, video_id: str, etapa: str, *, itens: list[str] | None = None, variacoes: int = 1
+    ) -> Geracao:
+        """Gera os alvos pedidos. Sem `itens`: só o que falta; se nada falta, uma nova tomada de todos."""
         with self.store.lock:
             video = self._video(video_id)
             self._validar_etapa(etapa)
@@ -287,16 +333,16 @@ class EstudioServico:
             if situacao.status == EtapaStatus.BLOQUEADA:
                 raise ErroDominio(409, situacao.motivo)
             if situacao.status in STATUS_CONCLUIDOS:
-                raise ErroDominio(409, "Etapa já foi aprovada ou pulada")
+                raise ErroDominio(409, "Etapa já foi aprovada ou pulada. Reabra a etapa para refazer")
             if situacao.status in (EtapaStatus.GERANDO, EtapaStatus.NA_FILA):
                 raise ErroDominio(409, "Já existe uma geração ativa nesta etapa")
 
-            if etapa == "narracao" and not video.blocos:
-                raise ErroDominio(409, "Sem texto de narração: informe os blocos antes de gerar")
-            if etapa == "imagens" and not any(c.prompt.strip() for c in video.cenas):
-                raise ErroDominio(409, "Sem cenas com prompt de imagem: cadastre as cenas antes de gerar")
-            if etapa == "legendas" and not self._entradas_da_etapa(video.id, etapa):
-                raise ErroDominio(409, "Sem áudio de narração concluído para legendar")
+            trabalhos = self._trabalhos(video, etapa, itens, variacoes)
+            if etapa == "montagem":
+                try:
+                    planejar(video, self.pasta_audio)
+                except ErroMontagem as exc:
+                    raise ErroDominio(409, str(exc)) from exc
 
             if situacao.status == EtapaStatus.TRAVADA:
                 self._cancelar_ativas(video_id, etapa)  # "Repetir" nunca deixa duas gerações na mesma etapa
@@ -310,13 +356,14 @@ class EstudioServico:
                 status=GeracaoStatus.NA_FILA,
                 criada_em=agora,
                 heartbeat=agora,
+                alvos=[t.alvo for t in trabalhos],
             )
             self.store.geracoes[geracao.id] = geracao
             motor = self.motores.get(geracao.motor)
             try:
                 if motor is None:
                     raise RuntimeError(f"Motor '{geracao.motor}' não registrado")
-                motor.iniciar(self._contexto(video, geracao))
+                motor.iniciar(self._contexto(video, geracao, trabalhos))
             except Exception as exc:  # noqa: BLE001 - o motor não pôde começar: registra o erro, não derruba a API
                 geracao.status = GeracaoStatus.ERRO
                 geracao.erro = str(exc)
@@ -367,6 +414,106 @@ class EstudioServico:
             self.bus.publicar("geracao.progresso", {"id": geracao.id, "pct": geracao.progresso_pct})
             return geracao
 
+    def registrar_material(
+        self, geracao_id: str, alvo: str, arquivo: str, *, origem: str | None = None, meta: dict[str, Any] | None = None
+    ) -> Material:
+        """Uma tomada ficou pronta. A nova passa a valer; as anteriores continuam disponíveis para escolha."""
+        with self.store.lock:
+            geracao = self._geracao(geracao_id)
+            if geracao.status not in ATIVAS:
+                raise ErroDominio(409, "Geração não está ativa")
+            video = self._video(geracao.video_id)
+            ultima = max((m.criado_em for m in video.materiais), default=0.0)
+            material = Material(
+                id=uuid.uuid4().hex[:12],
+                etapa=geracao.etapa,
+                alvo=alvo,
+                caminho=self._relativo(arquivo),
+                criado_em=max(self.agora(), ultima + 0.001),  # ordem garantida mesmo com o relógio parado
+                geracao_id=geracao.id,
+                origem=origem,
+                meta=meta or {},
+            )
+            video.materiais.append(material)
+            video.escolhas.pop(f"{geracao.etapa}:{alvo}", None)
+            self.store.salvar()
+            self._publicar_video(video.id)
+            return material
+
+    def escolher(self, video_id: str, etapa: str, alvo: str, material_id: str) -> dict[str, Any]:
+        with self.store.lock:
+            video = self._video(video_id)
+            self._validar_etapa(etapa)
+            registro = video.etapas.get(etapa)
+            if registro and (registro.aprovada_em is not None or registro.pulada):
+                raise ErroDominio(409, "Etapa já aprovada. Reabra a etapa para trocar")
+            if alvo not in producao.alvos(video, etapa):
+                raise ErroDominio(404, "Item não encontrado nesta etapa")
+            if material_id not in {m.id for m in producao.tomadas(video, etapa, alvo)}:
+                raise ErroDominio(404, "Esta tomada não é deste item")
+            video.escolhas[f"{etapa}:{alvo}"] = material_id
+            self.store.salvar()
+            self._publicar_video(video_id)
+            return self._detalhe(video)
+
+    def reabrir(self, video_id: str, etapa: str) -> dict[str, Any]:
+        """Desfaz a aprovação da etapa e das seguintes. Nenhum arquivo é apagado: o que não mudou é só aprovar."""
+        with self.store.lock:
+            video = self._video(video_id)
+            self._validar_etapa(etapa)
+            registro = video.etapas.get(etapa)
+            if registro is None or not (registro.aprovada_em is not None or registro.pulada):
+                raise ErroDominio(409, "A etapa não está aprovada nem pulada")
+            seguintes = ETAPAS[ETAPAS.index(etapa) :]
+            if any(g.status in ATIVAS for e in seguintes for g in self._geracoes_da_etapa(video_id, e)):
+                raise ErroDominio(409, "Há uma geração em andamento numa etapa seguinte. Cancele antes de reabrir")
+            for e in seguintes:
+                if e == etapa or not (e in video.etapas and video.etapas[e].pulada):
+                    video.etapas.pop(e, None)
+            self.store.salvar()
+            self._publicar_video(video_id)
+            return self._detalhe(video)
+
+    def narradores(self) -> list[dict[str, Any]]:
+        return narradores()
+
+    def series_do_pipeline(self) -> list[dict[str, Any]]:
+        with self.store.lock:
+            existentes = set(self.store.videos)
+        return importacao.listar(existentes)
+
+    def importar_serie(self, serie: str) -> dict[str, Any]:
+        """Importa as partes que ainda não estão no painel. Nunca mexe em vídeo existente."""
+        achada = next((s for s in self.series_do_pipeline() if s["serie"] == serie), None)
+        if achada is None:
+            raise ErroDominio(404, f"Série '{serie}' não encontrada no pipeline")
+        importados, avisos = [], []
+        for parte in achada["partes"]:
+            if parte in achada["importadas"]:
+                continue
+            try:  # a cópia é demorada: fica fora da trava dos dados
+                video, notas = importacao.importar(serie, parte, self.pasta_audio, self.agora())
+            except (OSError, ValueError, KeyError, RuntimeError) as exc:
+                avisos.append(f"Parte {parte} não importada: {exc}")
+                continue
+            with self.store.lock:
+                if video.id in self.store.videos:
+                    continue
+                self.store.videos[video.id] = video
+                self.store.salvar()
+                self._publicar_video(video.id)
+            importados.append(video.id)
+            avisos += [f"Parte {parte}: {n}" for n in notas]
+        return {"importados": importados, "avisos": avisos}
+
+    def arquivo_do_material(self, material_id: str) -> Path:
+        with self.store.lock:
+            for video in self.store.videos.values():
+                for material in video.materiais:
+                    if material.id == material_id:
+                        return self._arquivo(material.caminho)
+        raise ErroDominio(404, "Arquivo não encontrado")
+
     def concluir_geracao(
         self, geracao_id: str, *, erro: str | None = None, arquivos: list[str] | None = None
     ) -> Geracao:
@@ -383,6 +530,7 @@ class EstudioServico:
                 geracao.status = GeracaoStatus.OK
                 geracao.progresso_pct = 100.0
                 geracao.arquivos = [self._relativo(a) for a in (arquivos or [])]
+                self._registrar_nao_entregues(geracao)
             self.store.salvar()
             evento = "erro.novo" if erro else "geracao.fim"
             self.bus.publicar(evento, geracao.model_dump(mode="json"))
@@ -441,14 +589,76 @@ class EstudioServico:
                 raise ErroDominio(409, "A geração não concluiu com sucesso")
             if not 0 <= indice < len(geracao.arquivos):
                 raise ErroDominio(404, "Arquivo não encontrado nesta geração")
-            base = self.pasta_audio.resolve()
-            alvo = (base / geracao.arquivos[indice]).resolve()
-            if base not in alvo.parents or not alvo.is_file():
-                raise ErroDominio(404, "Arquivo não encontrado nesta geração")
-            return alvo
+            return self._arquivo(geracao.arquivos[indice])
 
-    def _contexto(self, video: Video, geracao: Geracao) -> ContextoGeracao:
+    def _arquivo(self, caminho: str) -> Path:
+        """Caminho absoluto, só se estiver dentro da pasta de arquivos do painel."""
+        base = self.pasta_audio.resolve()
+        alvo = (base / caminho).resolve()
+        if base not in alvo.parents or not alvo.is_file():
+            raise ErroDominio(404, "Arquivo não encontrado")
+        return alvo
+
+    def _registrar_nao_entregues(self, geracao: Geracao) -> None:
+        """Motor que só devolve a lista no final: cada arquivo vira a tomada do alvo na mesma posição."""
+        video = self._video(geracao.video_id)
+        ja = {m.caminho for m in video.materiais if m.geracao_id == geracao.id}
+        for alvo, caminho in zip(geracao.alvos, geracao.arquivos, strict=False):
+            if caminho in ja:
+                continue
+            ultima = max((m.criado_em for m in video.materiais), default=0.0)
+            video.materiais.append(
+                Material(
+                    id=uuid.uuid4().hex[:12],
+                    etapa=geracao.etapa,
+                    alvo=alvo,
+                    caminho=caminho,
+                    criado_em=max(self.agora(), ultima + 0.001),
+                    geracao_id=geracao.id,
+                    origem=producao.origem(video, geracao.etapa, alvo),
+                )
+            )
+            video.escolhas.pop(f"{geracao.etapa}:{alvo}", None)
+
+    def _trabalhos(self, video: Video, etapa: str, itens: list[str] | None, variacoes: int) -> list[Trabalho]:
+        alvos = producao.alvos(video, etapa)
+        if not alvos:
+            if etapa in SEM_ALVO:
+                raise ErroDominio(409, SEM_ALVO[etapa])
+            return []  # etapa de texto: o motor decide o que produzir
+        if itens and (estranhos := set(itens) - set(alvos)):
+            raise ErroDominio(400, f"Item inexistente nesta etapa: {', '.join(sorted(estranhos))}")
+        escolhidos = [a for a in alvos if a in itens] if itens else (producao.pendentes(video, etapa) or alvos)
+        trabalhos = []
+        for alvo in escolhidos:
+            n = producao.numero(video, etapa, alvo)
+            entrada = self._entrada(video, etapa, alvo, n)
+            feitas = len(producao.tomadas(video, etapa, alvo))
+            for k in range(feitas, feitas + (variacoes if etapa in ("imagens", "animacao", "narracao") else 1)):
+                # Cada tomada usa outra semente: repetir a mesma devolveria o mesmo resultado.
+                base = 0 if etapa == "narracao" and k == 0 else 7000 + n + k * PASSO_SEMENTE
+                texto = producao.texto_do_alvo(video, etapa, alvo)
+                trabalhos.append(Trabalho(alvo=alvo, n=n, texto=texto, semente=base, entrada=entrada))
+        return trabalhos
+
+    def _entrada(self, video: Video, etapa: str, alvo: str, n: int) -> str | None:
+        origem = ENTRADA_DA_ETAPA.get(etapa)
+        if origem is None:
+            return None
+        material = producao.escolhido(video, origem, video.formatos[0] if etapa == "capa" else alvo)
+        if material is None:
+            falta = {"legendas": f"o áudio do bloco {n}", "animacao": f"a imagem da cena {n}"}
+            raise ErroDominio(409, f"Falta {falta.get(etapa, 'o vídeo montado')}")
+        return str(self._arquivo(material.caminho))
+
+    def _contexto(self, video: Video, geracao: Geracao, trabalhos: list[Trabalho]) -> ContextoGeracao:
         gid = geracao.id
+        # A origem é a do momento do pedido: se o texto mudar durante a geração, a tomada nasce desatualizada.
+        origens = {t.alvo: producao.origem(video, geracao.etapa, t.alvo) for t in trabalhos}
+
+        def entregar(trabalho: Trabalho, arquivo: str, meta: dict[str, Any]) -> None:
+            origem = origens.get(trabalho.alvo)
+            self._seguro(lambda: self.registrar_material(gid, trabalho.alvo, arquivo, origem=origem, meta=meta))
 
         def progresso(pct: float) -> None:
             self._seguro(lambda: self.registrar_progresso(gid, pct))
@@ -462,22 +672,20 @@ class EstudioServico:
 
         pasta = self.pasta_audio / video.serie / f"p{video.parte}" / geracao.etapa / gid
         return ContextoGeracao(
-            textos=self._textos_da_etapa(video, geracao.etapa),
+            textos=[t.texto for t in trabalhos],
             narrador_id=video.narrador_id,
             pasta_saida=pasta,
             progresso=progresso,
             concluir=concluir,
             cancelado=cancelado,
-            entradas=self._entradas_da_etapa(video.id, geracao.etapa),
+            entradas=[t.entrada for t in trabalhos if t.entrada],
             sinal=lambda: self._seguro(lambda: self.registrar_sinal(gid)),
+            trabalhos=trabalhos,
+            entregar=entregar,
+            video=video.model_copy(deep=True),
+            base=self.pasta_audio,
+            formato="h" if video.formatos == ["16:9"] else "v",
         )
-
-    @staticmethod
-    def _textos_da_etapa(video: Video, etapa: str) -> list[str]:
-        """Conteúdo que o motor transforma: blocos para narração, prompts (na ordem das cenas) para imagens."""
-        if etapa == "imagens":
-            return [c.prompt for c in sorted(video.cenas, key=lambda c: c.n) if c.prompt.strip()]
-        return list(video.blocos)
 
     def definir_cenas(self, video_id: str, cenas: list[Cena]) -> dict[str, Any]:
         with self.store.lock:
@@ -485,20 +693,15 @@ class EstudioServico:
             numeros = [c.n for c in cenas]
             if len(set(numeros)) != len(numeros):
                 raise ErroDominio(400, "Números de cena repetidos")
+            ids = [c.id for c in cenas if c.id]
+            if len(set(ids)) != len(ids):
+                raise ErroDominio(400, "Cena repetida na lista")
+            for cena in cenas:
+                cena.id = cena.id or uuid.uuid4().hex[:8]
             video.cenas = sorted(cenas, key=lambda c: c.n)
             self.store.salvar()
             self._publicar_video(video_id)
-            return self._visao(video, self.agora())
-
-    def _entradas_da_etapa(self, video_id: str, etapa: str) -> list[str]:
-        """Arquivos que a etapa consome: a última geração OK da etapa de origem, em caminho absoluto."""
-        origem = ENTRADA_DA_ETAPA.get(etapa)
-        if origem is None:
-            return []
-        for geracao in self._geracoes_da_etapa(video_id, origem):
-            if geracao.status == GeracaoStatus.OK:
-                return [str(self.pasta_audio / rel) for rel in geracao.arquivos]
-        return []
+            return self._detalhe(video)
 
     def _relativo(self, caminho: str) -> str:
         return Path(caminho).resolve().relative_to(self.pasta_audio.resolve()).as_posix()

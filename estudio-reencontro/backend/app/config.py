@@ -27,6 +27,11 @@ PASTA_PIPELINE = Path(os.environ.get("ESTUDIO_PIPELINE") or MONOREPO / "studio-1
 PYTHON_PIPELINE = os.environ.get("ESTUDIO_PYTHON_PIPELINE") or sys.executable
 VOICE_STUDIO_URL = os.environ.get("ESTUDIO_VOICE_STUDIO_URL") or "http://127.0.0.1:3900"
 TRAVA_GPU = Path(os.environ.get("ESTUDIO_TRAVA_GPU") or _trava_padrao())
+# Trilha de fundo da montagem (a mesma das séries do pipeline).
+MUSICA = Path(
+    os.environ.get("ESTUDIO_MUSICA")
+    or MONOREPO / "shared" / "frameforge-projects" / "jose-egito" / "musica" / "Sad_Trio.mp3"
+)
 MODELO_WHISPER = Path(
     os.environ.get("ESTUDIO_MODELO_WHISPER")
     or MONOREPO

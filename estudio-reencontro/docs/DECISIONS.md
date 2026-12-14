@@ -68,3 +68,18 @@ com aviso fixo na tela e em pasta de dados separada.
 
 **D-22 · Ids do SSE começam no relógio (ms).** Recomeçar do zero a cada reinício fazia o navegador, com um id maior,
 ignorar os eventos novos. Quando o histórico não alcança, o servidor manda `ressincronizar`.
+
+**D-23 · Tomadas nunca são sobrescritas.** Cada geração acrescenta. Refazer é seguro porque a anterior continua a um
+clique. Custo: disco. Não há limpeza automática ainda.
+
+**D-24 · A montagem usa o render do pipeline, sem copiar nem alterar.** O visual é o aprovado pelo João. O painel só
+monta a pasta que `estudio.render_jose` espera. Mudou o render, o painel acompanha.
+
+**D-25 · Voz da lista usa a receita de `estudio.narracao`.** Ela confere a fala no Whisper, ajusta o tom e põe os
+respiros. Sem voz escolhida, continua a chamada direta ao Voice Studio, com qualidade não conferida.
+
+**D-26 · Cena tem id próprio.** O número é só a ordem. Com a imagem presa ao número, remover a cena 2 trocava todas as
+seguintes.
+
+**D-27 · Importar copia e nunca altera vídeo existente.** Só entra como aprovado o que o pipeline prova: texto pronto,
+`imagens_aprovadas.txt` ou `publicado.json`.

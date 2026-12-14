@@ -8,7 +8,7 @@ from app.dominio import Cena, EtapaRegistro
 from app.eventos import Barramento
 from app.main import FRONT_DIST, criar_app
 from app.motores import GpuLeitura
-from app.servico import EstudioServico
+from app.servico import EstudioServico, MotorNaoConectado
 
 
 class MotorAceita:
@@ -92,26 +92,26 @@ def test_etapa_sem_motor_nao_pode_gerar(ambiente):
     assert r.status_code == 400
 
 
-def liberar_ate_montagem(servico) -> None:
-    """Montagem ainda não tem motor conectado: serve para testar o erro explícito."""
+def preparar_narracao(servico) -> None:
     liberar_ate_narracao(servico)
-    with servico.store.lock:
-        for etapa in ["narracao", "legendas"]:
-            servico.store.videos["abraao/p1"].etapas[etapa] = EtapaRegistro(aprovada_em=1.0)
+    servico.store.videos["abraao/p1"].blocos = ["Um bloco."]
+
+
+SEM_VOZ = {"voxcpm2": MotorNaoConectado("voxcpm2")}
 
 
 def test_motor_nao_conectado_gera_erro_honesto(ambiente):
-    servico, client = ambiente()
+    servico, client = ambiente(motores=SEM_VOZ)
     criar(client)
-    liberar_ate_montagem(servico)
-    r = client.post("/api/videos/abraao/p1/etapas/montagem/gerar")
+    preparar_narracao(servico)
+    r = client.post("/api/videos/abraao/p1/etapas/narracao/gerar")
     assert r.status_code == 200
     assert r.json()["status"] == "erro"
     assert "não está conectado" in r.json()["erro"]
     detalhe = client.get("/api/videos/abraao/p1").json()
-    montagem = next(e for e in detalhe["etapas"] if e["etapa"] == "montagem")
-    assert montagem["status"] == "erro"
-    assert montagem["acao"] == "Reprocessar"
+    narracao = next(e for e in detalhe["etapas"] if e["etapa"] == "narracao")
+    assert narracao["status"] == "erro"
+    assert narracao["acao"] == "Reprocessar"
 
 
 def test_segunda_geracao_com_a_primeira_ativa_retorna_409(ambiente):
@@ -357,10 +357,10 @@ def test_video_inexistente_retorna_404(ambiente):
 
 
 def test_erro_do_motor_aparece_em_erros_e_no_barramento(ambiente):
-    servico, client = ambiente()
+    servico, client = ambiente(motores=SEM_VOZ)
     criar(client)
-    liberar_ate_montagem(servico)
-    client.post("/api/videos/abraao/p1/etapas/montagem/gerar")
+    preparar_narracao(servico)
+    client.post("/api/videos/abraao/p1/etapas/narracao/gerar")
     assert len(client.get("/api/erros").json()) == 1
     tipos = [t for _, t, _ in servico.bus.desde(0, 0)]
     assert "erro.novo" in tipos and "video.atualizado" in tipos
