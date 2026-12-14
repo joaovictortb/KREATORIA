@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.0 — Fase 0: fluxo destravado e base corrigida
+- Roteiro manual e editores de narração e cenas na página do vídeo.
+- Correção: "Repetir" numa etapa travada cancela a geração anterior (antes ficavam duas).
+- Correção: bloco de voz longo ou espera pela placa não aparece mais como travado.
+- Correção: gerações ativas no momento do reinício viram erro com mensagem clara.
+- Correção: a tela volta a se atualizar sozinha depois de reiniciar o backend.
+- Correção: Flux que não responde em 900 s é encerrado; o tempo de espera pela placa não conta.
+- Correção: narração usa a trava da placa e descarrega o Flux antes.
+- Configuração por variáveis de ambiente e modo demonstração (`ESTUDIO_DEMO=1`).
+- 76 testes de backend. Não testado com Flux e Voice Studio reais.
+
 ## 0.4.0 — imagens via Flux (código; execução real pendente)
 - Motor Flux (`motor_flux.py`) via processo residente, cenas com prompt (`PUT /api/videos/{id}/cenas`).
 - Motor SDXL removido (`motor_imagem.py`). Fix: filho do residente força UTF-8 (`PYTHONIOENCODING`).

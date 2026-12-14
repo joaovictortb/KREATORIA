@@ -2,6 +2,14 @@
 
 Atualizado em 14/12/2026.
 
+## Fase 0 do plano de melhorias (0.5.0) — base corrigida
+- O fluxo passa da 2ª etapa: roteiro escrito à mão na tela, e editor simples de cenas e prompts.
+- Corrigidos: geração duplicada ao repetir, gerações fantasma após reinício, tela parada após reinício, Flux sem
+  tempo limite, narração fora da trava da placa, caminhos fixos em `D:\`.
+- Modo demonstração percorrido na tela, de Ideia a Montagem, numa máquina sem os modelos.
+- **Não testado com Flux e Voice Studio reais.** Testar na máquina da RTX 5060 Ti: narração e imagens em sequência,
+  e narração do painel com o pipeline rodando ao mesmo tempo.
+
 ## Narração (VoxCPM2 via Voice Studio) — ligada nesta fase
 - `backend/app/motor_voz.py`: um WAV por bloco de texto, chamando `POST /generate` (engine `voxcpm2`).
 - Blocos de texto em `PATCH /api/videos/{id}` (campo `blocos`). Narração sem blocos retorna 409.
@@ -37,12 +45,12 @@ Atualizado em 14/12/2026.
 - SSE tipado com eventos `video.atualizado`, `geracao.criada`, `geracao.progresso`, `geracao.fim`, `erro.novo`.
 - Leitura real de GPU (nvidia-smi) e do Voice Studio (porta 3900).
 - Front com rotas: Ao vivo, Fila, Vídeos (lista e criação), Vídeo (trilho de etapas e ações), Erros.
-- Testes: **31 passando** (`pytest`). Lint do backend: **ruff limpo**. Build do front: **ok**.
+- Testes: **76 passando** (`pytest`, 0.5.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado na 0.5.0**. Build do front: **ok**.
 - Teste ponta a ponta com servidor real: criar, bloqueio, aprovar, gerar com erro explícito, SSE, SPA.
 
 ## Não feito (próximas fases)
 - Motores reais pendentes: Flux (código pronto, falta execução real: depende de liberar o residente e a memória), montagem ffmpeg (depende de imagens), IP-Adapter. Gerar essas etapas termina em `erro` com "não conectado".
-- Cenas: não há endpoint para criar/editar cenas. Sem cenas prontas, nenhuma etapa vira "aguarda você".
+- Previews de imagem, áudio e vídeo na tela; candidatos por cena; refazer uma cena só.
 - Narradores, Biblioteca, Áudios, Agenda, Publicações, Redes, Monetização, Agentes, Integrações, Configurações.
 - Migração de dados do painel antigo (esteira, estúdio, galeria).
 - Reprovar e reprocessar via API e UI.

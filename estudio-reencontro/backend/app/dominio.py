@@ -37,6 +37,9 @@ MOTOR_DA_ETAPA: dict[str, str] = {
     "montagem": "ffmpeg",
 }
 
+# Etapas com motor que o João também pode fazer à mão enquanto o motor não estiver conectado.
+ETAPAS_COM_VERSAO_MANUAL = frozenset({"roteiro"})
+
 HEARTBEAT_VIVO_S = 30.0
 HEARTBEAT_MORTO_S = 300.0
 SLA_FILA_S = 1800.0
@@ -152,7 +155,8 @@ def derivar_situacao(
     if ultima is not None and ultima.status in ATIVAS:
         if ultima.status == GeracaoStatus.NA_FILA:
             espera_min = int((agora - ultima.criada_em) // 60)
-            if agora - ultima.criada_em > SLA_FILA_S:
+            # Esperar a placa por muito tempo é normal; só está travada se o motor também parou de dar sinal.
+            if agora - ultima.criada_em > SLA_FILA_S and agora - ultima.heartbeat > HEARTBEAT_MORTO_S:
                 return Situacao(
                     EtapaStatus.TRAVADA,
                     f"Na fila há {espera_min} min (acima do limite)",

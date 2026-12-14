@@ -92,18 +92,26 @@ def test_etapa_sem_motor_nao_pode_gerar(ambiente):
     assert r.status_code == 400
 
 
+def liberar_ate_montagem(servico) -> None:
+    """Montagem ainda não tem motor conectado: serve para testar o erro explícito."""
+    liberar_ate_narracao(servico)
+    with servico.store.lock:
+        for etapa in ["narracao", "legendas"]:
+            servico.store.videos["abraao/p1"].etapas[etapa] = EtapaRegistro(aprovada_em=1.0)
+
+
 def test_motor_nao_conectado_gera_erro_honesto(ambiente):
-    _, client = ambiente()
+    servico, client = ambiente()
     criar(client)
-    client.post("/api/videos/abraao/p1/etapas/ideia/aprovar")
-    r = client.post("/api/videos/abraao/p1/etapas/roteiro/gerar")
+    liberar_ate_montagem(servico)
+    r = client.post("/api/videos/abraao/p1/etapas/montagem/gerar")
     assert r.status_code == 200
     assert r.json()["status"] == "erro"
     assert "não está conectado" in r.json()["erro"]
     detalhe = client.get("/api/videos/abraao/p1").json()
-    roteiro = next(e for e in detalhe["etapas"] if e["etapa"] == "roteiro")
-    assert roteiro["status"] == "erro"
-    assert roteiro["acao"] == "Reprocessar"
+    montagem = next(e for e in detalhe["etapas"] if e["etapa"] == "montagem")
+    assert montagem["status"] == "erro"
+    assert montagem["acao"] == "Reprocessar"
 
 
 def test_segunda_geracao_com_a_primeira_ativa_retorna_409(ambiente):
@@ -351,8 +359,8 @@ def test_video_inexistente_retorna_404(ambiente):
 def test_erro_do_motor_aparece_em_erros_e_no_barramento(ambiente):
     servico, client = ambiente()
     criar(client)
-    client.post("/api/videos/abraao/p1/etapas/ideia/aprovar")
-    client.post("/api/videos/abraao/p1/etapas/roteiro/gerar")
+    liberar_ate_montagem(servico)
+    client.post("/api/videos/abraao/p1/etapas/montagem/gerar")
     assert len(client.get("/api/erros").json()) == 1
     tipos = [t for _, t, _ in servico.bus.desde(0, 0)]
     assert "erro.novo" in tipos and "video.atualizado" in tipos

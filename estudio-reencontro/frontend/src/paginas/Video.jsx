@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { chamar, ErroApi, videoPath } from "../api.js";
+import { EditorCenas, EditorRoteiro } from "../editores.jsx";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, StageRail, StatusBadge } from "../componentes.jsx";
-import { ETAPA_NOME, STATUS_NOME } from "../rotulos.js";
+import { ETAPA_NOME } from "../rotulos.js";
 
 export default function Video() {
   const { serie, parte } = useParams();
@@ -93,23 +94,13 @@ export default function Video() {
         <Erro mensagem={erroAcao} />
       </section>
 
-      <section>
-        <h2>Cenas</h2>
-        {d.cenas.length === 0 ? (
-          <p className="mudo">Nenhuma cena cadastrada. Sem cenas, a etapa de imagens não fica "aguardando você".</p>
-        ) : (
-          <ul className="lista">
-            {d.cenas.map((c) => (
-              <li key={c.n} className="linha">
-                <span>Cena {c.n}</span>
-                <span>{c.frase}</span>
-                <span>{c.pronta ? "pronta" : "pendente"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="mudo">Status da etapa selecionada: {STATUS_NOME(etapa.status)}</p>
-      </section>
+      {/* Sempre montados: trocar de etapa não descarta um rascunho ainda não salvo. */}
+      <div hidden={!["roteiro", "narracao"].includes(etapa.etapa)}>
+        <EditorRoteiro key={d.id} video={d} aoSalvar={video.recarregar} />
+      </div>
+      <div hidden={!["cenas", "imagens"].includes(etapa.etapa)}>
+        <EditorCenas key={d.id} video={d} aoSalvar={video.recarregar} />
+      </div>
     </div>
   );
 }

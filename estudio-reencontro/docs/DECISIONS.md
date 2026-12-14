@@ -53,3 +53,18 @@ Testado com processo falso (7 testes). Substitui o SDXL, que não rodava por mem
 
 **D-17 · Não contornar o safetensors/torch por mais tentativas.** Foram quatro caminhos com SDXL e todos falharam por
 memória comprometida. Código SDXL removido; o caminho de imagem é o Flux.
+
+**D-18 · Roteiro é manual enquanto não houver IA conectada.** Antes, a etapa só oferecia "Gerar", que sempre falhava,
+e nenhum vídeo passava dali. Agora pede o texto da narração e a aprovação. Conectar o motor `claude` volta a usá-lo.
+
+**D-19 · Motor manda sinal de vida enquanto trabalha ou espera.** O heartbeat só vinha entre blocos, e um bloco de voz
+leva até ~350 s (limite: 300 s). O sinal fica só em memória. Motor preso termina pelo próprio tempo limite e vira erro.
+
+**D-20 · Mesma trava de placa do pipeline, reimplementada no backend.** Importar `estudio.gpu` traria dependências e só
+funciona em Windows. O contrato é o arquivo `gpu.lock` (1º byte) e `gpu.lock.json`. Mudou lá, muda aqui.
+
+**D-21 · Modo demonstração explícito.** Exceção consciente à D-5, para desenvolver sem GPU: só com `ESTUDIO_DEMO=1`,
+com aviso fixo na tela e em pasta de dados separada.
+
+**D-22 · Ids do SSE começam no relógio (ms).** Recomeçar do zero a cada reinício fazia o navegador, com um id maior,
+ignorar os eventos novos. Quando o histórico não alcança, o servidor manda `ressincronizar`.

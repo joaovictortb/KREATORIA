@@ -5,11 +5,18 @@ from __future__ import annotations
 import socket
 import subprocess
 from dataclasses import asdict, dataclass
+from urllib.parse import urlsplit
 
-VOICE_STUDIO_PORTA = 3900
+from .config import VOICE_STUDIO_URL
+
+_VOZ = urlsplit(VOICE_STUDIO_URL)
+VOICE_STUDIO_HOST = _VOZ.hostname or "127.0.0.1"
+VOICE_STUDIO_PORTA = _VOZ.port or 80
 
 
-def voice_studio_ativo(host: str = "127.0.0.1", porta: int = VOICE_STUDIO_PORTA, timeout: float = 0.5) -> bool:
+def voice_studio_ativo(
+    host: str = VOICE_STUDIO_HOST, porta: int = VOICE_STUDIO_PORTA, timeout: float = 0.5
+) -> bool:
     try:
         with socket.create_connection((host, porta), timeout=timeout):
             return True

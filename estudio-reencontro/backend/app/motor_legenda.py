@@ -12,16 +12,10 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Protocol
 
-from .motor_voz import ContextoGeracao
+from .config import MODELO_WHISPER
+from .contexto import ContextoGeracao, pulsando
 
-MODELO_PADRAO = (
-    Path(__file__).resolve().parents[2].parent
-    / "shared"
-    / "whisper"
-    / "models--Systran--faster-whisper-base"
-    / "snapshots"
-    / "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
-)
+MODELO_PADRAO = MODELO_WHISPER
 IDIOMA = "pt"
 
 
@@ -121,18 +115,19 @@ class MotorWhisper:
             if total == 0:
                 raise ValueError("Nenhum áudio de entrada para legendar")
             contexto.pasta_saida.mkdir(parents=True, exist_ok=True)
-            transcritor = self._obter()
-            for indice, wav in enumerate(contexto.entradas, start=1):
-                if contexto.cancelado():
-                    return
-                contexto.progresso(100.0 * (indice - 1) / total)
-                segmentos = transcritor.transcrever(wav)
-                base = contexto.pasta_saida / f"bloco{indice:02d}"
-                base.with_suffix(".srt").write_text(gerar_srt(segmentos), encoding="utf-8")
-                base.with_suffix(".json").write_text(
-                    json.dumps(segmentos, ensure_ascii=False, indent=2), encoding="utf-8"
-                )
-                arquivos.append(str(base.with_suffix(".srt")))
+            with pulsando(contexto):
+                transcritor = self._obter()
+                for indice, wav in enumerate(contexto.entradas, start=1):
+                    if contexto.cancelado():
+                        return
+                    contexto.progresso(100.0 * (indice - 1) / total)
+                    segmentos = transcritor.transcrever(wav)
+                    base = contexto.pasta_saida / f"bloco{indice:02d}"
+                    base.with_suffix(".srt").write_text(gerar_srt(segmentos), encoding="utf-8")
+                    base.with_suffix(".json").write_text(
+                        json.dumps(segmentos, ensure_ascii=False, indent=2), encoding="utf-8"
+                    )
+                    arquivos.append(str(base.with_suffix(".srt")))
             contexto.concluir(None, arquivos)
         except Exception as exc:  # noqa: BLE001 - falha vira erro da geração, nunca derruba o processo
             contexto.concluir(str(exc) or type(exc).__name__, arquivos)

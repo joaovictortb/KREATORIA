@@ -73,9 +73,15 @@ def test_na_fila_dentro_do_sla():
     assert s.status == EtapaStatus.NA_FILA
 
 
-def test_na_fila_acima_do_sla_fica_travada():
-    s = situar(geracoes=[gen(GeracaoStatus.NA_FILA, criada=AGORA - SLA_FILA_S - 1)])
+def test_na_fila_acima_do_sla_e_sem_sinal_fica_travada():
+    mudo = AGORA - HEARTBEAT_MORTO_S - 1
+    s = situar(geracoes=[gen(GeracaoStatus.NA_FILA, criada=AGORA - SLA_FILA_S - 1, heartbeat=mudo)])
     assert s.status == EtapaStatus.TRAVADA
+
+
+def test_espera_longa_pela_placa_com_sinal_continua_na_fila():
+    s = situar(geracoes=[gen(GeracaoStatus.NA_FILA, criada=AGORA - SLA_FILA_S - 1, heartbeat=AGORA - 5)])
+    assert s.status == EtapaStatus.NA_FILA
 
 
 def test_ultima_geracao_com_erro():

@@ -1,4 +1,6 @@
 import { NavLink, Route, Routes } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { chamar } from "./api.js";
 import { useEventos } from "./eventos.jsx";
 import Inicio from "./paginas/Inicio.jsx";
 import Videos from "./paginas/Videos.jsx";
@@ -15,6 +17,12 @@ const MENU = [
 
 export default function App() {
   const { conexao } = useEventos();
+  const [demo, setDemo] = useState(false);
+  useEffect(() => {
+    chamar("/api/config")
+      .then((c) => setDemo(c.demo))
+      .catch(() => {}); // sem resposta, o próprio indicador de conexão já avisa
+  }, []);
   return (
     <div className="app">
       <aside className="menu" aria-label="Navegação principal">
@@ -31,6 +39,11 @@ export default function App() {
         </div>
       </aside>
       <main className="conteudo">
+        {demo && (
+          <p className="aviso-demo" role="note">
+            <strong>Modo demonstração.</strong> Imagens, vozes, legendas e vídeos daqui são falsos.
+          </p>
+        )}
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/fila" element={<Fila />} />

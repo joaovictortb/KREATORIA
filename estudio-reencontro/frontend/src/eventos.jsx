@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 const EventosContext = createContext({ conexao: "conectando", versao: 0 });
-const TYPES = ["video.atualizado", "geracao.criada", "geracao.progresso", "geracao.fim", "erro.novo"];
+const TYPES = ["video.atualizado", "geracao.criada", "geracao.progresso", "geracao.fim", "erro.novo", "ressincronizar"];
 
 export function EventosProvider({ children }) {
   const [conexao, setConexao] = useState("conectando");

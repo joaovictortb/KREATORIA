@@ -3,26 +3,28 @@
 from __future__ import annotations
 
 import json
-import os
-from collections.abc import Iterator
-from pathlib import Path
+import time
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager
 from typing import Annotated, Any, Literal
 
 from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, StringConstraints
 
+from . import config
 from .armazenamento import Armazenamento
 from .dominio import ETAPAS, Cena
 from .eventos import Barramento
-from .servico import ErroDominio, EstudioServico
+from .motor_demo import RECEITAS, MotorDemo
+from .servico import ErroDominio, EstudioServico, motores_padrao
 
-RAIZ = Path(__file__).resolve().parents[2]
-DADOS_PADRAO = RAIZ / "dados" / "estudio.json"
-FRONT_DIST = RAIZ / "frontend" / "dist"
+FRONT_DIST = config.RAIZ / "frontend" / "dist"
 
 TIPOS_ARQUIVO = {
     ".wav": "audio/wav",
+    ".png": "image/png",
+    ".mp4": "video/mp4",
     ".srt": "application/x-subrip; charset=utf-8",
     ".json": "application/json; charset=utf-8",
 }
@@ -55,11 +57,28 @@ class AtualizarVideo(BaseModel):
     blocos: list[Bloco] | None = Field(default=None, max_length=60)
 
 
+def _servico_padrao() -> EstudioServico:
+    motores = motores_padrao()
+    if config.DEMO:
+        motores.update({nome: MotorDemo(nome) for nome in RECEITAS})
+    return EstudioServico(
+        Armazenamento(config.DADOS),
+        Barramento(inicio=int(time.time() * 1000)),
+        motores=motores,
+        pasta_audio=config.DADOS.parent / "audio",
+    )
+
+
 def criar_app(servico: EstudioServico | None = None) -> FastAPI:
     if servico is None:
-        caminho = Path(os.environ.get("ESTUDIO_DADOS", DADOS_PADRAO))
-        servico = EstudioServico(Armazenamento(caminho), Barramento(), pasta_audio=caminho.parent / "audio")
-    app = FastAPI(title="Estúdio Reencontro", version="0.1.0")
+        servico = _servico_padrao()
+
+    @asynccontextmanager
+    async def ciclo(_app: FastAPI) -> AsyncIterator[None]:
+        servico.encerrar_interrompidas()
+        yield
+
+    app = FastAPI(title="Estúdio Reencontro", version="0.5.0", lifespan=ciclo)
     app.state.servico = servico
 
     @app.exception_handler(ErroDominio)
@@ -69,6 +88,10 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
     @app.get("/api/estado")
     def estado() -> dict[str, Any]:
         return servico.estado()
+
+    @app.get("/api/config")
+    def configuracao() -> dict[str, Any]:
+        return {"demo": config.DEMO}
 
     @app.get("/api/videos")
     def listar_videos(
@@ -169,6 +192,9 @@ def _montar_front(app: FastAPI) -> None:
 def _fluxo_sse(bus: Barramento, visto: int) -> Iterator[str]:
     yield "retry: 2000\n\n"
     while True:
+        if bus.perdeu_eventos(visto):  # backend reiniciou ou a ausência foi longa: a tela recarrega tudo
+            visto = bus.ultimo_id
+            yield f"id: {visto}\nevent: ressincronizar\ndata: {{}}\n\n"
         eventos = bus.desde(visto, espera_s=1.0)
         if not eventos:
             yield "event: batida\ndata: {}\n\n"

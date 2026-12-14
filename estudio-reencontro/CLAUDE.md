@@ -9,6 +9,7 @@ Projeto novo, criado do zero em 14/12/2026. Não substitui ainda o painel antigo
 - Status de etapa é sempre derivado (`backend/app/dominio.py`), nunca gravado à mão.
 - Nenhum número ou status "estimado": se não há medição, a UI mostra "Não medido".
 - Motor de IA sem integração responde erro explícito ("não conectado"), nunca simula sucesso.
+  Única exceção: modo demonstração, ligado à mão com `ESTUDIO_DEMO=1` (D-21).
 - Escuta só em 127.0.0.1.
 
 ## Onde ler primeiro

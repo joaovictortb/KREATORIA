@@ -9,9 +9,12 @@ from pathlib import Path
 from typing import Any, Protocol
 
 from .armazenamento import Armazenamento
+from .config import DADOS, TRAVA_GPU
+from .contexto import ContextoGeracao
 from .dominio import (
     ATIVAS,
     ETAPAS,
+    ETAPAS_COM_VERSAO_MANUAL,
     ETAPAS_OPCIONAIS,
     MOTOR_DA_ETAPA,
     Cena,
@@ -26,13 +29,14 @@ from .dominio import (
     id_video,
 )
 from .eventos import Barramento
-from .motor_flux import MotorFlux
+from .motor_flux import MotorFlux, ProcessoResidente
 from .motor_legenda import MotorWhisper
-from .motor_voz import ContextoGeracao, MotorVoxCPM2
+from .motor_voz import MotorVoxCPM2
 from .motores import GpuLeitura, ler_gpu, voice_studio_ativo
+from .trava_gpu import TravaGpu
 
 STATUS_CONCLUIDOS = frozenset({EtapaStatus.APROVADA, EtapaStatus.PULADA})
-PASTA_AUDIO_PADRAO = Path(__file__).resolve().parents[2] / "dados" / "audio"
+PASTA_AUDIO_PADRAO = DADOS.parent / "audio"
 # Etapa que consome arquivos de outra etapa. Legendas leem os WAVs da narração.
 ENTRADA_DA_ETAPA = {"legendas": "narracao"}
 
@@ -66,9 +70,12 @@ class MotorNaoConectado:
 
 def motores_padrao() -> dict[str, Motor]:
     motores: dict[str, Motor] = {nome: MotorNaoConectado(nome) for nome in set(MOTOR_DA_ETAPA.values())}
-    motores["voxcpm2"] = MotorVoxCPM2()
+    trava = TravaGpu(TRAVA_GPU)
+    residente = ProcessoResidente(trava=trava)
+    # Flux (~16 GB de RAM) e Voice Studio (~14 GB) não cabem juntos: a narração descarrega o Flux antes.
+    motores["voxcpm2"] = MotorVoxCPM2(trava=trava, liberar_memoria=residente.encerrar)
     motores["whisper"] = MotorWhisper()
-    motores["flux"] = MotorFlux()
+    motores["flux"] = MotorFlux(residente)
     return dict(sorted(motores.items()))
 
 
@@ -93,6 +100,15 @@ class EstudioServico:
 
     # ---------- leitura ----------
 
+    def _motor_da_etapa(self, etapa: str) -> str | None:
+        """Motor em uso na etapa, ou None se ela é feita à mão (ex.: roteiro sem IA conectada)."""
+        nome = MOTOR_DA_ETAPA.get(etapa)
+        if nome is not None and etapa in ETAPAS_COM_VERSAO_MANUAL:
+            motor = self.motores.get(nome)
+            if motor is None or isinstance(motor, MotorNaoConectado):
+                return None
+        return nome
+
     def _geracoes_da_etapa(self, video_id: str, etapa: str) -> list[Geracao]:
         itens = [g for g in self.store.geracoes.values() if g.video_id == video_id and g.etapa == etapa]
         return sorted(itens, key=lambda g: g.criada_em, reverse=True)
@@ -103,7 +119,8 @@ class EstudioServico:
             situacoes[etapa] = derivar_situacao(
                 registro=video.etapas.get(etapa, EtapaRegistro()),
                 anterior_ok=anterior_concluida(video, etapa),
-                geracoes=self._geracoes_da_etapa(video.id, etapa),
+                # Etapa manual: uma falha antiga de motor não pode impedir a aprovação.
+                geracoes=self._geracoes_da_etapa(video.id, etapa) if self._motor_da_etapa(etapa) else [],
                 cenas=video.cenas,
                 agora=agora,
             )
@@ -128,7 +145,7 @@ class EstudioServico:
                     "status": s.status.value,
                     "motivo": s.motivo,
                     "acao": s.acao,
-                    "motor": MOTOR_DA_ETAPA.get(etapa),
+                    "motor": self._motor_da_etapa(etapa),
                     "ultima_geracao_id": ultima[0].id if ultima else None,
                     "opcional": etapa in ETAPAS_OPCIONAIS,
                 }
@@ -264,7 +281,7 @@ class EstudioServico:
         with self.store.lock:
             video = self._video(video_id)
             self._validar_etapa(etapa)
-            if etapa not in MOTOR_DA_ETAPA:
+            if self._motor_da_etapa(etapa) is None:
                 raise ErroDominio(400, f"A etapa '{etapa}' não tem geração automática")
             situacao = self._situacoes(video, self.agora())[etapa]
             if situacao.status == EtapaStatus.BLOQUEADA:
@@ -280,6 +297,9 @@ class EstudioServico:
                 raise ErroDominio(409, "Sem cenas com prompt de imagem: cadastre as cenas antes de gerar")
             if etapa == "legendas" and not self._entradas_da_etapa(video.id, etapa):
                 raise ErroDominio(409, "Sem áudio de narração concluído para legendar")
+
+            if situacao.status == EtapaStatus.TRAVADA:
+                self._cancelar_ativas(video_id, etapa)  # "Repetir" nunca deixa duas gerações na mesma etapa
 
             agora = self.agora()
             geracao = Geracao(
@@ -307,6 +327,32 @@ class EstudioServico:
                 self.bus.publicar("erro.novo", geracao.model_dump(mode="json"))
             self._publicar_video(video_id)
             return geracao
+
+    def encerrar_interrompidas(self) -> int:
+        """No início do backend, nenhum motor está trabalhando: o que consta como ativo foi interrompido."""
+        with self.store.lock:
+            ativas = [g for g in self.store.geracoes.values() if g.status in ATIVAS]
+            for geracao in ativas:
+                geracao.status = GeracaoStatus.ERRO
+                geracao.erro = "O painel foi reiniciado durante a geração. Use Repetir."
+                geracao.fim = self.agora()
+            if ativas:
+                self.store.salvar()
+            return len(ativas)
+
+    def _cancelar_ativas(self, video_id: str, etapa: str) -> None:
+        for geracao in self._geracoes_da_etapa(video_id, etapa):
+            if geracao.status in ATIVAS:
+                geracao.status = GeracaoStatus.CANCELADA
+                geracao.fim = self.agora()
+                self.bus.publicar("geracao.fim", geracao.model_dump(mode="json"))
+
+    def registrar_sinal(self, geracao_id: str) -> None:
+        """Sinal de vida do motor. Fica só em memória: não vale uma gravação em disco a cada pulso."""
+        with self.store.lock:
+            geracao = self._geracao(geracao_id)
+            if geracao.status in ATIVAS:
+                geracao.heartbeat = self.agora()
 
     def registrar_progresso(self, geracao_id: str, pct: float) -> Geracao:
         """Chamado pelo motor. Atualiza progresso e heartbeat."""
@@ -361,10 +407,12 @@ class EstudioServico:
             self._validar_etapa(etapa)
             situacao = self._situacoes(video, self.agora())[etapa]
             aprovavel = situacao.status == EtapaStatus.AGUARDANDO or (
-                situacao.status == EtapaStatus.PRONTA and etapa not in MOTOR_DA_ETAPA  # etapa manual
+                situacao.status == EtapaStatus.PRONTA and self._motor_da_etapa(etapa) is None
             )
             if not aprovavel:
                 raise ErroDominio(409, f"Não é possível aprovar agora (situação: {situacao.status.value})")
+            if etapa == "roteiro" and not video.blocos:
+                raise ErroDominio(409, "Escreva o texto da narração antes de aprovar o roteiro")
             registro = video.etapas.get(etapa, EtapaRegistro())
             registro.aprovada_em = self.agora()
             video.etapas[etapa] = registro
@@ -421,6 +469,7 @@ class EstudioServico:
             concluir=concluir,
             cancelado=cancelado,
             entradas=self._entradas_da_etapa(video.id, geracao.etapa),
+            sinal=lambda: self._seguro(lambda: self.registrar_sinal(gid)),
         )
 
     @staticmethod

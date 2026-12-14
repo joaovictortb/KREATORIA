@@ -13,7 +13,24 @@ python -m pip install -r requirements.txt
 PYTHONPATH=. python -m pytest -q          # testes
 PYTHONPATH=. python -m uvicorn app.main:app --host 127.0.0.1 --port 8769
 ```
-Dados em `dados/estudio.json` (ou `ESTUDIO_DADOS=<caminho>`).
+Dados em `dados/estudio.json`.
+
+### Configuração (variáveis de ambiente, todas opcionais)
+| Variável | Padrão | Para quê |
+|---|---|---|
+| `ESTUDIO_DADOS` | `dados/estudio.json` | arquivo de dados; áudios e imagens ficam ao lado, em `audio/` |
+| `ESTUDIO_PIPELINE` | `../studio-1445b283/reencontro` | pasta que contém o pacote `estudio` (Flux) |
+| `ESTUDIO_PYTHON_PIPELINE` | o Python do backend | Python com torch e diffusers |
+| `ESTUDIO_VOICE_STUDIO_URL` | `http://127.0.0.1:3900` | Voice Studio |
+| `ESTUDIO_MODELO_WHISPER` | `../shared/whisper/...` | modelo do faster-whisper |
+| `ESTUDIO_TRAVA_GPU` | `D:/caches/gpu.lock` (se a pasta existir) | trava da placa; tem de ser o mesmo arquivo do pipeline |
+| `ESTUDIO_DEMO` | desligado | `1` liga o modo demonstração |
+
+### Modo demonstração (sem GPU)
+Gera arquivos falsos para desenvolver a tela. Usa `dados-demo/` e mostra um aviso fixo no painel. No PowerShell:
+```powershell
+$env:ESTUDIO_DEMO="1"; $env:PYTHONPATH="."; python -m uvicorn app.main:app --host 127.0.0.1 --port 8769
+```
 
 ## Frontend
 ```bash

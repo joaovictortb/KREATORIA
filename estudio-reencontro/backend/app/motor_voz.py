@@ -9,12 +9,15 @@ from __future__ import annotations
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 
 import httpx
 
-VOICE_STUDIO_URL = "http://127.0.0.1:3900"
+from .config import VOICE_STUDIO_URL
+from .contexto import ContextoGeracao, pulsando
+from .trava_gpu import TravaGpu
+
 ENGINE_ID = "voxcpm2"
 TIMEOUT_BLOCO_S = 900.0
 ESPERA_RETENTATIVA_S = 30.0
@@ -22,17 +25,6 @@ ESPERA_RETENTATIVA_S = 30.0
 
 class ErroVoz(RuntimeError):
     """Falha ao gerar um bloco. A mensagem vai direto para a geração e para a tela de erros."""
-
-
-@dataclass(frozen=True)
-class ContextoGeracao:
-    textos: list[str]
-    narrador_id: str | None
-    pasta_saida: Path
-    progresso: Callable[[float], None]
-    concluir: Callable[[str | None, list[str]], None]
-    cancelado: Callable[[], bool]
-    entradas: list[str] = field(default_factory=list)  # arquivos de entrada (ex.: WAVs para legendar)
 
 
 class MotorVoxCPM2:
@@ -43,9 +35,15 @@ class MotorVoxCPM2:
         url: str = VOICE_STUDIO_URL,
         cliente: httpx.Client | None = None,
         espera_retentativa_s: float = ESPERA_RETENTATIVA_S,
+        trava: TravaGpu | None = None,
+        liberar_memoria: Callable[[], None] = lambda: None,
     ) -> None:
+        """`liberar_memoria` descarrega outros modelos do painel. Roda antes de pegar a trava: quem está
+        sendo descarregado pode estar esperando por ela."""
         self._http = cliente or httpx.Client(base_url=url, timeout=TIMEOUT_BLOCO_S)
         self._espera_retentativa_s = espera_retentativa_s
+        self._trava = trava
+        self._liberar_memoria = liberar_memoria
 
     def iniciar(self, contexto: ContextoGeracao) -> None:
         threading.Thread(target=self.executar, args=(contexto,), daemon=True, name="narracao-voxcpm2").start()
@@ -56,16 +54,26 @@ class MotorVoxCPM2:
         total = len(contexto.textos)
         try:
             contexto.pasta_saida.mkdir(parents=True, exist_ok=True)
-            for indice, texto in enumerate(contexto.textos, start=1):
-                if contexto.cancelado():
-                    return  # o serviço já marcou a geração como cancelada
-                contexto.progresso(100.0 * (indice - 1) / total)
-                destino = contexto.pasta_saida / f"bloco{indice:02d}.wav"
-                self._sintetizar(texto, contexto.narrador_id, destino)
-                arquivos.append(str(destino))
+            with pulsando(contexto):
+                self._liberar_memoria()
+                with self._placa(contexto) as com_placa:
+                    if not com_placa:
+                        return  # cancelada enquanto esperava a placa
+                    for indice, texto in enumerate(contexto.textos, start=1):
+                        if contexto.cancelado():
+                            return  # o serviço já marcou a geração como cancelada
+                        contexto.progresso(100.0 * (indice - 1) / total)
+                        destino = contexto.pasta_saida / f"bloco{indice:02d}.wav"
+                        self._sintetizar(texto, contexto.narrador_id, destino)
+                        arquivos.append(str(destino))
             contexto.concluir(None, arquivos)
         except Exception as exc:  # noqa: BLE001 - qualquer falha vira erro da geração, nunca derruba o processo
             contexto.concluir(str(exc) or type(exc).__name__, arquivos)
+
+    def _placa(self, contexto: ContextoGeracao) -> AbstractContextManager[bool]:
+        if self._trava is None:
+            return nullcontext(True)
+        return self._trava.segurar("narração (painel)", contexto.cancelado)
 
     def _sintetizar(self, texto: str, narrador_id: str | None, destino: Path) -> None:
         dados: dict[str, str] = {"text": texto, "engine": ENGINE_ID}
@@ -77,7 +85,7 @@ class MotorVoxCPM2:
                 time.sleep(self._espera_retentativa_s)
                 resposta = self._http.post("/generate", data=dados)
         except httpx.TransportError as exc:
-            raise ErroVoz(f"Voice Studio fora do ar (127.0.0.1:3900): {exc.__class__.__name__}") from exc
+            raise ErroVoz(f"Voice Studio fora do ar ({self._http.base_url}): {exc.__class__.__name__}") from exc
 
         if resposta.status_code != 200:
             raise ErroVoz(f"Voice Studio respondeu {resposta.status_code}: {_detalhe(resposta)}")
