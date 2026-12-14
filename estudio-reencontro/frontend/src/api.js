@@ -26,4 +26,7 @@ export async function chamar(caminho, { metodo = "GET", corpo } = {}) {
   return dados;
 }
 
+// Página do vídeo, já aberta na etapa.
+export const videoLink = (id, etapa) => `/videos/${id.replace("/p", "/")}${etapa ? `?etapa=${etapa}` : ""}`;
+
 export const videoPath = (id) => `/api/videos/${id.split("/").map(encodeURIComponent).join("/")}`;

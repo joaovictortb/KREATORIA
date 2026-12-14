@@ -2,6 +2,15 @@
 
 Atualizado em 14/12/2026.
 
+## Fase 2 do plano de melhorias (0.7.0) — produção simultânea
+- Narração e imagens andam em paralelo no fluxo. Legendas, montagem e capa rodam junto com a placa.
+- Fila visível em "Ao vivo", com cancelar e passar na frente. Lote na lista de vídeos. "Aprovar e continuar".
+- Dados em SQLite. Medido com 200 vídeos: gravar um vídeo caiu de 334 ms (JSON) para 3 ms; a lista, de 204 para 50 ms.
+- **Verificado na tela:** lote, agrupamento por motor, refazer com geração em curso, montagem real junto com imagens
+  falsas, conversão de dados da 0.6.0 e retomada da fila depois de encerrar o servidor à força.
+- **Não testado com Flux, LTX, Voice Studio e Whisper reais.** Na RTX 5060 Ti, conferir memória RAM com uma montagem
+  rodando junto com imagens. Se faltar, usar `ESTUDIO_SIMULTANEAS=1`.
+
 ## Fase 1 do plano de melhorias (0.6.0) — pipeline ligado e prévias
 - Imagens, áudio, legendas e vídeo aparecem e tocam na tela, um a um, conforme ficam prontos.
 - Refazer só uma cena ou um bloco, pedir 3 variações e escolher a tomada.
@@ -51,16 +60,15 @@ Atualizado em 14/12/2026.
 ## Pronto e verificado
 - Modelo de domínio e derivação de status (`backend/app/dominio.py`).
 - Regras de negócio: criar vídeo, gerar (409 se já ativa ou bloqueada), aprovar, pular, cancelar.
-- Persistência JSON com escrita atômica, recarrega após reinício.
+- Persistência em SQLite, recarrega após reinício.
 - SSE tipado com eventos `video.atualizado`, `geracao.criada`, `geracao.progresso`, `geracao.fim`, `erro.novo`.
 - Leitura real de GPU (nvidia-smi) e do Voice Studio (porta 3900).
 - Front com rotas: Ao vivo, Fila, Vídeos (lista e criação), Vídeo (trilho de etapas e ações), Erros.
-- Testes: **100 passando** (`pytest`, 0.6.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado na 0.5.0 e na 0.6.0**. Build do front: **ok**.
+- Testes: **119 passando** (`pytest`, 0.7.0). Lint do backend: ruff limpo até a 0.4.0, **não rodado desde a 0.5.0**. Build do front: **ok**.
 - Teste ponta a ponta com servidor real: criar, bloqueio, aprovar, gerar com erro explícito, SSE, SPA.
 
 ## Não feito (próximas fases)
 - Roteiro por IA (`claude`) e IP-Adapter. Vozes por personagem e som ambiente na montagem.
-- Gerar várias coisas ao mesmo tempo (Fase 2).
 - Narradores, Biblioteca, Áudios, Agenda, Publicações, Redes, Monetização, Agentes, Integrações, Configurações.
 - Migração de dados do painel antigo (esteira, estúdio, galeria).
 - Reprovar e reprocessar via API e UI.

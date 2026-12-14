@@ -16,7 +16,8 @@ estudio-reencontro/
 │   │   ├── importacao.py    traz séries prontas do pipeline
 │   │   ├── motor_narrador.py, motor_video.py   narração do pipeline; animação, montagem e capa
 │   │   ├── motor_demo.py    motores falsos do modo demonstração
-│   │   ├── armazenamento.py JSON versionado (schema 1), escrita atômica
+│   │   ├── armazenamento.py SQLite, um registro por vídeo e por geração; converte o JSON antigo
+│   │   ├── fila.py          o que roda agora em cada recurso e quem vem depois
 │   │   ├── eventos.py       barramento de eventos tipados → SSE
 │   │   ├── motores.py       leituras reais: nvidia-smi, porta do Voice Studio (3900)
 │   │   ├── servico.py       regras de negócio (única camada que muda estado)
@@ -31,15 +32,16 @@ estudio-reencontro/
 │       ├── rotulos.js       nomes em português e tons de status
 │       ├── componentes.jsx  StatusBadge, StageRail, estados vazio/erro/carregando
 │       ├── editores.jsx     edição do texto da narração e das cenas
+│       ├── producao.jsx     fila da placa e do processador ao vivo
 │       ├── materiais.jsx    prévias, tomadas e refazer por item
 │       └── paginas/         Inicio, Videos, Video, Fila, Erros
-└── dados/estudio.json  dados (criado na primeira escrita; fora do git)
+└── dados/estudio.db    dados (criado na primeira escrita; fora do git)
 ```
 
 ## Fluxo de uma geração
 1. UI chama `POST /api/videos/{id}/etapas/{etapa}/gerar`.
-2. `servico.gerar` valida (bloqueio, já ativa → 409), cria `Geracao` em `na_fila`.
-3. Chama o motor registrado. Se o motor não pode iniciar, a geração vira `erro` com a mensagem.
+2. `servico.gerar` valida (bloqueio, item já a caminho → 409), cria `Geracao` em `na_fila`.
+3. A geração entra na `Fila`, que chama o motor quando o recurso dele tem vaga. Falha ao iniciar vira `erro`.
 4. Motor reporta via `registrar_progresso` / `concluir_geracao` (heartbeat e %).
 5. Cada mudança publica evento no barramento; o SSE (`/eventos`) entrega; o front recarrega.
 
@@ -57,9 +59,31 @@ O painel escreve uma pasta de série temporária e chama `estudio.render_jose` s
 manda: as frases das cenas, na ordem, têm de cobrir o texto dos blocos (pontuação não conta). A tela mostra onde
 não casa. O resultado passa por `estudio.qualidade.conferir_video`.
 
+## Etapas em paralelo
+`DEPENDE_DE` (`dominio.py`) diz o que cada etapa realmente precisa. Depois do roteiro há dois ramos independentes,
+que se encontram na montagem:
+```
+roteiro ─┬─ cenas ─ personagens ─ imagens ─ animação ─┬─ montagem ─ capa ─ revisão ...
+         └─ narração ─ legendas ──────────────────────┘
+```
+Reabrir uma etapa só desfaz as que dependem dela. A API devolve `frentes` (todas as etapas abertas) e `status_geral`
+(a mais urgente). `etapa_atual` é só a primeira aberta, na ordem.
+
+## Fila por recurso
+| Recurso | Motores | Ao mesmo tempo |
+|---|---|---|
+| placa | flux, ltx, voxcpm2 | 1 |
+| processador | whisper, ffmpeg, capa | `ESTUDIO_SIMULTANEAS` (2) |
+
+- Trabalhos do mesmo motor passam à frente para não recarregar modelo, no máximo 4 seguidos.
+- "Passar na frente" vence o agrupamento, mas não interrompe quem já roda.
+- A vaga só abre quando o motor realmente para, mesmo que a geração já esteja cancelada.
+- Ao reiniciar, o que esperava a vez volta para a fila; o que estava no meio vira erro, para repetir à mão.
+- `aprovar` com `{"continuar": true}` e `POST /api/producao` põem na fila o que está liberado. Nada é aprovado sozinho.
+
 ## Derivação de status de etapa
 Ordem de avaliação (primeira regra que casa vence):
-pulada → aprovada → bloqueada (anterior não concluída) → gerações ativas (fila/gerando/travada por SLA ou heartbeat)
+pulada → aprovada → bloqueada (alguma dependência não concluída) → gerações ativas (fila/gerando/travada por SLA ou heartbeat)
 → aguardando aprovação (material para todos os alvos, mesmo que a última tentativa tenha falhado)
 → erro (última geração falhou) → pronta (informa quantos faltam).
 Limiares em `dominio.py`: heartbeat vivo 30 s, morto 300 s, SLA de fila 1800 s.
@@ -69,6 +93,7 @@ Etapa manual ignora gerações antigas. Roteiro é manual enquanto o motor `clau
 ## Placa de vídeo
 Um trabalho por vez, pela trava `gpu.lock` compartilhada com `estudio.gpu`. A narração segura a trava do primeiro
 ao último bloco; o residente do Flux a pega a cada imagem. Antes de narrar, o painel descarrega o Flux da memória.
+Dentro do painel quem decide a vez é a fila; a trava em arquivo serve para dividir a placa com o pipeline.
 
 ## Rotas
 | Método | Caminho | Função |
@@ -84,6 +109,8 @@ ao último bloco; o residente do Flux a pega a cada imagem. Antes de narrar, o p
 | GET/POST | /api/importacao | séries do pipeline / importar uma |
 | GET | /api/geracoes?ativas=true | gerações |
 | POST | /api/geracoes/{id}/cancelar | cancelar geração ativa |
+| POST | /api/geracoes/{id}/priorizar | passar na frente |
+| GET/POST | /api/producao | fila de cada recurso / gerar o que falta em vários vídeos |
 | GET | /api/fila-aprovacao | o que espera o João |
 | GET | /api/erros | gerações com erro |
 | GET | /eventos | SSE com eventos tipados; `ressincronizar` manda a tela recarregar tudo |

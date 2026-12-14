@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import { chamar, ErroApi, videoPath } from "../api.js";
 import { EditorApresentacao, EditorCenas, EditorRoteiro, SeletorNarrador } from "../editores.jsx";
 import { Materiais } from "../materiais.jsx";
@@ -11,24 +11,36 @@ export default function Video() {
   const { serie, parte } = useParams();
   const id = `${serie}/p${parte}`;
   const video = useApi(videoPath(id));
-  const [etapaEscolhida, setEtapaEscolhida] = useState(null);
+  const [params, setParams] = useSearchParams();
   const [erroAcao, setErroAcao] = useState(null);
+  const [avisos, setAvisos] = useState([]);
   const [ocupado, setOcupado] = useState(false);
 
   if (video.carregando) return <Carregando />;
   if (video.erro) return <Erro mensagem={video.erro} />;
 
   const d = video.dados;
-  const etapa = d.etapas.find((e) => e.etapa === (etapaEscolhida ?? d.etapa_atual)) ?? d.etapas[0];
+  // A etapa aberta fica no endereço: sobrevive ao F5 e pode ser aberta direto pela fila.
+  const etapa =
+    d.etapas.find((e) => e.etapa === params.get("etapa")) ?? d.etapas.find((e) => e.etapa === d.etapa_atual) ?? d.etapas[0];
+  const abrirEtapa = (nome) => {
+    setAvisos([]);
+    setErroAcao(null);
+    setParams(nome ? { etapa: nome } : {}, { replace: true });
+  };
 
-  // `avancar`: depois de aprovar ou pular, a tela acompanha a próxima etapa.
+  // `avancar`: depois de aprovar ou pular, a tela acompanha a etapa que foi liberada.
   async function executar(acao, avancar = false) {
     setErroAcao(null);
+    setAvisos([]);
     setOcupado(true);
     try {
-      await acao();
+      const resposta = await acao();
       await video.recarregar();
-      if (avancar) setEtapaEscolhida(null);
+      if (avancar) {
+        abrirEtapa(resposta.proxima);
+        setAvisos(resposta.avisos);
+      }
     } catch (e) {
       setErroAcao(e instanceof ErroApi ? e.message : "Falha na ação");
     } finally {
@@ -43,7 +55,8 @@ export default function Video() {
   const jaTemParte = d.materiais[etapa.etapa]?.some((i) => i.escolhido && !i.desatualizado);
   const podeAprovar =
     etapa.status === "aguardando_aprovacao" || (etapa.status === "pronta_para_iniciar" && !etapa.motor);
-  const podeCancelar = etapa.ultima_geracao_id && ["gerando", "na_fila"].includes(etapa.status);
+  const ativas = d.gerando[etapa.etapa] ?? [];
+  const podeContinuar = d.etapas.some((e) => e.motor && e.depende_de.includes(etapa.etapa));
   const podePular = etapa.opcional && !["aprovada", "pulada"].includes(etapa.status);
 
   return (
@@ -53,12 +66,11 @@ export default function Video() {
       </p>
       <h1>{d.titulo}</h1>
       <p className="mudo">
-        {d.id} · formatos {d.formatos.join(", ")} · etapa atual:{" "}
-        <strong>{d.etapa_atual ? ETAPA_NOME(d.etapa_atual) : "concluído"}</strong> ·{" "}
-        <StatusBadge status={d.status_atual} />
+        {d.id} · formatos {d.formatos.join(", ")} ·{" "}
+        {d.frentes.length ? `em aberto: ${d.frentes.map((f) => ETAPA_NOME(f.etapa)).join(", ")}` : "concluído"}
       </p>
 
-      <StageRail etapas={d.etapas} etapaSelecionada={etapa.etapa} onEscolher={setEtapaEscolhida} />
+      <StageRail etapas={d.etapas} etapaSelecionada={etapa.etapa} onEscolher={abrirEtapa} />
 
       <section className="painel-etapa" aria-label={`Etapa ${ETAPA_NOME(etapa.etapa)}`}>
         <h2>{ETAPA_NOME(etapa.etapa)}</h2>
@@ -77,9 +89,22 @@ export default function Video() {
               {etapa.status === "erro" || etapa.status === "travada" ? "Repetir" : jaTemParte ? "Gerar o que falta" : "Gerar"}
             </button>
           )}
+          {podeAprovar && podeContinuar && (
+            <button
+              disabled={ocupado}
+              title="Aprova e já põe na fila o que esta etapa libera"
+              onClick={() => executar(() => chamar(caminho("aprovar"), { metodo: "POST", corpo: { continuar: true } }), true)}
+            >
+              Aprovar e continuar
+            </button>
+          )}
           {podeAprovar && (
-            <button disabled={ocupado} onClick={() => executar(() => chamar(caminho("aprovar"), { metodo: "POST" }), true)}>
-              Aprovar
+            <button
+              disabled={ocupado}
+              className={podeContinuar ? "secundario" : undefined}
+              onClick={() => executar(() => chamar(caminho("aprovar"), { metodo: "POST" }), true)}
+            >
+              {podeContinuar ? "Só aprovar" : "Aprovar"}
             </button>
           )}
           {podeRefazerTudo && (
@@ -97,13 +122,15 @@ export default function Video() {
               Reabrir etapa
             </button>
           )}
-          {podeCancelar && (
+          {ativas.length > 0 && (
             <button
               disabled={ocupado}
               className="secundario"
-              onClick={() => executar(() => chamar(`/api/geracoes/${etapa.ultima_geracao_id}/cancelar`, { metodo: "POST" }))}
+              onClick={() =>
+                executar(() => Promise.all(ativas.map((g) => chamar(`/api/geracoes/${g.id}/cancelar`, { metodo: "POST" }))))
+              }
             >
-              Cancelar geração
+              {ativas.length > 1 ? `Cancelar as ${ativas.length} gerações` : "Cancelar geração"}
             </button>
           )}
           {podePular && (
@@ -113,6 +140,13 @@ export default function Video() {
           )}
         </div>
         <Erro mensagem={erroAcao} />
+        {avisos.length > 0 && (
+          <div className="aviso" role="status">
+            {avisos.map((a) => (
+              <p key={a}>Não começou sozinho. {a}</p>
+            ))}
+          </div>
+        )}
       </section>
 
       {etapa.etapa === "narracao" && <SeletorNarrador video={d} aoSalvar={video.recarregar} />}

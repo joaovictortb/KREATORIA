@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 — Fase 2: produção simultânea
+- Narração e imagens liberadas ao mesmo tempo, logo depois do roteiro e das cenas.
+- Fila por recurso: placa (um por vez) e processador (dois por vez), vista e controlada em "Ao vivo".
+- Gerar o que falta em vários vídeos de uma vez. "Aprovar e continuar" já começa a etapa seguinte.
+- Refazer uma cena enquanto as outras ainda saem.
+- A fila sobrevive ao reinício do painel.
+- Dados em SQLite, com conversão automática do `estudio.json`.
+- A etapa aberta fica no endereço da página: F5 e links da fila caem no lugar certo.
+- Os testes não abrem mais os dados reais.
+- 119 testes de backend. Não testado com os motores reais.
+
 ## 0.6.0 — Fase 1: pipeline ligado e prévias
 - Prévia de imagens, áudios, legendas, clipes, vídeo e capa; cada arquivo aparece assim que fica pronto.
 - Refazer só uma cena ou bloco, 3 variações de imagem e escolha da tomada.

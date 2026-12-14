@@ -83,3 +83,15 @@ seguintes.
 
 **D-27 · Importar copia e nunca altera vídeo existente.** Só entra como aprovado o que o pipeline prova: texto pronto,
 `imagens_aprovadas.txt` ou `publicado.json`.
+
+**D-28 · Etapas dependem do que usam, não da ordem na tela.** A narração só precisa do roteiro; esperar as imagens
+deixava a placa parada entre uma aprovação e outra.
+
+**D-29 · Uma fila só para a placa.** Só com a trava em arquivo, imagens e narração juntas se revezariam a cada imagem, e
+cada troca descarrega e recarrega modelos de ~15 GB. A fila termina um trabalho antes de começar outro.
+
+**D-30 · SQLite no lugar do JSON único.** Cada passo de progresso regravava todos os vídeos. O banco guarda o mesmo
+modelo, um registro por vídeo. O JSON antigo não é apagado, mas também não é mais atualizado.
+
+**D-31 · Nada se aprova sozinho.** Lote e "Aprovar e continuar" só geram o que já está liberado. O olho do João continua
+em cada etapa.

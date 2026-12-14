@@ -27,6 +27,23 @@ ETAPAS: tuple[str, ...] = (
     "agendamento",
     "publicacao",
 )
+
+# O que cada etapa realmente precisa. Narração e imagens saem do mesmo roteiro e andam em paralelo.
+DEPENDE_DE: dict[str, tuple[str, ...]] = {
+    "ideia": (),
+    "roteiro": ("ideia",),
+    "cenas": ("roteiro",),
+    "personagens": ("cenas",),
+    "imagens": ("personagens",),
+    "animacao": ("imagens",),
+    "narracao": ("roteiro",),
+    "legendas": ("narracao",),
+    "montagem": ("animacao", "legendas"),
+    "capa": ("montagem",),
+    "revisao": ("capa",),
+    "agendamento": ("revisao",),
+    "publicacao": ("agendamento",),
+}
 ETAPAS_OPCIONAIS = frozenset({"animacao"})
 
 # Etapas que chamam um motor de IA/processamento. As demais são manuais (aprovação direta).
@@ -147,6 +164,7 @@ class Geracao(BaseModel):
     status: GeracaoStatus
     criada_em: float
     heartbeat: float
+    iniciada_em: float | None = None  # None: ainda espera a vez na fila do painel
     progresso_pct: float = 0.0
     erro: str | None = None
     fim: float | None = None
@@ -165,16 +183,22 @@ def id_video(serie: str, parte: int) -> str:
     return f"{serie}/p{parte}"
 
 
-def anterior_concluida(video: Video, etapa: str) -> bool:
-    """A primeira etapa sempre pode começar. As demais exigem a anterior aprovada ou pulada."""
-    indice = ETAPAS.index(etapa)
-    if indice == 0:
-        return True
-    anterior = ETAPAS[indice - 1]
-    registro = video.etapas.get(anterior)
-    if registro is None:
-        return False
-    return registro.pulada or registro.aprovada_em is not None
+def concluida(video: Video, etapa: str) -> bool:
+    registro = video.etapas.get(etapa)
+    return registro is not None and (registro.pulada or registro.aprovada_em is not None)
+
+
+def dependencias_em_aberto(video: Video, etapa: str) -> list[str]:
+    return [e for e in DEPENDE_DE[etapa] if not concluida(video, e)]
+
+
+def dependentes(etapa: str) -> list[str]:
+    """Todas as etapas que usam o resultado desta, direta ou indiretamente, na ordem."""
+    achadas = {etapa}
+    for e in ETAPAS:  # a ordem de ETAPAS garante que as dependências vêm antes
+        if achadas.intersection(DEPENDE_DE[e]):
+            achadas.add(e)
+    return [e for e in ETAPAS if e in achadas and e != etapa]
 
 
 def derivar_situacao(
@@ -199,7 +223,10 @@ def derivar_situacao(
     if not anterior_ok:
         return Situacao(EtapaStatus.BLOQUEADA, "Aguarda a aprovação da etapa anterior")
 
-    ultima = geracoes[0] if geracoes else None
+    # Pode haver várias ativas (refazer uma cena enquanto outras saem): vale a que está rodando.
+    ativas = [g for g in geracoes if g.status in ATIVAS]
+    rodando = [g for g in ativas if g.status == GeracaoStatus.RODANDO]
+    ultima = next(iter(rodando or ativas or geracoes), None)
     if ultima is not None and ultima.status in ATIVAS:
         if ultima.status == GeracaoStatus.NA_FILA:
             espera_min = int((agora - ultima.criada_em) // 60)

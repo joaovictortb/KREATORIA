@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { videoLink } from "../api.js";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, Vazio } from "../componentes.jsx";
 import { ETAPA_NOME } from "../rotulos.js";
@@ -17,7 +18,7 @@ export default function Erros() {
         <ul className="lista">
           {erros.dados.map((g) => (
             <li key={g.id} className="linha linha-erro">
-              <Link to={`/videos/${g.video_id.replace("/p", "/")}`}>{g.video_id}</Link>
+              <Link to={videoLink(g.video_id, g.etapa)}>{g.video_id}</Link>
               <span>{ETAPA_NOME(g.etapa)} · {g.motor}</span>
               <span className="erro-texto">{g.erro}</span>
             </li>

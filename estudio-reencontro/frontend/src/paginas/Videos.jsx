@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { chamar, ErroApi } from "../api.js";
+import { chamar, ErroApi, videoLink } from "../api.js";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, StatusBadge, Vazio } from "../componentes.jsx";
 import { ETAPA_NOME } from "../rotulos.js";
@@ -66,6 +66,21 @@ function Importar({ aoImportar }) {
   );
 }
 
+// Uma etiqueta por etapa aberta: o vídeo pode estar em mais de uma ao mesmo tempo.
+function Frentes({ video }) {
+  if (!video.frentes.length) return <StatusBadge status="concluido" />;
+  return (
+    <ul className="frentes">
+      {video.frentes.map((f) => (
+        <li key={f.etapa}>
+          <Link to={videoLink(video.id, f.etapa)}>{ETAPA_NOME(f.etapa)}</Link> <StatusBadge status={f.status} />
+          {f.motivo && <small> {f.motivo}</small>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Videos() {
   const [filtroStatus, setFiltroStatus] = useState("");
   const [busca, setBusca] = useState("");
@@ -77,6 +92,32 @@ export default function Videos() {
   if (filtroStatus) params.set("status", filtroStatus);
   if (busca) params.set("busca", busca);
   const lista = useApi(`/api/videos?${params.toString()}`);
+  const [marcados, setMarcados] = useState(() => new Set());
+  const [lote, setLote] = useState(null);
+  const [produzindo, setProduzindo] = useState(false);
+  // Só conta quem está à vista: um filtro não pode esconder um vídeo marcado.
+  const visiveis = lista.dados?.map((v) => v.id) ?? [];
+  const escolhidos = visiveis.filter((id) => marcados.has(id));
+
+  function marcar(ids, sim) {
+    const novo = new Set(marcados);
+    ids.forEach((id) => (sim ? novo.add(id) : novo.delete(id)));
+    setMarcados(novo);
+  }
+
+  async function produzir() {
+    setLote(null);
+    setProduzindo(true);
+    try {
+      setLote(await chamar("/api/producao", { metodo: "POST", corpo: { videos: escolhidos } }));
+      setMarcados(new Set());
+      lista.recarregar();
+    } catch (e) {
+      setLote({ iniciadas: [], avisos: [e.message] });
+    } finally {
+      setProduzindo(false);
+    }
+  }
 
   async function criar(evento) {
     evento.preventDefault();
@@ -137,6 +178,7 @@ export default function Videos() {
           <option value="">Todos os status</option>
           <option value="aguardando_aprovacao">Aguarda você</option>
           <option value="gerando">Gerando</option>
+          <option value="na_fila">Na fila</option>
           <option value="travada">Travada</option>
           <option value="erro">Erro</option>
           <option value="pronta_para_iniciar">Pronta</option>
@@ -148,18 +190,54 @@ export default function Videos() {
       <Erro mensagem={lista.erro} />
       {lista.dados && lista.dados.length === 0 && <Vazio>Nenhum vídeo com esses filtros.</Vazio>}
       {lista.dados && lista.dados.length > 0 && (
+        <div className="acoes">
+          <button type="button" disabled={!escolhidos.length || produzindo} onClick={produzir}>
+            Gerar o que falta{escolhidos.length > 0 && ` (${escolhidos.length})`}
+          </button>
+          <span className="mudo">Marque os vídeos. Entra na fila tudo o que já está liberado; as aprovações continuam suas.</span>
+        </div>
+      )}
+      {lote && (
+        <div role="status">
+          <p>
+            {lote.iniciadas.length
+              ? `${lote.iniciadas.length} etapa(s) na fila. Acompanhe em Ao vivo.`
+              : "Nada novo entrou na fila."}
+          </p>
+          <ul className="conferencia">
+            {lote.avisos.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {lista.dados && lista.dados.length > 0 && (
         <table className="tabela">
           <thead>
             <tr>
+              <th className="marcar">
+                <input
+                  type="checkbox"
+                  aria-label="Marcar todos"
+                  checked={escolhidos.length === visiveis.length}
+                  onChange={(e) => marcar(visiveis, e.target.checked)}
+                />
+              </th>
               <th>Vídeo</th>
-              <th>Etapa atual</th>
-              <th>Status</th>
-              <th>Motivo</th>
+              <th>Etapas abertas</th>
             </tr>
           </thead>
           <tbody>
             {lista.dados.map((v) => (
               <tr key={v.id}>
+                <td className="marcar">
+                  <input
+                    type="checkbox"
+                    aria-label={`Marcar ${v.titulo}`}
+                    checked={marcados.has(v.id)}
+                    onChange={(e) => marcar([v.id], e.target.checked)}
+                  />
+                </td>
                 <td>
                   {v.miniatura ? (
                     <img className="miniatura" src={`/api/materiais/${v.miniatura}`} alt="" loading="lazy" />
@@ -169,11 +247,9 @@ export default function Videos() {
                   <Link to={`/videos/${v.serie}/${v.parte}`}>{v.titulo}</Link>
                   <small className="mudo"> {v.id}</small>
                 </td>
-                <td>{v.etapa_atual ? ETAPA_NOME(v.etapa_atual) : "—"}</td>
                 <td>
-                  <StatusBadge status={v.status_atual} />
+                  <Frentes video={v} />
                 </td>
-                <td className="mudo">{v.motivo_atual || "—"}</td>
               </tr>
             ))}
           </tbody>

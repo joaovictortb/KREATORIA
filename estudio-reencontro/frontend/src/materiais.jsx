@@ -4,7 +4,8 @@ import { chamar, videoPath } from "./api.js";
 
 const arquivo = (id) => `/api/materiais/${id}`;
 const ITEM = { imagens: "Cena", animacao: "Cena", narracao: "Bloco", legendas: "Bloco", montagem: "Vídeo", capa: "Capa" };
-const ABERTA = ["pronta_para_iniciar", "aguardando_aprovacao", "erro", "travada"];
+// Dá para refazer um item enquanto os outros ainda saem.
+const ABERTA = ["pronta_para_iniciar", "aguardando_aprovacao", "erro", "travada", "gerando", "na_fila"];
 const VARIACOES = 3;
 
 const duracao = (s) => (s == null ? "Não medido" : `${s.toFixed(1).replace(".", ",")} s`);
@@ -121,7 +122,7 @@ function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
         </div>
       )}
 
-      {aberta && etapa !== "capa" && (
+      {aberta && !espera && etapa !== "capa" && (
         <div className="acoes">
           <button type="button" className="secundario" disabled={ocupado} onClick={() => agir("gerar", { itens: [item.alvo] })}>
             {escolhida ? "Refazer" : "Gerar"}
@@ -150,12 +151,11 @@ function Item({ etapa, item, texto, espera, aberta, ocupado, agir }) {
 export function Materiais({ video, etapa, executar, ocupado }) {
   const itens = video.materiais[etapa.etapa];
   if (!itens?.length) return null;
-  const ativa = video.gerando[etapa.etapa];
-  const naFila = ativa ? ativa.alvos.slice(ativa.entregues) : [];
+  const ativas = video.gerando[etapa.etapa] ?? [];
   const espera = (alvo) => {
-    const posicao = naFila.indexOf(alvo);
-    if (posicao < 0) return null;
-    return posicao === 0 && etapa.status === "gerando" ? "Gerando" : "Na fila";
+    const dona = ativas.find((g) => g.faltam.includes(alvo));
+    if (!dona) return null;
+    return dona.status === "rodando" && dona.faltam[0] === alvo ? "Gerando" : "Na fila";
   };
   const cenas = new Map(video.cenas.map((c) => [c.id, c]));
   const texto = (item) =>

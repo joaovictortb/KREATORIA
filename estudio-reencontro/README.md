@@ -13,17 +13,21 @@ python -m pip install -r requirements.txt
 PYTHONPATH=. python -m pytest -q          # testes
 PYTHONPATH=. python -m uvicorn app.main:app --host 127.0.0.1 --port 8769
 ```
-Dados em `dados/estudio.json`.
+Dados em `dados/estudio.db` (SQLite). Para copiar, feche o painel e copie a pasta `dados/` inteira.
+
+**Vindo da 0.6.0 ou anterior:** na primeira abertura, `dados/estudio.json` é convertido e fica intacto como cópia.
+Depois disso ele não é mais lido nem atualizado.
 
 ### Configuração (variáveis de ambiente, todas opcionais)
 | Variável | Padrão | Para quê |
 |---|---|---|
-| `ESTUDIO_DADOS` | `dados/estudio.json` | arquivo de dados; áudios e imagens ficam ao lado, em `audio/` |
+| `ESTUDIO_DADOS` | `dados/estudio.db` | arquivo de dados; áudios e imagens ficam ao lado, em `audio/` |
 | `ESTUDIO_PIPELINE` | `../studio-1445b283/reencontro` | pasta que contém o pacote `estudio` (Flux) |
 | `ESTUDIO_PYTHON_PIPELINE` | o Python do backend | Python do pipeline: Flux, LTX, narração e montagem (torch, diffusers, opencv, Pillow, requests) |
 | `ESTUDIO_VOICE_STUDIO_URL` | `http://127.0.0.1:3900` | Voice Studio |
 | `ESTUDIO_MUSICA` | `../shared/frameforge-projects/jose-egito/musica/Sad_Trio.mp3` | trilha de fundo da montagem |
 | `ESTUDIO_MODELO_WHISPER` | `../shared/whisper/...` | modelo do faster-whisper |
+| `ESTUDIO_SIMULTANEAS` | `2` | montagens, legendas e capas ao mesmo tempo (não usam a placa) |
 | `ESTUDIO_TRAVA_GPU` | `D:/caches/gpu.lock` (se a pasta existir) | trava da placa; tem de ser o mesmo arquivo do pipeline |
 | `ESTUDIO_DEMO` | desligado | `1` liga o modo demonstração |
 

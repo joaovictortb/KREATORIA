@@ -74,6 +74,7 @@ def video_na_narracao(servico):
     video.blocos = ["um", "dois"]
     for etapa in ["ideia", "roteiro", "cenas", "personagens", "imagens", "animacao"]:
         video.etapas[etapa] = EtapaRegistro(aprovada_em=1.0)
+    servico.store.salvar()
 
 
 def etapa(servico, nome):

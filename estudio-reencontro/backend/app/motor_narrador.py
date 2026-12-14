@@ -38,12 +38,12 @@ class MotorNarracao:
         self._comando = comando or [PYTHON_PIPELINE, str(PONTES / "narrar.py")]
 
     def iniciar(self, contexto: ContextoGeracao) -> None:
-        if not (contexto.narrador_id or "").endswith(".json"):
-            self._studio.iniciar(contexto)
-            return
         threading.Thread(target=self.executar, args=(contexto,), daemon=True, name="narracao-pipeline").start()
 
     def executar(self, contexto: ContextoGeracao) -> None:
+        if not (contexto.narrador_id or "").endswith(".json"):
+            self._studio.executar(contexto)
+            return
         arquivos: list[str] = []
         trabalhos = contexto.lista()
         destinos: list[Path] = []

@@ -18,6 +18,7 @@ from .dominio import ETAPAS, Cena
 from .eventos import Barramento
 from .motor_demo import RECEITAS, MotorDemo
 from .servico import MAX_VARIACOES, ErroDominio, EstudioServico, motores_padrao
+from .trava_gpu import TravaGpu
 
 FRONT_DIST = config.RAIZ / "frontend" / "dist"
 
@@ -77,6 +78,14 @@ class Escolha(BaseModel):
     material_id: str
 
 
+class Conclusao(BaseModel):
+    continuar: bool = False
+
+
+class PedidoProducao(BaseModel):
+    videos: list[str] = Field(min_length=1, max_length=500)
+
+
 class PedidoImportacao(BaseModel):
     serie: Serie
 
@@ -99,6 +108,7 @@ def _servico_padrao() -> EstudioServico:
         Barramento(inicio=int(time.time() * 1000)),
         motores=motores,
         pasta_audio=config.DADOS.parent / "audio",
+        dono_placa=TravaGpu(config.TRAVA_GPU).dono,
     )
 
 
@@ -108,10 +118,10 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def ciclo(_app: FastAPI) -> AsyncIterator[None]:
-        servico.encerrar_interrompidas()
+        servico.retomar_fila()
         yield
 
-    app = FastAPI(title="Estúdio Reencontro", version="0.6.0", lifespan=ciclo)
+    app = FastAPI(title="Estúdio Reencontro", version="0.7.0", lifespan=ciclo)
     app.state.servico = servico
 
     @app.exception_handler(ErroDominio)
@@ -155,12 +165,12 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         return servico.reabrir(video_id, etapa)
 
     @app.post("/api/videos/{video_id:path}/etapas/{etapa}/aprovar")
-    def aprovar(video_id: str, etapa: str) -> dict[str, Any]:
-        return servico.aprovar(video_id, etapa)
+    def aprovar(video_id: str, etapa: str, corpo: Conclusao | None = None) -> dict[str, Any]:
+        return servico.aprovar(video_id, etapa, continuar=bool(corpo and corpo.continuar))
 
     @app.post("/api/videos/{video_id:path}/etapas/{etapa}/pular")
-    def pular(video_id: str, etapa: str) -> dict[str, Any]:
-        return servico.pular(video_id, etapa)
+    def pular(video_id: str, etapa: str, corpo: Conclusao | None = None) -> dict[str, Any]:
+        return servico.pular(video_id, etapa, continuar=bool(corpo and corpo.continuar))
 
     @app.put("/api/videos/{video_id:path}/cenas")
     def definir_cenas(video_id: str, corpo: list[CenaEntrada]) -> dict[str, Any]:
@@ -207,6 +217,19 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
     @app.post("/api/geracoes/{geracao_id}/cancelar")
     def cancelar(geracao_id: str) -> dict[str, Any]:
         return servico.cancelar_geracao(geracao_id).model_dump(mode="json")
+
+    @app.post("/api/geracoes/{geracao_id}/priorizar")
+    def priorizar(geracao_id: str) -> list[dict[str, Any]]:
+        servico.priorizar(geracao_id)
+        return servico.andamento()
+
+    @app.get("/api/producao")
+    def andamento() -> list[dict[str, Any]]:
+        return servico.andamento()
+
+    @app.post("/api/producao")
+    def produzir(pedido: PedidoProducao) -> dict[str, Any]:
+        return servico.produzir(pedido.videos)
 
     @app.get("/api/fila-aprovacao")
     def fila_aprovacao() -> list[dict[str, Any]]:

@@ -89,13 +89,13 @@ def material(client, nome, indice=0):
 
 
 def test_imagem_aparece_assim_que_fica_pronta_e_sobrevive_ao_erro(nas_imagens):
-    _, client, motor = nas_imagens
+    servico, client, motor = nas_imagens
     assert gerar(client, "imagens").status_code == 200
     motor.entregar(0)
     item = material(client, "imagens")
     assert len(item["tomadas"]) == 1
     assert client.get(f"/api/materiais/{item['escolhido']}").content == b"\x89PNG"
-    assert client.get(URL).json()["gerando"]["imagens"]["entregues"] == 1
+    assert client.get(URL).json()["gerando"]["imagens"][0]["faltam"] == [c.id for c in servico.store.videos[VID].cenas[1:]]
 
     motor.ctx.concluir("placa caiu", [])
     situacao = etapa(client, "imagens")
@@ -181,8 +181,12 @@ def test_reabrir_devolve_a_etapa_e_guarda_o_material(nas_imagens):
 def test_dados_antigos_ganham_tomadas(nas_imagens, tmp_path):
     servico, client, motor = nas_imagens
     completar(client, motor)
-    caminho = tmp_path / "estudio.json"
-    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    caminho = tmp_path / "antigo.json"
+    dados = {
+        "schema": 1,
+        "videos": {k: v.model_dump(mode="json") for k, v in servico.store.videos.items()},
+        "geracoes": {k: g.model_dump(mode="json") for k, g in servico.store.geracoes.items()},
+    }
     video, (geracao,) = dados["videos"][VID], dados["geracoes"].values()
     geracao["arquivos"] = [m["caminho"] for m in video.pop("materiais")]
     for campo in ("escolhas", "apresentacao"):

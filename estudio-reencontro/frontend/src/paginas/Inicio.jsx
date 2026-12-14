@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, Vazio } from "../componentes.jsx";
+import { Producao } from "../producao.jsx";
 import { STATUS_NOME } from "../rotulos.js";
 
 export default function Inicio() {
@@ -32,27 +33,12 @@ export default function Inicio() {
 
       <section className="kpis">
         <Kpi rotulo="Vídeos ativos" valor={totalVideos} dica="Vídeos não arquivados" />
-        <Kpi rotulo="Gerando agora" valor={ativas.length} dica="Gerações com status na fila ou rodando" />
+        <Kpi rotulo="Gerando agora" valor={ativas.filter((g) => g.status === "rodando").length} dica="Trabalhos rodando neste momento" />
         <Kpi rotulo="Aguardando você" valor={aguardando} dica="Etapas com material pronto para aprovar" />
         <Kpi rotulo="Travados" valor={travados} dica="Sem sinal do motor ou acima do limite na fila" />
       </section>
 
-      <section>
-        <h2>Gerando agora</h2>
-        {ativas.length === 0 ? (
-          <Vazio>Nada sendo gerado neste momento.</Vazio>
-        ) : (
-          <ul className="lista">
-            {ativas.map((g) => (
-              <li key={g.id} className="linha">
-                <Link to={`/videos/${g.video_id.replace("/p", "/")}`}>{g.video_id}</Link>
-                <span>{g.etapa} · {g.motor}</span>
-                <span>{g.status === "rodando" ? `${g.progresso_pct.toFixed(0)}%` : "na fila"}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <Producao />
 
       <section>
         <h2>Saúde do hardware e serviços</h2>

@@ -4,16 +4,17 @@ from __future__ import annotations
 
 import time
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any, Protocol
 
 from . import importacao, producao
 from .armazenamento import Armazenamento
-from .config import DADOS, TRAVA_GPU
+from .config import DADOS, PROCESSADOR_SIMULTANEAS, TRAVA_GPU
 from .contexto import ContextoGeracao, Trabalho
 from .dominio import (
     ATIVAS,
+    DEPENDE_DE,
     ETAPAS,
     ETAPAS_COM_VERSAO_MANUAL,
     ETAPAS_OPCIONAIS,
@@ -27,11 +28,13 @@ from .dominio import (
     Material,
     Situacao,
     Video,
-    anterior_concluida,
+    dependencias_em_aberto,
+    dependentes,
     derivar_situacao,
     id_video,
 )
 from .eventos import Barramento
+from .fila import PLACA, Fila, Pedido
 from .montagem import ErroMontagem, conferir_frases, planejar
 from .motor_flux import MotorFlux, ProcessoResidente
 from .motor_legenda import MotorWhisper
@@ -52,8 +55,28 @@ SEM_ALVO = {
     "animacao": "Nenhuma cena tem movimento: descreva o movimento de uma cena ou pule a etapa",
     "legendas": "Sem texto de narração para legendar",
 }
+NOME_ETAPA = {
+    "roteiro": "Roteiro",
+    "imagens": "Imagens",
+    "animacao": "Animação",
+    "narracao": "Narração",
+    "legendas": "Legendas",
+    "montagem": "Montagem",
+    "capa": "Capa",
+}
 PASSO_SEMENTE = 7919
 MAX_VARIACOES = 4
+NOME_RECURSO = {PLACA: "placa de vídeo"}
+# Do que mais pede atenção ao que menos pede: o status do vídeo é o da frente mais urgente.
+URGENCIA = (
+    EtapaStatus.TRAVADA,
+    EtapaStatus.ERRO,
+    EtapaStatus.AGUARDANDO,
+    EtapaStatus.GERANDO,
+    EtapaStatus.NA_FILA,
+    EtapaStatus.PRONTA,
+)
+Grupos = dict[str, dict[str, list[Geracao]]]  # vídeo -> etapa -> gerações, a mais recente primeiro
 
 
 class ErroDominio(Exception):
@@ -108,7 +131,10 @@ class EstudioServico:
         gpu: Callable[[], GpuLeitura | None] = ler_gpu,
         voice_studio: Callable[[], bool] = voice_studio_ativo,
         pasta_audio: Path = PASTA_AUDIO_PADRAO,
+        processador: int = PROCESSADOR_SIMULTANEAS,
+        dono_placa: Callable[[], str | None] = lambda: None,
     ) -> None:
+        """`dono_placa` diz qual programa segura a trava da placa, para explicar a espera na tela."""
         self.store = store
         self.bus = bus
         self.motores = motores if motores is not None else motores_padrao()
@@ -116,6 +142,8 @@ class EstudioServico:
         self._gpu = gpu
         self._voice_studio = voice_studio
         self.pasta_audio = pasta_audio
+        self._dono_placa = dono_placa
+        self.fila = Fila(store.lock, processador, ao_iniciar=self._marcar_inicio)
 
     # ---------- leitura ----------
 
@@ -132,19 +160,38 @@ class EstudioServico:
         itens = [g for g in self.store.geracoes.values() if g.video_id == video_id and g.etapa == etapa]
         return sorted(itens, key=lambda g: g.criada_em, reverse=True)
 
-    def _situacoes(self, video: Video, agora: float) -> dict[str, Situacao]:
+    def _agrupar(self, video_id: str | None = None) -> Grupos:
+        """Uma passada só por todas as gerações: a lista de vídeos não pode varrê-las a cada etapa."""
+        grupos: Grupos = {}
+        for g in sorted(self.store.geracoes.values(), key=lambda g: g.criada_em, reverse=True):
+            if video_id is None or g.video_id == video_id:
+                grupos.setdefault(g.video_id, {}).setdefault(g.etapa, []).append(g)
+        return grupos
+
+    def _situacoes(self, video: Video, agora: float, grupos: Grupos | None = None) -> dict[str, Situacao]:
+        das_etapas = (grupos if grupos is not None else self._agrupar(video.id)).get(video.id, {})
         situacoes: dict[str, Situacao] = {}
         for etapa in ETAPAS:
-            situacoes[etapa] = derivar_situacao(
+            # Etapa manual: uma falha antiga de motor não pode impedir a aprovação.
+            geracoes = das_etapas.get(etapa, []) if self._motor_da_etapa(etapa) else []
+            posicoes = []
+            for g in geracoes:
+                if g.status in ATIVAS and (lugar := self.fila.posicao(g.id)):
+                    g.heartbeat = agora  # esperar a vez na fila do painel não é silêncio do motor
+                    posicoes.append(lugar)
+            situacao = derivar_situacao(
                 registro=video.etapas.get(etapa, EtapaRegistro()),
-                anterior_ok=anterior_concluida(video, etapa),
-                # Etapa manual: uma falha antiga de motor não pode impedir a aprovação.
-                geracoes=self._geracoes_da_etapa(video.id, etapa) if self._motor_da_etapa(etapa) else [],
+                anterior_ok=not dependencias_em_aberto(video, etapa),
+                geracoes=geracoes,
                 cenas=video.cenas,
                 agora=agora,
                 total=len(producao.alvos(video, etapa)),
                 faltam=len(producao.pendentes(video, etapa)),
             )
+            if situacao.status == EtapaStatus.NA_FILA and posicoes:
+                lugar, recurso = min(posicoes)
+                situacao = Situacao(EtapaStatus.NA_FILA, f"{lugar}º na fila ({NOME_RECURSO.get(recurso, recurso)})")
+            situacoes[etapa] = situacao
         return situacoes
 
     def _etapa_atual(self, situacoes: dict[str, Situacao]) -> str | None:
@@ -153,13 +200,14 @@ class EstudioServico:
                 return etapa
         return None
 
-    def _visao(self, video: Video, agora: float) -> dict[str, Any]:
-        situacoes = self._situacoes(video, agora)
+    def _visao(self, video: Video, agora: float, grupos: Grupos | None = None) -> dict[str, Any]:
+        grupos = grupos if grupos is not None else self._agrupar(video.id)
+        situacoes = self._situacoes(video, agora, grupos)
         atual = self._etapa_atual(situacoes)
         etapas = []
         for etapa in ETAPAS:
             s = situacoes[etapa]
-            ultima = self._geracoes_da_etapa(video.id, etapa)
+            ultima = grupos.get(video.id, {}).get(etapa)
             etapas.append(
                 {
                     "etapa": etapa,
@@ -169,8 +217,12 @@ class EstudioServico:
                     "motor": self._motor_da_etapa(etapa),
                     "ultima_geracao_id": ultima[0].id if ultima else None,
                     "opcional": etapa in ETAPAS_OPCIONAIS,
+                    "depende_de": DEPENDE_DE[etapa],
                 }
             )
+        # Frentes: etapas liberadas e ainda não concluídas. Pode haver mais de uma ao mesmo tempo.
+        frentes = [e for e in etapas if e["status"] not in (*STATUS_CONCLUIDOS, EtapaStatus.BLOQUEADA)]
+        urgente = min((situacoes[e["etapa"]].status for e in frentes), key=URGENCIA.index, default=None)
         miniaturas = (producao.escolhido(video, "imagens", alvo) for alvo in producao.alvos(video, "imagens"))
         return {
             "id": video.id,
@@ -184,6 +236,8 @@ class EstudioServico:
             "etapa_atual": atual,
             "status_atual": situacoes[atual].status.value if atual else "concluido",
             "motivo_atual": situacoes[atual].motivo if atual else "",
+            "status_geral": urgente.value if urgente else "concluido",
+            "frentes": [{k: e[k] for k in ("etapa", "status", "motivo", "motor")} for e in frentes],
             "etapas": etapas,
             "cenas": [c.model_dump() for c in video.cenas],
             "miniatura": next((m.id for m in miniaturas if m), None),
@@ -191,11 +245,11 @@ class EstudioServico:
 
     def _detalhe(self, video: Video) -> dict[str, Any]:
         """Visão da página do vídeo: a da lista mais todo o material."""
-        ativas = {
-            g.etapa: {"id": g.id, "alvos": g.alvos, "entregues": sum(m.geracao_id == g.id for m in video.materiais)}
-            for g in self.store.geracoes.values()
-            if g.video_id == video.id and g.status in ATIVAS
-        }
+        ativas: dict[str, list[dict[str, Any]]] = {}
+        for g in self.store.geracoes.values():
+            if g.video_id == video.id and g.status in ATIVAS:
+                item = {"id": g.id, "status": g.status.value, "faltam": self._por_entregar(g)}
+                ativas.setdefault(g.etapa, []).append(item)
         return self._visao(video, self.agora()) | {
             "apresentacao": video.apresentacao.model_dump(exclude={"musica"}),
             "materiais": producao.visao_materiais(video),
@@ -214,6 +268,7 @@ class EstudioServico:
     ) -> list[dict[str, Any]]:
         with self.store.lock:
             agora = self.agora()
+            grupos = self._agrupar()
             saida = []
             for video in self.store.videos.values():
                 if video.arquivado != arquivado:
@@ -222,10 +277,10 @@ class EstudioServico:
                     continue
                 if busca and busca.lower() not in video.titulo.lower() and busca.lower() not in video.id:
                     continue
-                visao = self._visao(video, agora)
-                if status and visao["status_atual"] != status:
+                visao = self._visao(video, agora, grupos)
+                if status and status not in {visao["status_geral"], *(f["status"] for f in visao["frentes"])}:
                     continue
-                if etapa and visao["etapa_atual"] != etapa:
+                if etapa and etapa not in {f["etapa"] for f in visao["frentes"]}:
                     continue
                 saida.append(visao)
             return sorted(saida, key=lambda v: (v["serie"], v["parte"]))
@@ -250,20 +305,21 @@ class EstudioServico:
     def fila_aprovacao(self) -> list[dict[str, Any]]:
         with self.store.lock:
             agora = self.agora()
+            grupos = self._agrupar()
             fila = []
             for video in self.store.videos.values():
                 if video.arquivado:
                     continue
-                visao = self._visao(video, agora)
-                if visao["status_atual"] == EtapaStatus.AGUARDANDO.value:
-                    fila.append(
-                        {
-                            "video_id": video.id,
-                            "titulo": video.titulo,
-                            "etapa": visao["etapa_atual"],
-                            "motivo": visao["motivo_atual"],
-                        }
-                    )
+                for etapa, situacao in self._situacoes(video, agora, grupos).items():
+                    if situacao.status == EtapaStatus.AGUARDANDO:
+                        fila.append(
+                            {
+                                "video_id": video.id,
+                                "titulo": video.titulo,
+                                "etapa": etapa,
+                                "motivo": situacao.motivo,
+                            }
+                        )
             return fila
 
     def erros(self) -> list[dict[str, Any]]:
@@ -274,11 +330,12 @@ class EstudioServico:
     def estado(self) -> dict[str, Any]:
         with self.store.lock:
             agora = self.agora()
+            grupos = self._agrupar()
             contagem: dict[str, int] = {}
             for video in self.store.videos.values():
                 if video.arquivado:
                     continue
-                status = self._visao(video, agora)["status_atual"]
+                status = self._visao(video, agora, grupos)["status_geral"]
                 contagem[status] = contagem.get(status, 0) + 1
             ativas = [g.model_dump(mode="json") for g in self.store.geracoes.values() if g.status in ATIVAS]
         gpu = self._gpu()
@@ -291,6 +348,38 @@ class EstudioServico:
             "motores": {"voice_studio": self._voice_studio()},
         }
 
+    def andamento(self) -> list[dict[str, Any]]:
+        """O que cada recurso do computador está fazendo e quem vem depois, na ordem em que vai começar."""
+        with self.store.lock:
+            recursos = self.fila.retrato()
+            for r in recursos:
+                r["rodando"] = [self._resumo_geracao(g) for g in r["rodando"]]
+                r["esperando"] = [self._resumo_geracao(g) for g in r["esperando"]]
+        for r in recursos:
+            # Com um trabalho nosso andando, a placa é nossa: só vale perguntar quando ele está parado na trava.
+            parado = not any(g["status"] == GeracaoStatus.RODANDO for g in r["rodando"])
+            r["ocupado_por"] = self._dono_placa() if r["recurso"] == PLACA and parado else None
+        return recursos
+
+    def _resumo_geracao(self, geracao_id: str) -> dict[str, Any]:
+        g = self._geracao(geracao_id)
+        return {
+            "id": g.id,
+            "video_id": g.video_id,
+            "titulo": self._video(g.video_id).titulo,
+            "etapa": g.etapa,
+            "motor": g.motor,
+            "status": g.status.value,  # "cancelada" aqui = o motor ainda está parando
+            "progresso_pct": g.progresso_pct,
+            "total": len(g.alvos),
+            "entregues": len(g.alvos) - len(self._por_entregar(g)),
+            "iniciada_em": g.iniciada_em,
+        }
+
+    def _por_entregar(self, geracao: Geracao) -> list[str]:
+        entregues = sum(m.geracao_id == geracao.id for m in self._video(geracao.video_id).materiais)
+        return geracao.alvos[entregues:]
+
     # ---------- escrita ----------
 
     def criar_video(self, *, serie: str, parte: int, titulo: str, formatos: list[str]) -> dict[str, Any]:
@@ -300,7 +389,7 @@ class EstudioServico:
                 raise ErroDominio(409, f"Já existe o vídeo '{vid}'")
             video = Video(id=vid, serie=serie, parte=parte, titulo=titulo, formatos=formatos, criado_em=self.agora())
             self.store.videos[vid] = video
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(vid)
             return self._visao(video, self.agora())
 
@@ -316,7 +405,7 @@ class EstudioServico:
             for chave, valor in campos.items():
                 if valor is not None:
                     setattr(video, chave, valor)
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(video_id)
             return self._detalhe(video)
 
@@ -335,7 +424,16 @@ class EstudioServico:
             if situacao.status in STATUS_CONCLUIDOS:
                 raise ErroDominio(409, "Etapa já foi aprovada ou pulada. Reabra a etapa para refazer")
             if situacao.status in (EtapaStatus.GERANDO, EtapaStatus.NA_FILA):
-                raise ErroDominio(409, "Já existe uma geração ativa nesta etapa")
+                if not itens:
+                    raise ErroDominio(409, "Já existe uma geração ativa nesta etapa")
+                a_caminho = {
+                    alvo
+                    for g in self._geracoes_da_etapa(video_id, etapa)
+                    if g.status in ATIVAS
+                    for alvo in self._por_entregar(g)
+                }
+                if a_caminho.intersection(itens):
+                    raise ErroDominio(409, "Este item já está sendo gerado ou na fila")
 
             trabalhos = self._trabalhos(video, etapa, itens, variacoes)
             if etapa == "montagem":
@@ -359,26 +457,90 @@ class EstudioServico:
                 alvos=[t.alvo for t in trabalhos],
             )
             self.store.geracoes[geracao.id] = geracao
-            motor = self.motores.get(geracao.motor)
-            try:
-                if motor is None:
-                    raise RuntimeError(f"Motor '{geracao.motor}' não registrado")
-                motor.iniciar(self._contexto(video, geracao, trabalhos))
-            except Exception as exc:  # noqa: BLE001 - o motor não pôde começar: registra o erro, não derruba a API
-                geracao.status = GeracaoStatus.ERRO
-                geracao.erro = str(exc)
-                geracao.fim = self.agora()
-            self.store.salvar()
+            self.store.salvar(geracao)
             self.bus.publicar("geracao.criada", geracao.model_dump(mode="json"))
-            if geracao.status == GeracaoStatus.ERRO:
-                self.bus.publicar("erro.novo", geracao.model_dump(mode="json"))
+            self._enfileirar(video, geracao, trabalhos)
             self._publicar_video(video_id)
             return geracao
 
-    def encerrar_interrompidas(self) -> int:
-        """No início do backend, nenhum motor está trabalhando: o que consta como ativo foi interrompido."""
+    def _enfileirar(self, video: Video, geracao: Geracao, trabalhos: list[Trabalho]) -> None:
+        motor = self.motores.get(geracao.motor)
+        if motor is None:
+            self.concluir_geracao(geracao.id, erro=f"Motor '{geracao.motor}' não registrado")
+            return
+        contexto = self._contexto(video, geracao, trabalhos)
+        self.fila.entrar(Pedido(gid=geracao.id, motor_nome=geracao.motor, motor=motor, contexto=contexto))
+
+    def _marcar_inicio(self, geracao_id: str) -> None:
+        geracao = self._geracao(geracao_id)
+        geracao.iniciada_em = geracao.heartbeat = self.agora()
+        self.store.salvar(geracao)
+
+    def produzir(self, video_ids: list[str]) -> dict[str, Any]:
+        """Põe na fila tudo o que já pode ser gerado nos vídeos pedidos, sem passar por cima de aprovação."""
+        iniciadas, avisos = [], []
+        for video_id in dict.fromkeys(video_ids):
+            with self.store.lock:
+                feitas, notas = self._iniciar_possiveis(self._video(video_id), ETAPAS)
+            iniciadas += feitas
+            avisos += [f"{video_id}: {n}" for n in notas]
+        return {"iniciadas": iniciadas, "avisos": avisos}
+
+    def _iniciar_possiveis(self, video: Video, etapas: Iterable[str]) -> tuple[list[dict[str, str]], list[str]]:
+        iniciadas, avisos = [], []
+        for etapa, situacao in self._situacoes(video, self.agora()).items():
+            if etapa not in etapas or situacao.status not in (EtapaStatus.PRONTA, EtapaStatus.ERRO):
+                continue
+            if self._motor_da_etapa(etapa) is None:
+                continue
+            try:
+                geracao = self.gerar(video.id, etapa)
+            except ErroDominio as exc:
+                avisos.append(f"{NOME_ETAPA[etapa]}: {exc.mensagem}")
+                continue
+            if geracao.status == GeracaoStatus.ERRO:
+                avisos.append(f"{NOME_ETAPA[etapa]}: {geracao.erro}")
+            else:
+                iniciadas.append({"video_id": video.id, "etapa": etapa})
+        return iniciadas, avisos
+
+    def priorizar(self, geracao_id: str) -> None:
         with self.store.lock:
-            ativas = [g for g in self.store.geracoes.values() if g.status in ATIVAS]
+            geracao = self._geracao(geracao_id)
+            if not self.fila.priorizar(geracao_id):
+                raise ErroDominio(409, "Esta geração não está mais esperando na fila")
+            self._publicar_video(geracao.video_id)
+
+    def retomar_fila(self) -> None:
+        """No início do backend: encerra o que parou no meio e devolve à fila o que só esperava a vez."""
+        self.encerrar_interrompidas()
+        with self.store.lock:
+            esperando = [g for g in self.store.geracoes.values() if g.status in ATIVAS and not self.fila.posicao(g.id)]
+            for geracao in sorted(esperando, key=lambda g: g.criada_em):
+                try:
+                    video = self._video(geracao.video_id)
+                    unicos = list(dict.fromkeys(geracao.alvos))
+                    variacoes = len(geracao.alvos) // max(1, len(unicos))
+                    # Um item removido depois do pedido não pode derrubar os outros.
+                    vivos = [a for a in unicos if a in producao.alvos(video, geracao.etapa)]
+                    if unicos and not vivos:
+                        raise ErroDominio(409, "Os itens deste pedido não existem mais")
+                    trabalhos = self._trabalhos(video, geracao.etapa, vivos or None, variacoes)
+                except ErroDominio as exc:
+                    self.concluir_geracao(geracao.id, erro=exc.mensagem)
+                    continue
+                geracao.alvos = [t.alvo for t in trabalhos]
+                geracao.heartbeat = self.agora()
+                self._enfileirar(video, geracao, trabalhos)
+
+    def encerrar_interrompidas(self) -> int:
+        """No início do backend, nenhum motor está trabalhando: o que já tinha começado foi interrompido."""
+        with self.store.lock:
+            ativas = [
+                g
+                for g in self.store.geracoes.values()
+                if g.status in ATIVAS and (g.iniciada_em is not None or g.status == GeracaoStatus.RODANDO)
+            ]
             for geracao in ativas:
                 geracao.status = GeracaoStatus.ERRO
                 geracao.erro = "O painel foi reiniciado durante a geração. Use Repetir."
@@ -392,6 +554,8 @@ class EstudioServico:
             if geracao.status in ATIVAS:
                 geracao.status = GeracaoStatus.CANCELADA
                 geracao.fim = self.agora()
+                self.store.salvar(geracao)
+                self.fila.sair(geracao.id)
                 self.bus.publicar("geracao.fim", geracao.model_dump(mode="json"))
 
     def registrar_sinal(self, geracao_id: str) -> None:
@@ -410,7 +574,7 @@ class EstudioServico:
             geracao.status = GeracaoStatus.RODANDO
             geracao.progresso_pct = max(0.0, min(100.0, pct))
             geracao.heartbeat = self.agora()
-            self.store.salvar()
+            self.store.salvar(geracao)
             self.bus.publicar("geracao.progresso", {"id": geracao.id, "pct": geracao.progresso_pct})
             return geracao
 
@@ -436,7 +600,7 @@ class EstudioServico:
             )
             video.materiais.append(material)
             video.escolhas.pop(f"{geracao.etapa}:{alvo}", None)
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(video.id)
             return material
 
@@ -452,7 +616,7 @@ class EstudioServico:
             if material_id not in {m.id for m in producao.tomadas(video, etapa, alvo)}:
                 raise ErroDominio(404, "Esta tomada não é deste item")
             video.escolhas[f"{etapa}:{alvo}"] = material_id
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(video_id)
             return self._detalhe(video)
 
@@ -464,13 +628,13 @@ class EstudioServico:
             registro = video.etapas.get(etapa)
             if registro is None or not (registro.aprovada_em is not None or registro.pulada):
                 raise ErroDominio(409, "A etapa não está aprovada nem pulada")
-            seguintes = ETAPAS[ETAPAS.index(etapa) :]
+            seguintes = [etapa, *dependentes(etapa)]
             if any(g.status in ATIVAS for e in seguintes for g in self._geracoes_da_etapa(video_id, e)):
-                raise ErroDominio(409, "Há uma geração em andamento numa etapa seguinte. Cancele antes de reabrir")
+                raise ErroDominio(409, "Há uma geração em andamento numa etapa que depende desta. Cancele antes")
             for e in seguintes:
                 if e == etapa or not (e in video.etapas and video.etapas[e].pulada):
                     video.etapas.pop(e, None)
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(video_id)
             return self._detalhe(video)
 
@@ -500,7 +664,7 @@ class EstudioServico:
                 if video.id in self.store.videos:
                     continue
                 self.store.videos[video.id] = video
-                self.store.salvar()
+                self.store.salvar(video)
                 self._publicar_video(video.id)
             importados.append(video.id)
             avisos += [f"Parte {parte}: {n}" for n in notas]
@@ -531,7 +695,8 @@ class EstudioServico:
                 geracao.progresso_pct = 100.0
                 geracao.arquivos = [self._relativo(a) for a in (arquivos or [])]
                 self._registrar_nao_entregues(geracao)
-            self.store.salvar()
+            self.store.salvar(geracao, self._video(geracao.video_id))
+            self.fila.sair(geracao.id)
             evento = "erro.novo" if erro else "geracao.fim"
             self.bus.publicar(evento, geracao.model_dump(mode="json"))
             self._publicar_video(geracao.video_id)
@@ -544,12 +709,14 @@ class EstudioServico:
                 raise ErroDominio(409, "Só é possível cancelar gerações ativas")
             geracao.status = GeracaoStatus.CANCELADA
             geracao.fim = self.agora()
-            self.store.salvar()
+            self.store.salvar(geracao)
+            self.fila.sair(geracao.id)
             self.bus.publicar("geracao.fim", geracao.model_dump(mode="json"))
             self._publicar_video(geracao.video_id)
             return geracao
 
-    def aprovar(self, video_id: str, etapa: str) -> dict[str, Any]:
+    def aprovar(self, video_id: str, etapa: str, *, continuar: bool = False) -> dict[str, Any]:
+        """`continuar`: já põe na fila as etapas que esta aprovação liberou."""
         with self.store.lock:
             video = self._video(video_id)
             self._validar_etapa(etapa)
@@ -564,20 +731,27 @@ class EstudioServico:
             registro = video.etapas.get(etapa, EtapaRegistro())
             registro.aprovada_em = self.agora()
             video.etapas[etapa] = registro
-            self.store.salvar()
-            self._publicar_video(video_id)
-            return self._visao(video, self.agora())
+            return self._depois_de_concluir(video, etapa, continuar)
 
-    def pular(self, video_id: str, etapa: str) -> dict[str, Any]:
+    def _depois_de_concluir(self, video: Video, etapa: str, continuar: bool) -> dict[str, Any]:
+        self.store.salvar(video)
+        liberadas = [e for e in ETAPAS if etapa in DEPENDE_DE[e] and not dependencias_em_aberto(video, e)]
+        iniciadas, avisos = self._iniciar_possiveis(video, liberadas) if continuar else ([], [])
+        self._publicar_video(video.id)
+        visao = self._visao(video, self.agora())
+        abertas = [f["etapa"] for f in visao["frentes"]]
+        # A tela acompanha o ramo em que o João estava (narração -> legendas), não a primeira etapa aberta.
+        proxima = next((e for e in liberadas if e in abertas), visao["etapa_atual"])
+        return visao | {"proxima": proxima, "iniciadas": iniciadas, "avisos": avisos}
+
+    def pular(self, video_id: str, etapa: str, *, continuar: bool = False) -> dict[str, Any]:
         with self.store.lock:
             video = self._video(video_id)
             self._validar_etapa(etapa)
             if etapa not in ETAPAS_OPCIONAIS:
                 raise ErroDominio(409, f"A etapa '{etapa}' não pode ser pulada")
             video.etapas[etapa] = EtapaRegistro(pulada=True)
-            self.store.salvar()
-            self._publicar_video(video_id)
-            return self._visao(video, self.agora())
+            return self._depois_de_concluir(video, etapa, continuar)
 
     # ---------- auxiliares ----------
 
@@ -699,7 +873,7 @@ class EstudioServico:
             for cena in cenas:
                 cena.id = cena.id or uuid.uuid4().hex[:8]
             video.cenas = sorted(cenas, key=lambda c: c.n)
-            self.store.salvar()
+            self.store.salvar(video)
             self._publicar_video(video_id)
             return self._detalhe(video)
 
