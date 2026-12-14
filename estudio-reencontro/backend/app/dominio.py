@@ -137,6 +137,30 @@ class Apresentacao(BaseModel):
     musica: str = ""  # vazio = ESTUDIO_MUSICA
 
 
+class Visual(BaseModel):
+    """Aparência do vídeo. Os valores padrão são o formato aprovado do pipeline, sem nenhuma troca."""
+
+    imagem: str = ""  # estilo da pintura, em inglês; vazio = o que já está no prompt de cada cena
+    cor_destaque: str = "#F0C46A"
+    cor_texto: str = "#FFFAF0"
+    fonte: str = "padrao"  # "padrao" (gancho em Cinzel, títulos em Georgia) | "cinzel" | "georgia" | "segoe"
+    legenda: float = 1.0  # tamanho da legenda em relação ao padrão
+    fusao: float = 0.45  # segundos de passagem entre as cenas
+    musica_lufs: float = -30.0
+
+
+class Estilo(BaseModel):
+    """Modelo reaproveitável. Aplicar copia os valores: mudar o modelo depois não mexe em vídeo nenhum sozinho."""
+
+    id: str
+    nome: str
+    criado_em: float = 0.0
+    visual: Visual = Field(default_factory=Visual)
+    camera: str = "pan"
+    intervalo_blocos: float = 1.0
+    narrador_id: str | None = None  # None = cada vídeo mantém a sua voz
+
+
 class Video(BaseModel):
     id: str
     serie: str
@@ -150,6 +174,8 @@ class Video(BaseModel):
     cenas: list[Cena] = Field(default_factory=list)
     blocos: list[str] = Field(default_factory=list)  # texto de narração, um item por bloco
     apresentacao: Apresentacao = Field(default_factory=Apresentacao)
+    visual: Visual = Field(default_factory=Visual)
+    estilo_id: str | None = None  # de onde veio o visual
     materiais: list[Material] = Field(default_factory=list)
     escolhas: dict[str, str] = Field(default_factory=dict)  # "etapa:alvo" -> id do material
 

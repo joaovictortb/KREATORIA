@@ -13,8 +13,9 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, StringConstraints
 
 from . import config
+from .amostra import QUADROS
 from .armazenamento import Armazenamento
-from .dominio import ETAPAS, Cena
+from .dominio import ETAPAS, Cena, Visual
 from .eventos import Barramento
 from .motor_demo import RECEITAS, MotorDemo
 from .servico import MAX_VARIACOES, ErroDominio, EstudioServico, motores_padrao
@@ -39,6 +40,7 @@ class CriarVideo(BaseModel):
     parte: int = Field(ge=1, le=999)
     titulo: str = Field(min_length=1, max_length=200)
     formatos: list[Formato] = Field(default_factory=lambda: ["9:16"], min_length=1)
+    estilo_id: str | None = None
 
 
 Bloco = Annotated[str, StringConstraints(min_length=1, max_length=2000)]
@@ -86,6 +88,29 @@ class PedidoProducao(BaseModel):
     videos: list[str] = Field(min_length=1, max_length=500)
 
 
+Cor = Annotated[str, StringConstraints(pattern=r"^#[0-9a-fA-F]{6}$")]
+
+
+class VisualEntrada(BaseModel):
+    """Limites em que o render aprovado continua legível e sem erro."""
+
+    imagem: str = Field(default="", max_length=600)
+    cor_destaque: Cor
+    cor_texto: Cor
+    fonte: Literal["padrao", "cinzel", "georgia", "segoe"]
+    legenda: float = Field(ge=0.8, le=1.2)
+    fusao: float = Field(ge=0.1, le=1.5)
+    musica_lufs: float = Field(ge=-40, le=-22)
+
+
+class EstiloEntrada(BaseModel):
+    nome: str = Field(min_length=1, max_length=60, pattern=r"\S")
+    visual: VisualEntrada
+    camera: Literal["pan", "profundidade"]
+    intervalo_blocos: float = Field(ge=0, le=5)
+    narrador_id: str | None = None
+
+
 class PedidoImportacao(BaseModel):
     serie: Serie
 
@@ -121,7 +146,7 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
         servico.retomar_fila()
         yield
 
-    app = FastAPI(title="Estúdio Reencontro", version="0.8.0", lifespan=ciclo)
+    app = FastAPI(title="Estúdio Reencontro", version="0.9.0", lifespan=ciclo)
     app.state.servico = servico
 
     @app.exception_handler(ErroDominio)
@@ -205,6 +230,38 @@ def criar_app(servico: EstudioServico | None = None) -> FastAPI:
     @app.get("/api/narradores")
     def listar_narradores() -> list[dict[str, Any]]:
         return servico.narradores()
+
+    @app.get("/api/estilos")
+    def listar_estilos() -> list[dict[str, Any]]:
+        return servico.listar_estilos()
+
+    @app.post("/api/estilos", status_code=201)
+    def criar_estilo(corpo: EstiloEntrada) -> dict[str, Any]:
+        return servico.salvar_estilo(None, **corpo.model_dump())
+
+    @app.put("/api/estilos/{estilo_id}")
+    def alterar_estilo(estilo_id: str, corpo: EstiloEntrada) -> dict[str, Any]:
+        return servico.salvar_estilo(estilo_id, **corpo.model_dump())
+
+    @app.delete("/api/estilos/{estilo_id}", status_code=204)
+    def apagar_estilo(estilo_id: str) -> None:
+        servico.apagar_estilo(estilo_id)
+
+    @app.post("/api/estilos/{estilo_id}/aplicar")
+    def aplicar_estilo(estilo_id: str, corpo: PedidoProducao) -> dict[str, Any]:
+        return servico.aplicar_estilo(estilo_id, corpo.videos)
+
+    @app.post("/api/amostras")
+    def fazer_amostra(corpo: VisualEntrada) -> dict[str, Any]:
+        chave = servico.fazer_amostra(Visual(**corpo.model_dump()))
+        return {"quadros": [f"/api/amostras/{chave}/{n}" for n in range(1, QUADROS + 1)]}
+
+    @app.get("/api/amostras/{chave}/{n}")
+    def quadro_da_amostra(chave: str, n: int) -> FileResponse:
+        arquivo = servico.amostras.quadro(chave, n)
+        if arquivo is None:
+            raise HTTPException(status_code=404, detail="Amostra não encontrada")
+        return FileResponse(arquivo, media_type="image/jpeg")
 
     @app.get("/api/importacao")
     def series_do_pipeline() -> list[dict[str, Any]]:

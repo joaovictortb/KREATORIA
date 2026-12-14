@@ -104,3 +104,12 @@ motor. Com menos de 3, "não medido". "Faltam X min" seria estimativa, proibida 
 
 **D-34 · Erro resolvido sai da lista.** Contar falhas antigas para sempre fazia o número perder o sentido. O histórico
 continua acessível.
+
+**D-35 · Estilo é cópia, não ligação.** Aplicar copia os valores para o vídeo. Editar ou apagar o modelo não muda vídeo
+nenhum; a página mostra quantos estão diferentes e oferece aplicar de novo. Nada é refeito nem reaberto sozinho.
+
+**D-36 · O render aprovado não é editado.** `pontes/visual.py` troca constantes e fontes do `render_jose` só no processo
+da montagem. Com o visual padrão, nem isso acontece. Um teste roda contra o módulo real e acusa se ele mudar.
+
+**D-37 · O estilo substitui o final do prompt.** Os prompts do pipeline terminam em "epic biblical oil painting…".
+Somar outro estilo daria ordens contrárias ao modelo, então esse final sai quando o estilo define a pintura.

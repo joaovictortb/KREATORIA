@@ -11,7 +11,8 @@ import hashlib
 import json
 from typing import Any
 
-from .dominio import Cena, Material, Video
+from .dominio import Cena, Material, Video, Visual
+from .estilos import prompt_final
 
 ALVO_UNICO = "1"
 ETAPAS_COM_MATERIAL = ("imagens", "animacao", "narracao", "legendas", "montagem", "capa")
@@ -60,7 +61,7 @@ def texto_do_alvo(video: Video, etapa: str, alvo: str) -> str:
     cena = cena_por_id(video, alvo)
     if cena is None:
         return ""
-    return cena.movimento if etapa == "animacao" else cena.prompt
+    return cena.movimento if etapa == "animacao" else prompt_final(cena.prompt, video.visual.imagem)
 
 
 def clipe_da_cena(video: Video, cena_id: str) -> Material | None:
@@ -91,7 +92,11 @@ def origem(video: Video, etapa: str, alvo: str) -> str:
             [b, _id(escolhido(video, "narracao", str(i))), _id(escolhido(video, "legendas", str(i)))]
             for i, b in enumerate(video.blocos, 1)
         ]
-        return _resumo(alvo, video.titulo, a.model_dump(), cenas, falas)
+        # O estilo da pintura já conta pelas imagens escolhidas. Visual padrão fica fora do resumo: vídeos
+        # montados antes de existirem estilos continuam valendo.
+        visual = video.visual.model_dump(exclude={"imagem"})
+        extra = [visual] if visual != Visual().model_dump(exclude={"imagem"}) else []
+        return _resumo(alvo, video.titulo, a.model_dump(), cenas, falas, *extra)
     return _resumo(_id(escolhido(video, "montagem", video.formatos[0])))
 
 
@@ -134,6 +139,16 @@ def pendentes(video: Video, etapa: str) -> list[str]:
         if material is None or (etapa in EXIGEM_ATUAL and not atualizada(video, etapa, alvo, material)):
             faltam.append(alvo)
     return faltam
+
+
+def desatualizadas(video: Video) -> set[str]:
+    """Etapas com alguma tomada em uso feita com dados que já mudaram."""
+    return {
+        etapa
+        for etapa in ETAPAS_COM_MATERIAL
+        for alvo in alvos(video, etapa)
+        if (m := escolhido(video, etapa, alvo)) and not atualizada(video, etapa, alvo, m)
+    }
 
 
 def visao_materiais(video: Video) -> dict[str, list[dict[str, Any]]]:

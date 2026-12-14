@@ -1,4 +1,4 @@
-"""Persistência em SQLite (um registro por vídeo e por geração), com cópia viva em memória.
+"""Persistência em SQLite (um registro por vídeo, geração e estilo), com cópia viva em memória.
 
 Cada gravação escreve só o que mudou. Com um único JSON, cada passo de progresso regravava tudo.
 Dados da 0.6.0 e anteriores (`estudio.json`) são convertidos na primeira abertura; o JSON fica como cópia.
@@ -14,11 +14,12 @@ from collections.abc import Iterable
 from pathlib import Path
 
 from . import producao
-from .dominio import Geracao, Material, Video
+from .dominio import Estilo, Geracao, Material, Video
 
 SCHEMA_JSON = 1  # formato do arquivo antigo
 SCHEMA_VERSAO = 1  # formato do banco (PRAGMA user_version; 0 = banco novo ou conversão interrompida)
-TABELAS = {Video: "videos", Geracao: "geracoes"}
+TABELAS = {Video: "videos", Geracao: "geracoes", Estilo: "estilos"}
+Item = Video | Geracao | Estilo
 
 
 class Armazenamento:
@@ -29,6 +30,7 @@ class Armazenamento:
         self.lock = threading.RLock()
         self.videos: dict[str, Video] = {}
         self.geracoes: dict[str, Geracao] = {}
+        self.estilos: dict[str, Estilo] = {}
         self._gravado: dict[tuple[str, str], str] = {}  # último texto gravado, para pular o que não mudou
         self.caminho.parent.mkdir(parents=True, exist_ok=True)
         self._db = sqlite3.connect(self.caminho, check_same_thread=False, timeout=30)
@@ -43,12 +45,22 @@ class Armazenamento:
             return
         if versao != SCHEMA_VERSAO:
             raise RuntimeError(f"Schema desconhecido em {self.caminho}: {versao!r}")
-        for chave, texto in self._db.execute("SELECT id, dados FROM videos ORDER BY json_extract(dados, '$.criado_em')"):
+        em_ordem = "SELECT id, dados FROM videos ORDER BY json_extract(dados, '$.criado_em')"
+        for chave, texto in self._db.execute(em_ordem):
             self.videos[chave] = Video.model_validate_json(texto)
             self._gravado["videos", chave] = texto
         for chave, texto in self._db.execute("SELECT id, dados FROM geracoes"):
             self.geracoes[chave] = Geracao.model_validate_json(texto)
             self._gravado["geracoes", chave] = texto
+        with self._db:
+            self._criar_tabelas()  # bancos da 0.7 e 0.8 ainda não têm a de estilos
+        for chave, texto in self._db.execute("SELECT id, dados FROM estilos"):
+            self.estilos[chave] = Estilo.model_validate_json(texto)
+            self._gravado["estilos", chave] = texto
+
+    def _criar_tabelas(self) -> None:
+        for tabela in TABELAS.values():
+            self._db.execute(f"CREATE TABLE IF NOT EXISTS {tabela} (id TEXT PRIMARY KEY, dados TEXT NOT NULL)")
 
     def _criar(self) -> None:
         """Cria as tabelas e converte o JSON antigo. Tudo ou nada: se falhar no meio, a próxima abertura refaz."""
@@ -61,8 +73,7 @@ class Armazenamento:
             self._completar_dados_antigos()
         with self._db:
             self._db.execute("BEGIN IMMEDIATE")
-            for tabela in TABELAS.values():
-                self._db.execute(f"CREATE TABLE IF NOT EXISTS {tabela} (id TEXT PRIMARY KEY, dados TEXT NOT NULL)")
+            self._criar_tabelas()
             novos = self._escrever([*self.videos.values(), *self.geracoes.values()])
             self._db.execute(f"PRAGMA user_version = {SCHEMA_VERSAO}")
         self._gravado |= novos
@@ -89,13 +100,21 @@ class Armazenamento:
                     )
                 )
 
-    def salvar(self, *itens: Video | Geracao) -> None:
+    def salvar(self, *itens: Item) -> None:
         """Chamar com `self.lock` preso. Sem argumentos, confere e grava tudo o que mudou."""
         with self._db:
-            novos = self._escrever(itens or [*self.videos.values(), *self.geracoes.values()])
+            novos = self._escrever(
+                itens or [*self.videos.values(), *self.geracoes.values(), *self.estilos.values()]
+            )
         self._gravado |= novos  # só depois de confirmado no disco
 
-    def _escrever(self, itens: Iterable[Video | Geracao]) -> dict[tuple[str, str], str]:
+    def apagar_estilo(self, estilo_id: str) -> None:
+        with self._db:
+            self._db.execute("DELETE FROM estilos WHERE id = ?", (estilo_id,))
+        self.estilos.pop(estilo_id, None)
+        self._gravado.pop(("estilos", estilo_id), None)
+
+    def _escrever(self, itens: Iterable[Item]) -> dict[tuple[str, str], str]:
         novos = {}
         for item in itens:
             tabela, texto = TABELAS[type(item)], item.model_dump_json()

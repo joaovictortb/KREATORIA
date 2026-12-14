@@ -16,7 +16,7 @@ from typing import Any
 
 from . import producao
 from .config import MUSICA
-from .dominio import Cena, Video
+from .dominio import Cena, Video, Visual
 
 CHAMADA_PADRAO = "Manda para quem precisa ouvir isso hoje."
 
@@ -90,6 +90,7 @@ class Plano:
     blocos: list[dict[str, Any]]
     imagens: dict[int, Path]
     clipes: dict[int, Path]
+    visual: dict[str, Any] | None = None  # None = o visual do pipeline, sem tocar em nada
 
 
 def _musica(video: Video) -> Path:
@@ -168,6 +169,7 @@ def planejar(video: Video, base: Path) -> Plano:
         blocos=blocos,
         imagens=imagens,
         clipes=clipes,
+        visual=video.visual.model_dump() if video.visual != Visual() else None,
     )
 
 
@@ -199,6 +201,8 @@ def escrever_pasta(plano: Plano, pasta: Path, parte: int) -> None:
     gravar(pasta / "serie.json", plano.serie)
     gravar(pasta / f"cenas_p{parte}.json", plano.cenas)
     gravar(saida / "tempos_blocos.json", plano.blocos)
+    if plano.visual:
+        gravar(pasta / "visual.json", plano.visual)
     (pasta / "roteiro" / f"parte{parte}.md").write_text(plano.roteiro, encoding="utf-8")
     for n, arquivo in plano.imagens.items():
         _trazer(arquivo, saida / "img" / f"cena{n:02d}_v.png")

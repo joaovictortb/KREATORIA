@@ -3,9 +3,10 @@ import { Link } from "react-router-dom";
 import { chamar, ErroApi, videoLink } from "../api.js";
 import { useApi } from "../useApi.js";
 import { Carregando, Erro, Frentes, Vazio } from "../componentes.jsx";
+import { aplicarEstilo, OpcoesDeEstilo, useEstilos } from "../estilos.jsx";
 
 const CHAVE_MODO = "videos-modo";
-const FORM_VAZIO = { serie: "", parte: 1, titulo: "" };
+const FORM_VAZIO = { serie: "", parte: 1, titulo: "", estilo: "" };
 
 // Séries já feitas no pipeline, para trazer com imagens, áudios e textos.
 function Importar({ aoImportar }) {
@@ -140,6 +141,8 @@ export default function Videos() {
   const lista = useApi(`/api/videos?${params.toString()}`);
   const [marcados, setMarcados] = useState(() => new Set());
   const [lote, setLote] = useState(null);
+  const estilos = useEstilos();
+  const [estilo, setEstilo] = useState("");
   const [produzindo, setProduzindo] = useState(false);
   // Só conta quem está à vista: um filtro não pode esconder um vídeo marcado.
   const visiveis = lista.dados?.map((v) => v.id) ?? [];
@@ -156,18 +159,29 @@ export default function Videos() {
     setMarcados(novo);
   }
 
-  async function produzir() {
+  async function noLote(acao) {
     setLote(null);
     setProduzindo(true);
     try {
-      setLote(await chamar("/api/producao", { metodo: "POST", corpo: { videos: escolhidos } }));
+      setLote(await acao());
       setMarcados(new Set());
       lista.recarregar();
     } catch (e) {
-      setLote({ iniciadas: [], avisos: [e.message] });
+      setLote({ resumo: "Não deu certo.", avisos: [e.message] });
     } finally {
       setProduzindo(false);
     }
+  }
+
+  async function produzir() {
+    const r = await chamar("/api/producao", { metodo: "POST", corpo: { videos: escolhidos } });
+    const n = r.iniciadas.length;
+    return { resumo: n ? `${n} etapa(s) na fila. Acompanhe em Ao vivo.` : "Nada novo entrou na fila.", avisos: r.avisos };
+  }
+
+  async function trocarEstilo() {
+    const r = await aplicarEstilo(estilo, escolhidos);
+    return { resumo: `Estilo aplicado em ${r.aplicados.length} vídeo(s).`, avisos: r.avisos };
   }
 
   async function criar(evento) {
@@ -177,7 +191,7 @@ export default function Videos() {
     try {
       await chamar("/api/videos", {
         metodo: "POST",
-        corpo: { serie: form.serie.trim(), parte: Number(form.parte), titulo: form.titulo.trim() },
+        corpo: { serie: form.serie.trim(), parte: Number(form.parte), titulo: form.titulo.trim(), estilo_id: form.estilo || null },
       });
       setForm(FORM_VAZIO);
       lista.recarregar();
@@ -216,6 +230,15 @@ export default function Videos() {
           required
           maxLength={200}
         />
+        <select
+          aria-label="Estilo"
+          title="Sem escolher, uma parte nova usa o estilo e a voz da parte anterior da série"
+          value={form.estilo}
+          onChange={(e) => setForm({ ...form, estilo: e.target.value })}
+        >
+          <option value="">Estilo: igual ao da série</option>
+          <OpcoesDeEstilo estilos={estilos.dados} />
+        </select>
         <button type="submit" disabled={enviando}>
           {enviando ? "Criando…" : "Novo vídeo"}
         </button>
@@ -249,19 +272,27 @@ export default function Videos() {
       {lista.dados && lista.dados.length === 0 && <Vazio>Nenhum vídeo com esses filtros.</Vazio>}
       {lista.dados && lista.dados.length > 0 && (
         <div className="acoes">
-          <button type="button" disabled={!escolhidos.length || produzindo} onClick={produzir}>
+          <button type="button" disabled={!escolhidos.length || produzindo} onClick={() => noLote(produzir)}>
             Gerar o que falta{escolhidos.length > 0 && ` (${escolhidos.length})`}
+          </button>
+          <select aria-label="Estilo para os marcados" value={estilo} onChange={(e) => setEstilo(e.target.value)}>
+            <option value="">Escolha um estilo</option>
+            <OpcoesDeEstilo estilos={estilos.dados} />
+          </select>
+          <button
+            type="button"
+            className="secundario"
+            disabled={!escolhidos.length || !estilo || produzindo}
+            onClick={() => noLote(trocarEstilo)}
+          >
+            Aplicar estilo
           </button>
           <span className="mudo">Marque os vídeos. Entra na fila tudo o que já está liberado; as aprovações continuam suas.</span>
         </div>
       )}
       {lote && (
         <div role="status">
-          <p>
-            {lote.iniciadas.length
-              ? `${lote.iniciadas.length} etapa(s) na fila. Acompanhe em Ao vivo.`
-              : "Nada novo entrou na fila."}
-          </p>
+          <p>{lote.resumo}</p>
           <ul className="conferencia">
             {lote.avisos.map((a) => (
               <li key={a}>{a}</li>

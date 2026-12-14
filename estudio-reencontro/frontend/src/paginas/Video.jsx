@@ -2,6 +2,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import { videoPath } from "../api.js";
 import { Carregando, Erro, StageRail } from "../componentes.jsx";
 import { EditorApresentacao, EditorCenas, EditorRoteiro, SeletorNarrador } from "../editores.jsx";
+import { EstiloDoVideo } from "../estilos.jsx";
 import { PainelEtapa } from "../etapa.jsx";
 import { ETAPA_NOME } from "../rotulos.js";
 import { useApi } from "../useApi.js";
@@ -39,6 +40,7 @@ function Pagina({ id }) {
         {d.frentes.length ? `em aberto: ${d.frentes.map((f) => ETAPA_NOME(f.etapa)).join(", ")}` : "concluído"}
       </p>
       <Erro mensagem={video.erro} />
+      <EstiloDoVideo video={d} aoAplicar={video.recarregar} />
 
       <StageRail etapas={d.etapas} etapaSelecionada={etapa.etapa} onEscolher={abrirEtapa} />
 

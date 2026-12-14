@@ -11,6 +11,8 @@ estudio-reencontro/
 │   │   ├── trava_gpu.py     trava da placa, a mesma do pipeline
 │   │   ├── producao.py      alvos, tomadas, escolha e o que está desatualizado (funções puras)
 │   │   ├── montagem.py      encaixa cenas na narração e prepara a pasta para o render
+│   │   ├── estilos.py      modelos de estilo e regras de aplicar
+│   │   ├── amostra.py      quadros de exemplo feitos pelo render, guardados em dados/amostras
 │   │   ├── pipeline.py      acesso aos módulos leves do pipeline (alinhar, revisao_voz, serie)
 │   │   ├── processo.py      subprocessos do pipeline: saída ao vivo, cancelamento, tempo limite
 │   │   ├── importacao.py    traz séries prontas do pipeline
@@ -22,13 +24,14 @@ estudio-reencontro/
 │   │   ├── motores.py       leituras reais: nvidia-smi, porta do Voice Studio (3900)
 │   │   ├── servico.py       regras de negócio (única camada que muda estado)
 │   │   └── main.py         rotas HTTP, SSE, fallback do SPA
-│   ├── pontes/              scripts que rodam com o Python do pipeline (narrar, montar)
+│   ├── pontes/              scripts que rodam com o Python do pipeline (narrar, montar, amostra, visual)
 │   └── tests/               pytest (regras, API, motores)
 ├── frontend/           Vite + React 18 + react-router
 │   └── src/
 │       ├── eventos.jsx      conexão SSE única; cada componente ouve o que lhe interessa
 │       ├── useApi.js        carrega recurso e recarrega só com evento que o afeta
 │       ├── painel.jsx       contadores, produção e avisos, comuns a todas as páginas
+│       ├── estilos.jsx      escolha e aplicação de estilos
 │       ├── etapa.jsx        situação, ações e material de uma etapa; atalhos de teclado
 │       ├── api.js           cliente HTTP com erro tipado
 │       ├── rotulos.js       nomes em português e tons de status
@@ -36,7 +39,7 @@ estudio-reencontro/
 │       ├── editores.jsx     edição do texto da narração e das cenas
 │       ├── producao.jsx     fila da placa e do processador ao vivo
 │       ├── materiais.jsx    prévias, tomadas e refazer por item
-│       └── paginas/         Inicio, Aprovacao, Videos, Video, Erros
+│       └── paginas/         Inicio, Aprovacao, Videos, Video, Estilos, Erros
 └── dados/estudio.db    dados (criado na primeira escrita; fora do git)
 ```
 
@@ -116,6 +119,9 @@ Dentro do painel quem decide a vez é a fila; a trava em arquivo serve para divi
 | GET/POST | /api/producao | fila de cada recurso / gerar o que falta em vários vídeos |
 | GET | /api/fila-aprovacao | o que espera o João |
 | GET | /api/erros | etapas paradas por erro (`?todos=true`: histórico) |
+| GET, POST | /api/estilos | lista (com uso) e criação; PUT e DELETE em `/api/estilos/{id}` |
+| POST | /api/estilos/{id}/aplicar | copia o estilo para os vídeos pedidos |
+| POST | /api/amostras | três quadros de um visual, feitos pelo render |
 | GET | /api/resumo | contadores da barra lateral, sem ler o hardware |
 | GET | /api/maquina | placa e Voice Studio (lido a cada 5 s na tela inicial) |
 | GET | /eventos | SSE com eventos tipados; `ressincronizar` manda a tela recarregar tudo |

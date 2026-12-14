@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 — Fase 4: modelos de estilo
+- Página "Estilos": três prontos, e os seus (duplicar, editar, apagar). Um estilo guarda pintura, cores, letra,
+  tamanho da legenda, passagem entre cenas, volume da música, câmera, pausa entre blocos e, se quiser, a voz.
+- Amostra de cada estilo feita pelo render de verdade (três quadros, cerca de 5 s na primeira vez).
+- Aplicar em um vídeo ou em vários de uma vez, com aviso do que ficou com a aparência anterior.
+- Parte nova de uma série começa com o estilo e a voz da parte anterior.
+- 141 testes de backend. Estilos de pintura não testados com o Flux real.
+
 ## 0.8.0 — Fase 3: tempo real e telas novas
 - Tela "Aprovar" com o material na frente e atalhos A, J e K.
 - Barra lateral com contadores e produção; avisos na tela e, se ligado, no Windows.

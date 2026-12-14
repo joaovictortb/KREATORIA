@@ -7,6 +7,7 @@ import { usePainel } from "./painel.jsx";
 import { ETAPA_NOME } from "./rotulos.js";
 import Aprovacao from "./paginas/Aprovacao.jsx";
 import Erros from "./paginas/Erros.jsx";
+import Estilos from "./paginas/Estilos.jsx";
 import Inicio from "./paginas/Inicio.jsx";
 import Video from "./paginas/Video.jsx";
 import Videos from "./paginas/Videos.jsx";
@@ -15,6 +16,7 @@ const MENU = [
   { to: "/", rotulo: "Ao vivo", fim: true },
   { to: "/fila", rotulo: "Aprovar", conta: "aguardando" },
   { to: "/videos", rotulo: "Vídeos" },
+  { to: "/estilos", rotulo: "Estilos" },
   { to: "/erros", rotulo: "Erros", conta: "erros" },
 ];
 
@@ -85,6 +87,7 @@ export default function App() {
           <Route path="/fila" element={<Aprovacao />} />
           <Route path="/videos" element={<Videos />} />
           <Route path="/videos/:serie/:parte" element={<Video />} />
+          <Route path="/estilos" element={<Estilos />} />
           <Route path="/erros" element={<Erros />} />
           <Route path="*" element={<p className="vazio">Página não encontrada.</p>} />
         </Routes>

@@ -9,7 +9,8 @@ from pathlib import Path
 from statistics import median
 from typing import Any, Protocol
 
-from . import importacao, producao
+from . import estilos, importacao, producao
+from .amostra import Amostras, ErroAmostra
 from .armazenamento import Armazenamento
 from .config import DADOS, PROCESSADOR_SIMULTANEAS, TRAVA_GPU
 from .contexto import ContextoGeracao, Trabalho
@@ -22,6 +23,7 @@ from .dominio import (
     MOTOR_DA_ETAPA,
     Apresentacao,
     Cena,
+    Estilo,
     EtapaRegistro,
     EtapaStatus,
     Geracao,
@@ -29,6 +31,8 @@ from .dominio import (
     Material,
     Situacao,
     Video,
+    Visual,
+    concluida,
     dependencias_em_aberto,
     dependentes,
     derivar_situacao,
@@ -144,6 +148,7 @@ class EstudioServico:
         self._gpu = gpu
         self._voice_studio = voice_studio
         self.pasta_audio = pasta_audio
+        self.amostras = Amostras(pasta_audio.parent / "amostras")
         self._dono_placa = dono_placa
         self.fila = Fila(store.lock, processador, ao_iniciar=self._marcar_inicio)
 
@@ -269,6 +274,8 @@ class EstudioServico:
                 ativas.setdefault(g.etapa, []).append(item)
         return self._visao(video, self.agora()) | {
             "apresentacao": video.apresentacao.model_dump(exclude={"musica"}),
+            "visual": video.visual.model_dump(),
+            "estilo_id": video.estilo_id,
             "materiais": producao.visao_materiais(video),
             "gerando": ativas,
             "conferencia_frases": conferir_frases(video),
@@ -452,12 +459,20 @@ class EstudioServico:
 
     # ---------- escrita ----------
 
-    def criar_video(self, *, serie: str, parte: int, titulo: str, formatos: list[str]) -> dict[str, Any]:
+    def criar_video(
+        self, *, serie: str, parte: int, titulo: str, formatos: list[str], estilo_id: str | None = None
+    ) -> dict[str, Any]:
+        """Sem `estilo_id`, uma parte nova começa com a aparência da última parte da mesma série."""
         with self.store.lock:
             vid = id_video(serie, parte)
             if vid in self.store.videos:
                 raise ErroDominio(409, f"Já existe o vídeo '{vid}'")
             video = Video(id=vid, serie=serie, parte=parte, titulo=titulo, formatos=formatos, criado_em=self.agora())
+            irmaos = [v for v in self.store.videos.values() if v.serie == serie and not v.arquivado]
+            if estilo_id:
+                estilos.aplicar(self._estilo(estilo_id), video)
+            elif irmaos:
+                estilos.herdar(max(irmaos, key=lambda v: v.parte), video)
             self.store.videos[vid] = video
             self.store.salvar(video)
             self._publicar_video(vid)
@@ -466,9 +481,8 @@ class EstudioServico:
     def atualizar_video(self, video_id: str, **campos: Any) -> dict[str, Any]:
         with self.store.lock:
             video = self._video(video_id)
-            voz = campos.get("narrador_id") or ""
-            if voz.endswith(".json") and voz != video.narrador_id and voz not in {n["id"] for n in narradores()}:
-                raise ErroDominio(400, f"Voz '{voz}' não existe no pipeline")
+            if campos.get("narrador_id") != video.narrador_id:
+                self._validar_voz(campos.get("narrador_id"))
             apresentacao = campos.pop("apresentacao", None)
             if apresentacao:
                 video.apresentacao = Apresentacao(**(video.apresentacao.model_dump() | apresentacao))
@@ -478,6 +492,107 @@ class EstudioServico:
             self.store.salvar(video)
             self._publicar_video(video_id)
             return self._detalhe(video)
+
+    # ---------- estilos ----------
+
+    def _estilo(self, estilo_id: str) -> Estilo:
+        pronto = next((e for e in estilos.PRONTOS if e.id == estilo_id), None)
+        achado = pronto or self.store.estilos.get(estilo_id)
+        if achado is None:
+            raise ErroDominio(404, "Estilo não encontrado")
+        return achado
+
+    def listar_estilos(self) -> list[dict[str, Any]]:
+        with self.store.lock:
+            prontos = {e.id for e in estilos.PRONTOS}
+            saida = []
+            for e in (*estilos.PRONTOS, *sorted(self.store.estilos.values(), key=lambda e: e.criado_em)):
+                usam = [v for v in self.store.videos.values() if v.estilo_id == e.id and not v.arquivado]
+                saida.append(
+                    e.model_dump()
+                    | {
+                        "pronto": e.id in prontos,
+                        "em_uso": len(usam),
+                        "diferentes": [v.id for v in usam if not estilos.em_dia(e, v)],
+                    }
+                )
+            return saida
+
+    def salvar_estilo(self, estilo_id: str | None, **campos: Any) -> dict[str, Any]:
+        """Cria (sem id) ou altera. Os vídeos que já usam o modelo só mudam quando ele for aplicado de novo."""
+        with self.store.lock:
+            antes = self._estilo_editavel(estilo_id) if estilo_id else None
+            campos["nome"] = campos["nome"].strip()
+            outros = [e for e in (*estilos.PRONTOS, *self.store.estilos.values()) if e.id != estilo_id]
+            if campos["nome"].casefold() in {e.nome.casefold() for e in outros}:
+                raise ErroDominio(409, f"Já existe um estilo chamado “{campos['nome']}”")
+            if antes is None or campos.get("narrador_id") != antes.narrador_id:
+                self._validar_voz(campos.get("narrador_id"))
+            estilo = Estilo(
+                id=antes.id if antes else uuid.uuid4().hex[:12],
+                criado_em=antes.criado_em if antes else self.agora(),
+                **campos,
+            )
+            self.store.estilos[estilo.id] = estilo
+            self.store.salvar(estilo)
+            self.bus.publicar("estilo.atualizado", {"id": estilo.id})
+            return estilo.model_dump()
+
+    def apagar_estilo(self, estilo_id: str) -> None:
+        """Apaga só o modelo: os vídeos guardam a própria cópia do visual."""
+        with self.store.lock:
+            self._estilo_editavel(estilo_id)
+            self.store.apagar_estilo(estilo_id)
+            self.bus.publicar("estilo.atualizado", {"id": estilo_id})
+
+    def _estilo_editavel(self, estilo_id: str) -> Estilo:
+        estilo = self._estilo(estilo_id)
+        if estilo_id not in self.store.estilos:
+            raise ErroDominio(409, "Este estilo já vem pronto. Duplique para alterar")
+        return estilo
+
+    def aplicar_estilo(self, estilo_id: str, video_ids: list[str]) -> dict[str, Any]:
+        """Nada é refeito nem reaberto sozinho: os avisos dizem o que ficou com a aparência anterior."""
+        with self.store.lock:
+            estilo = self._estilo(estilo_id)
+            videos = [self._video(v) for v in dict.fromkeys(video_ids)]  # confere todos antes de mudar o primeiro
+            avisos = []
+            for video in videos:
+                antes = producao.desatualizadas(video)
+                estilos.aplicar(estilo, video)
+                velhas = producao.desatualizadas(video) - antes
+                if nomes := [NOME_ETAPA[e] for e in ETAPAS if e in velhas]:
+                    fechadas = [NOME_ETAPA[e] for e in ETAPAS if e in velhas and concluida(video, e)]
+                    texto = f"{video.titulo}: feito com a aparência anterior: {', '.join(nomes)}"
+                    avisos.append(texto + (f". Para refazer, reabra {fechadas[0]}" if fechadas else ""))
+            self.store.salvar(*videos)
+            for video in videos:
+                self._publicar_video(video.id)
+            return {"aplicados": [v.id for v in videos], "avisos": avisos}
+
+    def fazer_amostra(self, visual: Visual) -> str:
+        with self.store.lock:  # só para escolher a imagem: o render é demorado e fica fora da trava
+            imagem = self._imagem_de_exemplo()
+        try:
+            return self.amostras.fazer(visual, imagem)
+        except ErroAmostra as exc:
+            raise ErroDominio(502, str(exc)) from exc
+
+    def _imagem_de_exemplo(self) -> Path | None:
+        """A primeira imagem do vídeo mais antigo: a mesma em todas as amostras, para comparar só o estilo."""
+        for video in sorted(self.store.videos.values(), key=lambda v: v.criado_em):
+            for alvo in producao.alvos(video, "imagens"):
+                material = producao.escolhido(video, "imagens", alvo)
+                if material and (arquivo := self.pasta_audio / material.caminho).is_file():
+                    return arquivo.resolve()
+        return None
+
+    @staticmethod
+    def _validar_voz(voz: str | None) -> None:
+        if voz and voz.endswith(".json") and voz not in {n["id"] for n in narradores()}:
+            raise ErroDominio(400, f"Voz '{voz}' não existe no pipeline")
+
+    # ---------- produção ----------
 
     def gerar(
         self, video_id: str, etapa: str, *, itens: list[str] | None = None, variacoes: int = 1
